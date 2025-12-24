@@ -413,7 +413,10 @@ public class csYose : MonoBehaviour {
     void DrawBackground()
     {
         // csGlobal.MyDrawTexture(0, 0, csGlobal.instance.txBackground);
-        MyDrawTexture(0, 0, txBoard);
+        if (txBoard != null)
+        {
+            MyDrawTexture(0, 0, txBoard);
+        }
 
         //switch (nStatus)
         //{
@@ -848,6 +851,11 @@ public class csYose : MonoBehaviour {
     }
     void MyDrawTexture(float x, float y, Texture tx)
     {
+        if (tx == null)
+        {
+            Debug.LogWarning("csYose.MyDrawTexture: Texture is null, skipping draw");
+            return;
+        }
         rcDraw.x = x * csGlobal.scaleW + csGlobal.left;
         rcDraw.y = y * csGlobal.scaleH + csGlobal.upper;
         rcDraw.width = tx.width * csGlobal.scaleW / 2;//csc scale
@@ -856,6 +864,11 @@ public class csYose : MonoBehaviour {
     }
     void MyDrawTexture2(float x, float y, Texture tx)
     {
+        if (tx == null)
+        {
+            Debug.LogWarning("csYose.MyDrawTexture2: Texture is null, skipping draw");
+            return;
+        }
         rcDraw.x = x * csGlobal.scaleW + csGlobal.left;
         rcDraw.y = y * csGlobal.scaleH + csGlobal.upper;
         rcDraw.width = tx.width * csGlobal.scaleW;//csc scale

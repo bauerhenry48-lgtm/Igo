@@ -377,7 +377,10 @@ public class csYose2 : MonoBehaviour {
         if (csGlobal.isWaitingProb2Li)
             GUI.color = Color.white;
         // csGlobal.MyDrawTexture(0, 0, csGlobal.instance.txBackground);
-        MyDrawTexture(0, 0, txBoard);
+        if (txBoard != null)
+        {
+            MyDrawTexture(0, 0, txBoard);
+        }
         GUI.depth = 2;
         
         //MyDrawTexture(648 - 20, 176, txChara);//632 csc remove
@@ -906,6 +909,11 @@ public class csYose2 : MonoBehaviour {
     }
     void MyDrawTexture(float x, float y, Texture tx)
     {
+        if (tx == null)
+        {
+            Debug.LogWarning("csYose2.MyDrawTexture: Texture is null, skipping draw");
+            return;
+        }
         rcDraw.x = x * csGlobal.scaleW + csGlobal.left;
         rcDraw.y = y * csGlobal.scaleH + csGlobal.upper;
         rcDraw.width = tx.width * csGlobal.scaleW / 2;//csc scale
@@ -914,6 +922,11 @@ public class csYose2 : MonoBehaviour {
     }
     void MyDrawTexture2(float x, float y, Texture tx)
     {
+        if (tx == null)
+        {
+            Debug.LogWarning("csYose2.MyDrawTexture2: Texture is null, skipping draw");
+            return;
+        }
         rcDraw.x = x * csGlobal.scaleW + csGlobal.left;
         rcDraw.y = y * csGlobal.scaleH + csGlobal.upper;
         rcDraw.width = tx.width * csGlobal.scaleW;//csc scale
@@ -922,6 +935,11 @@ public class csYose2 : MonoBehaviour {
     }
     void DrawTextureAtPoint(Vector2 pt, Texture tx)
     {
+        if (tx == null)
+        {
+            Debug.LogWarning("csYose2.DrawTextureAtPoint: Texture is null, skipping draw");
+            return;
+        }
         rcDraw.x = (pt.x - tx.width / 2 / 2) * csGlobal.scaleW + csGlobal.left;//csc scale
         rcDraw.y = (pt.y - tx.height / 2 / 2) * csGlobal.scaleH + csGlobal.upper;//csc scale
         rcDraw.width = tx.width * csGlobal.scaleW / 2;//csc scale
