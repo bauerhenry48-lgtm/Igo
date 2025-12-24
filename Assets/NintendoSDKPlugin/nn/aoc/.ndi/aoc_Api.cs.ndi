@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "aoc_Api.cs",
+  "InitialDate": "2018-07-26T06:55:34.6345521+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "24e0f6e56c3c69fb0aff548a9fd5fbccae90e815.2581",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "29b2c782-28e6-4afa-85ed-e62fe9b36ead"
+    }
+  },
+  "Binaries": {
+    "29b2c782-28e6-4afa-85ed-e62fe9b36ead": {
+      "Id": "29b2c782-28e6-4afa-85ed-e62fe9b36ead",
+      "PackageExpectedSignature": "24e0f6e56c3c69fb0aff548a9fd5fbccae90e815.2581",
+      "DateRecorded": "2018-07-25T22:55:34.6345521Z",
+      "BackupPath": ""
+    }
+  }
+}

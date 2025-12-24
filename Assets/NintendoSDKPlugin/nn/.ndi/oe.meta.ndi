@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "oe.meta",
+  "InitialDate": "2018-07-26T06:55:37.0431176+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "3032f3fae8b2c564894189bf84cfc46b2d83a034.172",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "483f700c-a791-4732-959a-03cd63ab5e38"
+    }
+  },
+  "Binaries": {
+    "483f700c-a791-4732-959a-03cd63ab5e38": {
+      "Id": "483f700c-a791-4732-959a-03cd63ab5e38",
+      "PackageExpectedSignature": "3032f3fae8b2c564894189bf84cfc46b2d83a034.172",
+      "DateRecorded": "2018-07-25T22:55:37.0431176Z",
+      "BackupPath": ""
+    }
+  }
+}

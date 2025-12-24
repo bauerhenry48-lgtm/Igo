@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "irsensor_ImageProcessorApi.cs",
+  "InitialDate": "2018-07-26T06:55:35.9739716+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "b1cc1da8773c505b492709ee64ddce67c78ef7a1.1537",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "f5147f00-e2da-42c2-8153-a33bdd253258"
+    }
+  },
+  "Binaries": {
+    "f5147f00-e2da-42c2-8153-a33bdd253258": {
+      "Id": "f5147f00-e2da-42c2-8153-a33bdd253258",
+      "PackageExpectedSignature": "b1cc1da8773c505b492709ee64ddce67c78ef7a1.1537",
+      "DateRecorded": "2018-07-25T22:55:35.9739716Z",
+      "BackupPath": ""
+    }
+  }
+}

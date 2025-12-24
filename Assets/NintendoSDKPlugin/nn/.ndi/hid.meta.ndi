@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid.meta",
+  "InitialDate": "2018-07-26T06:55:34.9656657+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "0f874ecfcb03c7cb99d30ce99ee106262e71a2c9.172",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "b48e0cbf-9eda-493f-b2d6-5d360eecb241"
+    }
+  },
+  "Binaries": {
+    "b48e0cbf-9eda-493f-b2d6-5d360eecb241": {
+      "Id": "b48e0cbf-9eda-493f-b2d6-5d360eecb241",
+      "PackageExpectedSignature": "0f874ecfcb03c7cb99d30ce99ee106262e71a2c9.172",
+      "DateRecorded": "2018-07-25T22:55:34.9656657Z",
+      "BackupPath": ""
+    }
+  }
+}

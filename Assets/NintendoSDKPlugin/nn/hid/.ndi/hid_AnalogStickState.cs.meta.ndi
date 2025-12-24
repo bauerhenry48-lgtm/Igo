@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_AnalogStickState.cs.meta",
+  "InitialDate": "2018-07-26T06:55:34.9736447+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "5b62029880dc9c83b7648de67c2582561606bdc6.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "916ad1dc-2008-485e-ad7b-455a62af9295"
+    }
+  },
+  "Binaries": {
+    "916ad1dc-2008-485e-ad7b-455a62af9295": {
+      "Id": "916ad1dc-2008-485e-ad7b-455a62af9295",
+      "PackageExpectedSignature": "5b62029880dc9c83b7648de67c2582561606bdc6.262",
+      "DateRecorded": "2018-07-25T22:55:34.9736447Z",
+      "BackupPath": ""
+    }
+  }
+}

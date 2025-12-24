@@ -1,0 +1,1239 @@
+@charset "utf-8";
+
+/* --------------------------------------------------------【共通】  */
+#main_body {
+	background-image	: url("img/A-1/A1_bg01.jpg");
+	background-repeat	: no-repeat;
+	-webkit-background-size	: 320px 568px;
+	background-size			: 320px 568px;
+
+	width				: 320px;
+	height				: 568px;
+
+	position			: relative;
+	min-height			: 100%;
+	margin				: 0 auto;
+	text-align			: center;
+}
+
+
+
+/* --------------------------------------------------------【A-1】タイトルページ  */
+
+/* トップヘッダー */
+#top_header {
+	background-image	: url("img/A-1/A1_Title01.jpg");
+	-webkit-background-size	: 320px 80px;
+	background-size			: 320px 80px;
+
+	width				: 320px;
+	height				: 80px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 8px;
+}
+
+/* トップリスト */
+#top_list {
+	position			: absolute;
+	left				: 20px;
+	top					: 102px;
+}
+#top_list li {
+	-webkit-background-size	: 284px 128px;
+	background-size			: 284px 128px;
+
+	width				: 284px;
+	height				: 64px;
+	margin-bottom		: 8px;
+}
+
+#top_list_latest {
+	background-image	: url("img/A-1/A1_btn_A_01.png");
+}
+#top_list_latest.tch-active {
+	background-position	: 0 -64px;
+}
+#top_list_backnumber {
+	background-image	: url("img/A-1/A1_btn_A_02.png");
+}
+#top_list_backnumber.tch-active {
+	background-position	: 0 -64px;
+}
+#top_list_serial {
+	background-image	: url("img/A-1/A1_btn_A_03.png");
+}
+#top_list_serial.tch-active {
+	background-position	: 0 -64px;
+}
+
+/* トップコントロール */
+.btnSetting, .btnHelp {
+	-webkit-background-size	: 106px 84px;
+	background-size			: 106px 84px;
+
+	width				: 106px;
+	height				: 42px;
+
+	position			: absolute;
+	top					: 322px;
+}
+.btnSetting {
+	background-image	: url("img/A-1/A1_btn_B_01.png");
+	left				: 20px;
+}
+.btnSetting.tch-active {
+	background-position	: 0 -42px;
+}
+
+.btnHelp {
+	background-image	: url("img/A-1/A1_btn_B_02.png");
+	left				: 196px;
+}
+.btnHelp.tch-active {
+	background-position	: 0 -42px;
+}
+
+/* キャンペーン情報ボタン */
+#cb_campaign {
+	-webkit-background-size	: 162px 48px;
+	background-size			: 162px 48px;
+
+	width				: 162px;
+	height				: 24px;
+
+	position			: absolute;
+	left				: 80px;
+	top					: 378px;
+}
+#cb_campaign {
+	background-image	: url("img/A-1/A1_btn_C_01.png");
+}
+#cb_campaign.tch-active {
+	background-position	: 0 -24px;
+}
+
+/* auスマートパス */
+#au_smart_pass {
+	background-image	: url("img/A-1/A1_txt_01.png");
+	-webkit-background-size	: 320px 44px;
+	background-size			: 320px 44px;
+
+	width				: 320px;
+	height				: 44px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 416px;
+}
+
+
+
+
+/* --------------------------------------------------------【B-1】バックナンバー一覧  */
+
+/* バックナンバーヘッダー */
+#backnumber_header {
+	-webkit-background-size	: 320px 60px;
+	background-size			: 320px 60px;
+
+	width				: 320px;
+	height				: 60px;
+}
+#backnumber_header {
+	background-image	: url("img/B-1/B1_header01.jpg");
+}
+
+#backnumber_header_btn {
+	-webkit-background-size	: 106px 84px;
+	background-size			: 106px 84px;
+
+	width				: 106px;
+	height				: 42px;
+
+	position			: absolute;
+	left				: 8px;
+	top					: 8px;
+}
+#backnumber_header_btn {
+	background-image	: url("img/B-1/B1_btn_B_01.png");
+}
+#backnumber_header_btn.tch-active {
+	background-position	: 0 -42px;
+}
+
+/* バックナンバーリスト */
+#backnumber_list {
+	position			: absolute;
+	left				: 20px;
+	top					: 68px;
+}
+#backnumber_list li {
+	position			: relative;
+	-webkit-background-size	: 284px 256px;
+	background-size			: 284px 256px;
+
+	width				: 284px;
+	height				: 64px;
+	margin-bottom		: 2px;
+}
+
+#backnumber_list li {
+	background-image	: url("img/B-1/B1_btn_A_bg01.png");
+}
+#backnumber_list li.tch-active {
+	background-position	: 0 -64px;
+}
+#backnumber_list li.disabled {
+	background-position	: 0 -128px;
+}
+#backnumber_list li.nothing {
+	background-position	: 0 -192px;
+}
+
+#backnumber_list li .issue_name,
+#backnumber_list li .unaccess {
+	background-image		: url("img/B-1/B1_btn_A_tex.png");
+	-webkit-background-size	: 284px 832px;
+	background-size			: 284px 832px;
+
+	width				: 284px;
+	height				: 64px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#backnumber_list li .issue01 {
+	background-position	: 0 -0px;
+}
+#backnumber_list li .issue02 {
+	background-position	: 0 -64px;
+}
+#backnumber_list li .issue03 {
+	background-position	: 0 -128px;
+}
+#backnumber_list li .issue04 {
+	background-position	: 0 -192px;
+}
+#backnumber_list li .issue05 {
+	background-position	: 0 -256px;
+}
+#backnumber_list li .issue06 {
+	background-position	: 0 -320px;
+}
+#backnumber_list li .issue07 {
+	background-position	: 0 -384px;
+}
+#backnumber_list li .issue08 {
+	background-position	: 0 -448px;
+}
+#backnumber_list li .issue09 {
+	background-position	: 0 -512px;
+}
+#backnumber_list li .issue10 {
+	background-position	: 0 -576px;
+}
+#backnumber_list li .issue11 {
+	background-position	: 0 -640px;
+}
+#backnumber_list li .issue12 {
+	background-position	: 0 -704px;
+}
+#backnumber_list li .unaccess {
+	background-position	: 0 -768px;
+}
+
+/* バックナンバー注意書き */
+#backnumber_notation {
+	background-image	: url("img/B-1/B1_ntc01_n.png");
+	-webkit-background-size	: 320px 44px;
+	background-size			: 320px 44px;
+
+	width				: 320px;
+	height				: 44px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 398px;
+}
+
+
+
+
+/* --------------------------------------------------------【C-1】難易度選択  */
+
+/* 難易度ヘッダー */
+#level_header {
+	-webkit-background-size	: 320px 720px;
+	background-size			: 320px 720px;
+
+	width				: 320px;
+	height				: 60px;
+}
+#level_header {
+	background-image	: url("img/C-1/C1_header.jpg");
+}
+#level_header.vol01 {
+	background-position	: 0 -0px;
+}
+#level_header.vol02 {
+	background-position	: 0 -60px;
+}
+#level_header.vol03 {
+	background-position	: 0 -120px;
+}
+#level_header.vol04 {
+	background-position	: 0 -180px;
+}
+#level_header.vol05 {
+	background-position	: 0 -240px;
+}
+#level_header.vol06 {
+	background-position	: 0 -300px;
+}
+#level_header.vol07 {
+	background-position	: 0 -360px;
+}
+#level_header.vol08 {
+	background-position	: 0 -420px;
+}
+#level_header.vol09 {
+	background-position	: 0 -480px;
+}
+#level_header.vol10 {
+	background-position	: 0 -540px;
+}
+#level_header.vol11 {
+	background-position	: 0 -600px;
+}
+#level_header.vol12 {
+	background-position	: 0 -660px;
+}
+
+
+#level_header_btn {
+	-webkit-background-size	: 106px 84px;
+	background-size			: 106px 84px;
+
+	width				: 106px;
+	height				: 42px;
+
+	position			: absolute;
+	left				: 8px;
+	top					: 8px;
+}
+#level_header_btn {
+	background-image	: url("img/C-1/C1_btn_B_02.png");
+}
+#level_header_btn.tch-active {
+	background-position	: 0 -42px;
+}
+
+#level_header_btn.toTop {
+	background-image	: url("img/C-1/C1_btn_B_01.png");
+}
+#level_header_btn.toTop.tch-active {
+	background-position	: 0 -42px;
+}
+
+/* 難易度リスト */
+#level_list {
+	position			: absolute;
+	left				: 6px;
+	top					: 68px;
+}
+#level_list td {
+	padding-right		: 4px;
+	padding-bottom		: 2px;
+}
+#level_list .btn {
+	-webkit-background-size	: 154px 208px;
+	background-size			: 154px 208px;
+
+	width				: 154px;
+	height				: 104px;
+}
+#level_list_lv-01 {
+	background-image	: url("img/C-1/C1_btn_A_01.png");
+}
+#level_list_lv-01.tch-active {
+	background-position	: 0 -104px;
+}
+#level_list_lv-02 {
+	background-image	: url("img/C-1/C1_btn_A_02.png");
+}
+#level_list_lv-02.tch-active {
+	background-position	: 0 -104px;
+}
+#level_list_lv-03 {
+	background-image	: url("img/C-1/C1_btn_A_03.png");
+}
+#level_list_lv-03.tch-active {
+	background-position	: 0 -104px;
+}
+#level_list_lv-04 {
+	background-image	: url("img/C-1/C1_btn_A_04.png");
+}
+#level_list_lv-04.tch-active {
+	background-position	: 0 -104px;
+}
+#level_list_lv-05 {
+	background-image	: url("img/C-1/C1_btn_A_05.png");
+}
+#level_list_lv-05.tch-active {
+	background-position	: 0 -104px;
+}
+#level_list_lv-06 {
+	background-image	: url("img/C-1/C1_btn_A_06.png");
+}
+#level_list_lv-06.tch-active {
+	background-position	: 0 -104px;
+}
+
+
+/* 制覇状況 */
+#issue_status {
+	background-image		: url("img/C-1/C1_ntc_bg.jpg");
+	-webkit-background-size	: 320px 600px;
+	background-size			: 320px 600px;
+
+	width				: 320px;
+	height				: 50px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 394px;
+}
+#issue_status.vol01 {
+	background-position	: 0 -0px;
+}
+#issue_status.vol02 {
+	background-position	: 0 -50px;
+}
+#issue_status.vol03 {
+	background-position	: 0 -100px;
+}
+#issue_status.vol04 {
+	background-position	: 0 -150px;
+}
+#issue_status.vol05 {
+	background-position	: 0 -200px;
+}
+#issue_status.vol06 {
+	background-position	: 0 -250px;
+}
+#issue_status.vol07 {
+	background-position	: 0 -300px;
+}
+#issue_status.vol08 {
+	background-position	: 0 -350px;
+}
+#issue_status.vol09 {
+	background-position	: 0 -400px;
+}
+#issue_status.vol10 {
+	background-position	: 0 -450px;
+}
+#issue_status.vol11 {
+	background-position	: 0 -500px;
+}
+#issue_status.vol12 {
+	background-position	: 0 -550px;
+}
+
+#issue_status_text {
+	background-image		: url("img/C-1/C1_ntc_tex.png");
+	-webkit-background-size	: 250px 600px;
+	background-size			: 250px 600px;
+
+	width				: 250px;
+	height				: 50px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#issue_status_text.vol01 {
+	background-position	: 0 -0px;
+}
+#issue_status_text.vol02 {
+	background-position	: 0 -50px;
+}
+#issue_status_text.vol03 {
+	background-position	: 0 -100px;
+}
+#issue_status_text.vol04 {
+	background-position	: 0 -150px;
+}
+#issue_status_text.vol05 {
+	background-position	: 0 -200px;
+}
+#issue_status_text.vol06 {
+	background-position	: 0 -250px;
+}
+#issue_status_text.vol07 {
+	background-position	: 0 -300px;
+}
+#issue_status_text.vol08 {
+	background-position	: 0 -350px;
+}
+#issue_status_text.vol09 {
+	background-position	: 0 -400px;
+}
+#issue_status_text.vol10 {
+	background-position	: 0 -450px;
+}
+#issue_status_text.vol11 {
+	background-position	: 0 -500px;
+}
+#issue_status_text.vol12 {
+	background-position	: 0 -550px;
+}
+
+#issue_status_comp_text_lv {
+	background-image		: url("img/C-1/C1_ntc_lev.png");
+	-webkit-background-size	: 248px 144px;
+	background-size			: 248px 144px;
+
+	width				: 248px;
+	height				: 24px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#issue_status_comp_text_lv.lv01 {
+	background-position	: 0 -0px;
+}
+#issue_status_comp_text_lv.lv02 {
+	background-position	: 0 -24px;
+}
+#issue_status_comp_text_lv.lv03 {
+	background-position	: 0 -48px;
+}
+#issue_status_comp_text_lv.lv04 {
+	background-position	: 0 -72px;
+}
+#issue_status_comp_text_lv.lv05 {
+	background-position	: 0 -96px;
+}
+#issue_status_comp_text_lv.lv06 {
+	background-position	: 0 -120px;
+}
+
+#issue_status_comp_text {
+	background-image		: url("img/C-1/C1_ntc_00tex_s.png");
+	-webkit-background-size	: 250px 200px;
+	background-size			: 250px 200px;
+
+	width				: 250px;
+	height				: 50px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#issue_status_comp_text.state01 {
+	background-position	: 0 -0px;
+}
+#issue_status_comp_text.state02 {
+	background-position	: 0 -50px;
+}
+#issue_status_comp_text.state03 {
+	background-position	: 0 -100px;
+}
+#issue_status_comp_text.state04 {
+	background-position	: 0 -150px;
+}
+
+#issue_status_clear {
+	background-image	: url("img/C-1/C1_ntc_bg_s01.png");
+	-webkit-background-size	: 100px 600px;
+	background-size			: 100px 600px;
+
+	width				: 100px;
+	height				: 50px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#issue_status_clear.vol01 {
+	background-position	: 0 -0px;
+}
+#issue_status_clear.vol02 {
+	background-position	: 0 -50px;
+}
+#issue_status_clear.vol03 {
+	background-position	: 0 -100px;
+}
+#issue_status_clear.vol04 {
+	background-position	: 0 -150px;
+}
+#issue_status_clear.vol05 {
+	background-position	: 0 -200px;
+}
+#issue_status_clear.vol06 {
+	background-position	: 0 -250px;
+}
+#issue_status_clear.vol07 {
+	background-position	: 0 -300px;
+}
+#issue_status_clear.vol08 {
+	background-position	: 0 -350px;
+}
+#issue_status_clear.vol09 {
+	background-position	: 0 -400px;
+}
+#issue_status_clear.vol10 {
+	background-position	: 0 -450px;
+}
+#issue_status_clear.vol11 {
+	background-position	: 0 -500px;
+}
+#issue_status_clear.vol12 {
+	background-position	: 0 -550px;
+}
+
+#issue_status_comp {
+	background-image	: url("img/C-1/C1_ntc_bg_s02.png");
+	-webkit-background-size	: 100px 600px;
+	background-size			: 100px 600px;
+
+	width				: 100px;
+	height				: 50px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#issue_status_comp.vol01 {
+	background-position	: 0 -0px;
+}
+#issue_status_comp.vol02 {
+	background-position	: 0 -50px;
+}
+#issue_status_comp.vol03 {
+	background-position	: 0 -100px;
+}
+#issue_status_comp.vol04 {
+	background-position	: 0 -150px;
+}
+#issue_status_comp.vol05 {
+	background-position	: 0 -200px;
+}
+#issue_status_comp.vol06 {
+	background-position	: 0 -250px;
+}
+#issue_status_comp.vol07 {
+	background-position	: 0 -300px;
+}
+#issue_status_comp.vol08 {
+	background-position	: 0 -350px;
+}
+#issue_status_comp.vol09 {
+	background-position	: 0 -400px;
+}
+#issue_status_comp.vol10 {
+	background-position	: 0 -450px;
+}
+#issue_status_comp.vol11 {
+	background-position	: 0 -500px;
+}
+#issue_status_comp.vol12 {
+	background-position	: 0 -550px;
+}
+
+#cb_issue_clear {
+	-webkit-background-size	: 64px 84px;
+	background-size			: 64px 84px;
+
+	width				: 64px;
+	height				: 42px;
+
+	position			: absolute;
+	left				: 250px;
+	top					: 4px;
+}
+#cb_issue_clear {
+	background-image	: url("img/C-1/C1_btn_C_01.png");
+}
+#cb_issue_clear.tch-active {
+	background-position	: 0 -42px;
+}
+
+
+/* --------------------------------------------------------【C-2】難易度別問題一覧  */
+
+/* 問題一覧ヘッダー */
+#drill_header {
+	-webkit-background-size	: 320px 720px;
+	background-size			: 320px 720px;
+
+	width				: 320px;
+	height				: 60px;
+}
+
+#drill_header {
+	background-image	: url("img/C-1/C1_header.jpg");
+}
+#drill_header.vol01 {
+	background-position	: 0 -0px;
+}
+#drill_header.vol02 {
+	background-position	: 0 -60px;
+}
+#drill_header.vol03 {
+	background-position	: 0 -120px;
+}
+#drill_header.vol04 {
+	background-position	: 0 -180px;
+}
+#drill_header.vol05 {
+	background-position	: 0 -240px;
+}
+#drill_header.vol06 {
+	background-position	: 0 -300px;
+}
+#drill_header.vol07 {
+	background-position	: 0 -360px;
+}
+#drill_header.vol08 {
+	background-position	: 0 -420px;
+}
+#drill_header.vol09 {
+	background-position	: 0 -480px;
+}
+#drill_header.vol10 {
+	background-position	: 0 -540px;
+}
+#drill_header.vol11 {
+	background-position	: 0 -600px;
+}
+#drill_header.vol12 {
+	background-position	: 0 -660px;
+}
+
+#drill_header_btn {
+	-webkit-background-size	: 106px 84px;
+	background-size			: 106px 84px;
+
+	width				: 106px;
+	height				: 42px;
+
+	position			: absolute;
+	left				: 8px;
+	top					: 8px;
+}
+#drill_header_btn {
+	background-image	: url("img/C-2/C2_btn_B_01.png");
+}
+#drill_header_btn.tch-active {
+	background-position	: 0 -42px;
+}
+
+#drill_header_lv {
+	background-image		: url("img/C-2/C2_header_lev.png");
+	-webkit-background-size	: 104px 144px;
+	background-size			: 104px 144px;
+
+	width				: 104px;
+	height				: 24px;
+
+	position			: absolute;
+	left				: 216px;
+	top					: 36px;
+}
+#drill_header_lv.lv01 {
+	background-position	: 0 -0px;
+}
+#drill_header_lv.lv02 {
+	background-position	: 0 -24px;
+}
+#drill_header_lv.lv03 {
+	background-position	: 0 -48px;
+}
+#drill_header_lv.lv04 {
+	background-position	: 0 -72px;
+}
+#drill_header_lv.lv05 {
+	background-position	: 0 -96px;
+}
+#drill_header_lv.lv06 {
+	background-position	: 0 -120px;
+}
+
+
+
+/* 問題一覧リスト */
+#drill_list {
+	table-layout		: fixed;
+	position			: absolute;
+	left				: 0;
+	top					: 60px;
+}
+#drill_list td {
+	position			: relative;
+}
+#drill_list .btn {
+	-webkit-background-size	: 64px 128px;
+	background-size			: 64px 128px;
+
+	width				: 64px;
+	height				: 64px;
+}
+#drill_list .btn {
+	background-image	: url("img/C-2/C2_btn_A_01.png");
+}
+#drill_list .btn.tch-active {
+	background-position	: 0 -64px;
+}
+
+#drill_list .no {
+	-webkit-background-size	: 64px 32px;
+	background-size			: 64px 32px;
+
+	width				: 64px;
+	height				: 32px;
+}
+#drill_list .no {
+	position			: absolute;
+	left				: 0;
+	top					: 28px;
+
+	font-size			: 28px;
+	font-family			: "Times New Roman", "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "ＭＳ Ｐ明朝", "MS PMincho" serif;
+}
+#drill_list .new .no {
+	color				: #666666;
+}
+
+#drill_list .mark,
+#drill_list .cate {
+	width				: 64px;
+	height				: 64px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#drill_list .cate {
+	background-image		: url("img/C-2/C2_btn_A_c.png");
+	-webkit-background-size	: 64px 320px;
+	background-size			: 64px 320px;
+}
+#drill_list .cate.cate01 {
+	background-position	: 0 -0px;
+}
+#drill_list .cate.cate02 {
+	background-position	: 0 -64px;
+}
+#drill_list .cate.cate03 {
+	background-position	: 0 -128px;
+}
+#drill_list .cate.cate04 {
+	background-position	: 0 -192px;
+}
+#drill_list .cate.cate05 {
+	background-position	: 0 -256px;
+}
+#drill_list .mark {
+	-webkit-background-size	: 64px 192px;
+	background-size			: 64px 192px;
+}
+#drill_list .mark.failue {
+	background-image		: url("img/C-2/C2_btn_A_a.png");
+	background-position	: 0 -0px;
+}
+#drill_list .mark.clear {
+	background-image		: url("img/C-2/C2_btn_A_a.png");
+	background-position	: 0 -64px;
+}
+#drill_list .mark.complete {
+	background-image		: url("img/C-2/C2_btn_A_a.png");
+	background-position	: 0 -128px;
+}
+
+
+
+/* --------------------------------------------------------【D-1】問題表示  */
+
+/* クイズヘッダー */
+#quiz_header {
+	-webkit-background-size	: 320px 40px;
+	background-size			: 320px 40px;
+
+	width				: 320px;
+	height				: 40px;
+}
+#quiz_header {
+	background-image	: url("img/D-1/D1_header_bg01.png");
+}
+#quiz_header_issue {
+	background-image		: url("img/D-1/D1_header_vol.png");
+	-webkit-background-size	: 32px 480px;
+	background-size			: 32px 480px;
+
+	width				: 32px;
+	height				: 40px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+#quiz_header_issue.vol01 {
+	background-position	: 0 -0px;
+}
+#quiz_header_issue.vol02 {
+	background-position	: 0 -40px;
+}
+#quiz_header_issue.vol03 {
+	background-position	: 0 -80px;
+}
+#quiz_header_issue.vol04 {
+	background-position	: 0 -120px;
+}
+#quiz_header_issue.vol05 {
+	background-position	: 0 -160px;
+}
+#quiz_header_issue.vol06 {
+	background-position	: 0 -200px;
+}
+#quiz_header_issue.vol07 {
+	background-position	: 0 -240px;
+}
+#quiz_header_issue.vol08 {
+	background-position	: 0 -280px;
+}
+#quiz_header_issue.vol09 {
+	background-position	: 0 -320px;
+}
+#quiz_header_issue.vol10 {
+	background-position	: 0 -360px;
+}
+#quiz_header_issue.vol11 {
+	background-position	: 0 -400px;
+}
+#quiz_header_issue.vol12 {
+	background-position	: 0 -440px;
+}
+#quiz_header_lv {
+	background-image		: url("img/D-1/D1_header_lev.png");
+	-webkit-background-size	: 64px 120px;
+	background-size			: 64px 120px;
+
+	width				: 64px;
+	height				: 20px;
+
+	position			: absolute;
+	left				: 32px;
+	top					: 0;
+}
+#quiz_header_lv.lv01 {
+	background-position	: 0 -0px;
+}
+#quiz_header_lv.lv02 {
+	background-position	: 0 -20px;
+}
+#quiz_header_lv.lv03 {
+	background-position	: 0 -40px;
+}
+#quiz_header_lv.lv04 {
+	background-position	: 0 -60px;
+}
+#quiz_header_lv.lv05 {
+	background-position	: 0 -80px;
+}
+#quiz_header_lv.lv06 {
+	background-position	: 0 -100px;
+}
+.quiz_header_num {
+	background-image		: url("img/D-1/D1_header_num.png");
+	-webkit-background-size	: 20px 400px;
+	background-size			: 20px 400px;
+
+	width				: 20px;
+	height				: 40px;
+
+	position			: absolute;
+	top					: 0;
+}
+#quiz_header_num1 {
+	left				: 96px;
+}
+#quiz_header_num0 {
+	left				: 116px;
+}
+.quiz_header_num.num0 {
+	background-position	: 0 -0px;
+}
+.quiz_header_num.num1 {
+	background-position	: 0 -40px;
+}
+.quiz_header_num.num2 {
+	background-position	: 0 -80px;
+}
+.quiz_header_num.num3 {
+	background-position	: 0 -120px;
+}
+.quiz_header_num.num4 {
+	background-position	: 0 -160px;
+}
+.quiz_header_num.num5 {
+	background-position	: 0 -200px;
+}
+.quiz_header_num.num6 {
+	background-position	: 0 -240px;
+}
+.quiz_header_num.num7 {
+	background-position	: 0 -280px;
+}
+.quiz_header_num.num8 {
+	background-position	: 0 -320px;
+}
+.quiz_header_num.num9 {
+	background-position	: 0 -360px;
+}
+
+#quiz_header_cate {
+	background-image		: url("img/D-1/D1_header_cate.png");
+	-webkit-background-size	: 76px 200px;
+	background-size			: 76px 200px;
+
+	width				: 76px;
+	height				: 40px;
+
+	position			: absolute;
+	left				: 136px;
+	top					: 0;
+}
+#quiz_header_cate.cate01 {
+	background-position	: 0 -0px;
+}
+#quiz_header_cate.cate02 {
+	background-position	: 0 -40px;
+}
+#quiz_header_cate.cate03 {
+	background-position	: 0 -80px;
+}
+#quiz_header_cate.cate04 {
+	background-position	: 0 -120px;
+}
+#quiz_header_cate.cate05 {
+	background-position	: 0 -160px;
+}
+
+#quiz_header_turn {
+	-webkit-background-size	: 108px 40px;
+	background-size			: 108px 40px;
+
+	width				: 108px;
+	height				: 40px;
+
+	position			: absolute;
+	left				: 212px;
+	top					: 0;
+
+	line-height			: 40px;
+	font-size			: 16px;
+}
+
+
+
+
+/* クイズコントロール */
+#cb_prev {
+	background-image	: url("img/D-1/D1_btn_B_01.png");
+	left				: 28px;
+	top					: 180px;
+}
+#cb_prev.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_prev.disabled {
+	background-position	: 0 -84px;
+}
+#cb_next {
+	background-image	: url("img/D-1/D1_btn_B_02.png");
+	left				: 188px;
+	top					: 180px;
+}
+#cb_next.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_next.disabled {
+	background-position	: 0 -84px;
+}
+#cb_back_list {
+	background-image	: url("img/D-1/D1_btn_B_03.png");
+
+	left				: 108px;
+	top					: 100px;
+}
+#cb_back_list.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_back_list.disabled {
+	background-position	: 0 -84px;
+}
+#cb_play {
+	background-image	: url("img/D-1/D1_btn_B_04.png");
+	left				: 108px;
+	top					: 260px;
+}
+#cb_play.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_play.disabled {
+	background-position	: 0 -84px;
+}
+
+/* クイズフッター */
+#quiz_footer {
+	background-repeat	: no-repeat;
+	background-image	: url("img/D-1/D1_bg01.jpg");
+	-webkit-background-size	: 320px 208px;
+	background-size 		: 320px 208px;
+
+	width				: 320px;
+	height				: 208px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 360px;
+}
+
+/* 問題表示ウィンドウ */
+#quiz_text_window {
+	position			: relative;
+	border				: ridge 4px #695235;
+	background-color	: #ffffff;
+
+	-webkit-box-sizing	: border-box;
+	box-sizing			: border-box;
+
+	width				: 100%;
+	/*
+	height				: 84px;
+	height				: 96px;
+	min-height			: 5em;
+	*/
+	min-height			: 6em;
+	padding				: 0.4em 0.6em;
+
+	color				: #000000;
+	text-align			: center;
+}
+
+#quiz_text_window_text {
+	/*
+	min-height			: 5em;
+	*/
+
+	font-size			: 16px;
+	text-align			: left;
+	letter-spacing		: 0em;
+	line-height			: 1.2em;
+	text-align			: left;
+}
+
+#quiz_text_window.game {
+	/*
+	height				: 132px;
+	*/
+	min-height			: 8.2em;
+}
+
+
+
+
+/* --------------------------------------------------------【D-2】問題  */
+
+
+#cb_undo {
+	background-image	: url("img/D-1/D1_btn01.png");
+	left				: 2px;
+	top					: 0;
+}
+#cb_undo.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_undo.disabled {
+	background-position	: 0 -84px;
+}
+#cb_trial {
+	background-image	: url("img/D-1/D1_btn02.png");
+	left				: 108px;
+	top					: 0;
+}
+#cb_trial.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_trial.disabled {
+	background-position	: 0 -84px;
+}
+#cb_reset {
+	background-image	: url("img/D-1/D1_btn03.png");
+	left				: 214px;
+	top					: 0;
+}
+#cb_reset.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_reset.disabled {
+	background-position	: 0 -84px;
+}
+#cb_giveup {
+	background-image	: url("img/D-1/D1_btn04.png");
+	left				: 2px;
+	top					: 42px;
+}
+#cb_giveup.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_giveup.disabled {
+	background-position	: 0 -84px;
+}
+#cb_back_detail {
+	background-image	: url("img/D-1/D1_btn05.png");
+	left				: 108px;
+	top					: 42px;
+}
+#cb_back_detail.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_back_detail.disabled {
+	background-position	: 0 -84px;
+}
+#cb_menu {
+	background-image	: url("img/D-1/D1_btn06.png");
+	left				: 214px;
+	top					: 42px;
+}
+#cb_menu.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_menu.disabled {
+	background-position	: 0 -84px;
+}
+#cb_trial_end {
+	background-image	: url("img/D-1/D1_btn07.png");
+	left				: 108px;
+	top					: 0;
+}
+#cb_trial_end.tch-active {
+	background-position	: 0 -42px;
+}
+#cb_trial_end.disabled {
+	background-position	: 0 -84px;
+}
+
+
+
+/* ゲームメニュー */
+#menuModal .modalMain {
+	white-space			: nowrap;
+}
+

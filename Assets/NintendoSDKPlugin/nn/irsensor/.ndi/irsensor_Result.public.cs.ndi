@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "irsensor_Result.public.cs",
+  "InitialDate": "2018-07-26T06:55:36.1854092+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "d6a44f25276b1f7fe784a0f0d36fe3a8f6a4ab4b.1438",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "79aabbb1-faac-4f62-b520-e967b8a94055"
+    }
+  },
+  "Binaries": {
+    "79aabbb1-faac-4f62-b520-e967b8a94055": {
+      "Id": "79aabbb1-faac-4f62-b520-e967b8a94055",
+      "PackageExpectedSignature": "d6a44f25276b1f7fe784a0f0d36fe3a8f6a4ab4b.1438",
+      "DateRecorded": "2018-07-25T22:55:36.1854092Z",
+      "BackupPath": ""
+    }
+  }
+}

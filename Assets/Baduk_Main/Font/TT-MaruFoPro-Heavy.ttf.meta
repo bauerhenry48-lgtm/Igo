@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 8c877fee8cb6e1346abf54da5eb9ff4a
+timeCreated: 1525952801
+licenseType: Pro
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: TT Maru Folk Pro
+  fontNames:
+  - TT Maru Folk Pro
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

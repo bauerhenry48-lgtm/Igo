@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "err_ShowErrorApi.cs",
+  "InitialDate": "2018-07-26T06:55:34.6584872+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "81adbea3efeb4cc63d544ddbc2106a30ebe95060.2267",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "c8424c7d-df45-45d8-bef3-63e940762f7f"
+    }
+  },
+  "Binaries": {
+    "c8424c7d-df45-45d8-bef3-63e940762f7f": {
+      "Id": "c8424c7d-df45-45d8-bef3-63e940762f7f",
+      "PackageExpectedSignature": "81adbea3efeb4cc63d544ddbc2106a30ebe95060.2267",
+      "DateRecorded": "2018-07-25T22:55:34.6584872Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "err_ShowUnacceptableApplicationVersionErrorApi.cs.meta",
+  "InitialDate": "2018-07-26T06:55:34.6664653+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "4070247aa0cc5441a19d06e5f4c9a179e3d92192.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "90552231-b845-4a2e-a5b9-b589a1fc3d6e"
+    }
+  },
+  "Binaries": {
+    "90552231-b845-4a2e-a5b9-b589a1fc3d6e": {
+      "Id": "90552231-b845-4a2e-a5b9-b589a1fc3d6e",
+      "PackageExpectedSignature": "4070247aa0cc5441a19d06e5f4c9a179e3d92192.262",
+      "DateRecorded": "2018-07-25T22:55:34.6664653Z",
+      "BackupPath": ""
+    }
+  }
+}

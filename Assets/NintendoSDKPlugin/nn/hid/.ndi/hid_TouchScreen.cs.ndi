@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_TouchScreen.cs",
+  "InitialDate": "2018-07-26T06:55:35.2219802+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "317a34d9faf3bf1e92b7688e734522fcae7fd4ac.16895",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "19e9e71f-24b0-4b43-b52e-93f42aa84cee"
+    }
+  },
+  "Binaries": {
+    "19e9e71f-24b0-4b43-b52e-93f42aa84cee": {
+      "Id": "19e9e71f-24b0-4b43-b52e-93f42aa84cee",
+      "PackageExpectedSignature": "317a34d9faf3bf1e92b7688e734522fcae7fd4ac.16895",
+      "DateRecorded": "2018-07-25T22:55:35.2219802Z",
+      "BackupPath": ""
+    }
+  }
+}

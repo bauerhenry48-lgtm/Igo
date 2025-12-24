@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "oe_ApplicationControlsApis.cs",
+  "InitialDate": "2018-07-26T06:55:37.0600614+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "d7bc2198257ba9c4eac462b1f243e3dc56962335.1810",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "96001dbd-c0f4-4b60-83d4-05eca89814a9"
+    }
+  },
+  "Binaries": {
+    "96001dbd-c0f4-4b60-83d4-05eca89814a9": {
+      "Id": "96001dbd-c0f4-4b60-83d4-05eca89814a9",
+      "PackageExpectedSignature": "d7bc2198257ba9c4eac462b1f243e3dc56962335.1810",
+      "DateRecorded": "2018-07-25T22:55:37.0600614Z",
+      "BackupPath": ""
+    }
+  }
+}

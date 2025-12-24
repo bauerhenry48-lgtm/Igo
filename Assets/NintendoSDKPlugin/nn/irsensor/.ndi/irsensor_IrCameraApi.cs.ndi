@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "irsensor_IrCameraApi.cs",
+  "InitialDate": "2018-07-26T06:55:36.1544856+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "2f265365caf75a162d81897f4178aee675d807c0.2018",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "d2999450-4cf5-4832-8b4d-ea501a29f951"
+    }
+  },
+  "Binaries": {
+    "d2999450-4cf5-4832-8b4d-ea501a29f951": {
+      "Id": "d2999450-4cf5-4832-8b4d-ea501a29f951",
+      "PackageExpectedSignature": "2f265365caf75a162d81897f4178aee675d807c0.2018",
+      "DateRecorded": "2018-07-25T22:55:36.1544856Z",
+      "BackupPath": ""
+    }
+  }
+}

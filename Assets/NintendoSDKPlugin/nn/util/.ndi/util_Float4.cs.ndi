@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "util_Float4.cs",
+  "InitialDate": "2018-07-26T06:55:37.1338653+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "8fe627549328fda160d3ffcca7d8e41b0028204d.1518",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "1bfb8458-97df-4766-a1ab-945b30fea939"
+    }
+  },
+  "Binaries": {
+    "1bfb8458-97df-4766-a1ab-945b30fea939": {
+      "Id": "1bfb8458-97df-4766-a1ab-945b30fea939",
+      "PackageExpectedSignature": "8fe627549328fda160d3ffcca7d8e41b0028204d.1518",
+      "DateRecorded": "2018-07-25T22:55:37.1348613Z",
+      "BackupPath": ""
+    }
+  }
+}

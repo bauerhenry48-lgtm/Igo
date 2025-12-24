@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_NpadHandheld.cs",
+  "InitialDate": "2018-07-26T06:55:35.0763931+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "76e75fb4b50520e30748ac37cf16b162c2dff664.2401",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "a33d1c0b-6a45-42ca-b744-932b0bd762a7"
+    }
+  },
+  "Binaries": {
+    "a33d1c0b-6a45-42ca-b744-932b0bd762a7": {
+      "Id": "a33d1c0b-6a45-42ca-b744-932b0bd762a7",
+      "PackageExpectedSignature": "76e75fb4b50520e30748ac37cf16b162c2dff664.2401",
+      "DateRecorded": "2018-07-25T22:55:35.0773669Z",
+      "BackupPath": ""
+    }
+  }
+}

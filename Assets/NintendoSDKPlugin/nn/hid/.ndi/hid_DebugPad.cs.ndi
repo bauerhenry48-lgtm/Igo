@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_DebugPad.cs",
+  "InitialDate": "2018-07-26T06:55:35.0145574+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "010474e13e1a8b419c39d7dec73988c987919180.2951",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "381dc0cd-c47a-4696-b1a8-3610dfe8d3f7"
+    }
+  },
+  "Binaries": {
+    "381dc0cd-c47a-4696-b1a8-3610dfe8d3f7": {
+      "Id": "381dc0cd-c47a-4696-b1a8-3610dfe8d3f7",
+      "PackageExpectedSignature": "010474e13e1a8b419c39d7dec73988c987919180.2951",
+      "DateRecorded": "2018-07-25T22:55:35.0145574Z",
+      "BackupPath": ""
+    }
+  }
+}

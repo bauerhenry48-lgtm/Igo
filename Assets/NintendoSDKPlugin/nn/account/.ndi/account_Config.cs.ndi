@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "account_Config.cs",
+  "InitialDate": "2018-07-26T06:55:34.5627436+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "fca2522a2ada98c37ea7236960323c41e5aab196.1117",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "2e7b6302-c304-4068-bb36-99b4f8d19d66"
+    }
+  },
+  "Binaries": {
+    "2e7b6302-c304-4068-bb36-99b4f8d19d66": {
+      "Id": "2e7b6302-c304-4068-bb36-99b4f8d19d66",
+      "PackageExpectedSignature": "fca2522a2ada98c37ea7236960323c41e5aab196.1117",
+      "DateRecorded": "2018-07-25T22:55:34.5627436Z",
+      "BackupPath": ""
+    }
+  }
+}

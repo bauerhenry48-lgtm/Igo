@@ -1,0 +1,227 @@
+@charset "shift-jis";
+/* Cascading Style Sheet for HTML Help Workshop */
+
+* {
+	margin: 0;
+	padding: 0;
+}
+
+
+html{
+	color:#000;
+	background:#fff;
+}
+
+
+body {
+	font-size: 0.875em;
+	margin: 0 20px;
+	padding: 0;
+	line-height:1.4;
+	color:#333;
+	font-family: "ÉÅÉCÉäÉI",ÇlÇr ÇoÉSÉVÉbÉN,sans-serif;
+}
+
+
+a:link		{color: #0000FF;}
+
+a:active	{color: #FF33CC;}
+
+a:visited 	{color: #800080;}
+
+a:hover		{color: #ee7800;}
+
+a:sidebar	{color: #339900;}
+
+
+h1 {
+		font-size: 1.8em;
+		margin-bottom: 1em;
+		border-bottom: 1px solid #696969;
+		font-weight: bold;
+}
+
+
+h2 { 
+		font-size:1.3em;
+		border-width: 1px 1px 1px 0.5em;
+		border-style: solid;
+		border-color: #ff2a00;
+		color: #2f4f4f;
+		padding: 5px 0 0 8px;
+		font-weight: bold;
+}
+
+
+h3		{
+		font-size: 115%;
+		color: #006600;
+		margin-top: 1.2em;
+		margin-bottom: .5em;
+}
+		
+
+h4		{
+		font-size: 100%;
+		color: #990099;
+		margin-top: 1.2em;
+		margin-bottom: .5em;
+}
+
+
+
+p 	{margin: 0em 1em 1em 1em;}
+
+
+hr {
+	margin: 1em 0;
+	border-width: 1px 0px 0px 0px;
+	border-style: solid;
+	border-color: gray;
+	height: 1px;
+}
+
+
+img {border:0;}
+
+
+b.color {background-color: #ffcccc;
+}
+
+
+li p	{ 
+		margin-top: .6em;
+		margin-bottom: 1em;
+}
+
+
+ol,ul,dl {
+		margin: 0 0 1.5em 1.5em;
+		padding: 0;
+}
+
+
+ol ul	{
+		list-style: disc;
+		margin-top: .6em;
+		margin-bottom: 1em;
+}
+
+
+li{
+		margin: 0.7em 0 0.7em 2em;
+		padding: 0;
+}
+
+
+dl ul	{ margin-top: 1em;
+		margin-bottom: 0em;  }	/*list item inside a def/term*/
+
+
+ol dl	{ margin-top: 1.2em;
+		 margin-left: 0em;  }		/*term/def list inside a numbered list*/
+
+
+dt {
+	margin: 1em 0 0.3em 0;
+	font-weight: bold;
+	color: #223a70;
+}
+
+
+dd {
+	padding: 0 0 0 0.5em;
+	font-family: "ÉÅÉCÉäÉI",ÇlÇr ÇoÉSÉVÉbÉN,sans-serif;
+}
+
+
+code	{font-family: ÇlÇr ÉSÉVÉbÉN; }
+
+pre		{ margin-top: 0em;
+		margin-bottom: 1.5em;
+		font-family: ÇlÇr ÉSÉVÉbÉN;
+		}
+
+table 	{ font-size: 100%;
+		text-align: left;
+		margin-left: 1em;
+		/*margin-top: 1em;*/
+		/*margin-bottom: 1em;*/
+		}
+
+tr		{ margin: .50em;
+		/*vertical-align: top;*/
+		}
+			
+th 		{ text-align: left;
+		margin: .50em;
+		/*vertical-align: top;*/
+		background: #dddddd;
+		}
+						
+td		{ margin: .50em;
+		/*vertical-align: top;*/
+		}
+
+table, td, th {border: 1px #669999 solid;}
+
+.borderless {border: 0px #FFFFFF solid;}
+
+.green_back 	{
+		border: 0px #FFFFFF solid;
+		background-color: #CCFFCC
+		}
+
+/* Only use this for sidebars that ARE in a list */
+DIV.sidebartext {
+				position: relative;
+				left: -22px;
+				height: 72px;
+				width: 300px;
+				margin-top: .6em;
+				margin-right: 3em;
+				margin-left: 0;
+				margin-bottom: .6em;
+				padding-top: .75em;
+				padding-right: 6px;
+				padding-left: .75em;
+				padding-bottom: .75em;
+				cursor: hand;
+				border-left: 4pt solid #339900;
+				background-color: #F0F0F0; }
+
+/* Only use this for sidebars that are NOT in a list */
+DIV.sidebartbl {
+				height: 72px;
+				width: 300px;
+				margin-top: .6em;
+				margin-right: 3em;
+				margin-left: 0;
+				margin-bottom: .6em;
+				padding-top: .75em;
+				padding-right: 8em;
+				padding-left: .75em;
+				padding-bottom: .75em;
+				cursor: hand;
+				border-left: 4pt solid #339900;
+				background-color: #F0F0F0; }
+	
+a:visited.sidebar: {
+					color: #339900;
+					text-decoration: none; }
+	
+a:hover.sidebar: {
+				text-decoration: underline; }
+
+
+.annotation {
+			color: red;
+			text-indent: -1em;
+			margin-left: 2em;
+			margin-top: .7em;
+			margin-bottom: .7em;
+			}
+
+span		{color:red}
+			
+.memo		{color:blue}

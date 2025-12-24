@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "nn_Result.cs",
+  "InitialDate": "2018-07-26T06:55:37.0351293+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "5191f07e485e286e21c6a9d0847857f6671ac4b2.3389",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "06bc5dc3-6ebc-4b4f-b377-329810d7b4ac"
+    }
+  },
+  "Binaries": {
+    "06bc5dc3-6ebc-4b4f-b377-329810d7b4ac": {
+      "Id": "06bc5dc3-6ebc-4b4f-b377-329810d7b4ac",
+      "PackageExpectedSignature": "5191f07e485e286e21c6a9d0847857f6671ac4b2.3389",
+      "DateRecorded": "2018-07-25T22:55:37.0361266Z",
+      "BackupPath": ""
+    }
+  }
+}

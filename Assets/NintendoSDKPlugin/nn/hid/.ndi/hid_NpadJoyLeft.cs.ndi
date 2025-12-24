@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_NpadJoyLeft.cs",
+  "InitialDate": "2018-07-26T06:55:35.1252382+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "a806d1f21ccef6d3a48bab241662e18a4538033a.2393",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "0c3b08a5-2571-4f94-99cd-7b679a5c4c26"
+    }
+  },
+  "Binaries": {
+    "0c3b08a5-2571-4f94-99cd-7b679a5c4c26": {
+      "Id": "0c3b08a5-2571-4f94-99cd-7b679a5c4c26",
+      "PackageExpectedSignature": "a806d1f21ccef6d3a48bab241662e18a4538033a.2393",
+      "DateRecorded": "2018-07-25T22:55:35.1252382Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs.meta",
+  "InitialDate": "2018-07-26T06:55:34.7472491+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "5c1b96960254893284ef3a0c95aaf7dcbb1bac29.172",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "34d017b3-571b-4627-a274-ddb52619c190"
+    }
+  },
+  "Binaries": {
+    "34d017b3-571b-4627-a274-ddb52619c190": {
+      "Id": "34d017b3-571b-4627-a274-ddb52619c190",
+      "PackageExpectedSignature": "5c1b96960254893284ef3a0c95aaf7dcbb1bac29.172",
+      "DateRecorded": "2018-07-25T22:55:34.7472491Z",
+      "BackupPath": ""
+    }
+  }
+}

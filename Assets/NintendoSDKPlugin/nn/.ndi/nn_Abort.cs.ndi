@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "nn_Abort.cs",
+  "InitialDate": "2018-07-26T06:55:37.0201828+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "c2e3525b425e53a01a1127a1d9ceddc6eb2bc6ef.1664",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "c7fc4bcd-0d60-4fdc-9ac9-9b77db8a2676"
+    }
+  },
+  "Binaries": {
+    "c7fc4bcd-0d60-4fdc-9ac9-9b77db8a2676": {
+      "Id": "c7fc4bcd-0d60-4fdc-9ac9-9b77db8a2676",
+      "PackageExpectedSignature": "c2e3525b425e53a01a1127a1d9ceddc6eb2bc6ef.1664",
+      "DateRecorded": "2018-07-25T22:55:37.0201828Z",
+      "BackupPath": ""
+    }
+  }
+}

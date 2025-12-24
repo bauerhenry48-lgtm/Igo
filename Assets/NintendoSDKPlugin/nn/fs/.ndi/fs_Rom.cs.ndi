@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs_Rom.cs",
+  "InitialDate": "2018-07-26T06:55:34.8759054+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "88d4804af5d5340851ded93ebaafa0a402f05a1f.1340",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "e5d18340-0c0b-4845-8661-465c4174105a"
+    }
+  },
+  "Binaries": {
+    "e5d18340-0c0b-4845-8661-465c4174105a": {
+      "Id": "e5d18340-0c0b-4845-8661-465c4174105a",
+      "PackageExpectedSignature": "88d4804af5d5340851ded93ebaafa0a402f05a1f.1340",
+      "DateRecorded": "2018-07-25T22:55:34.8759054Z",
+      "BackupPath": ""
+    }
+  }
+}

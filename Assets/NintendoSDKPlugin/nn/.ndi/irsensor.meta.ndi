@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "irsensor.meta",
+  "InitialDate": "2018-07-26T06:55:35.2788278+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "5b9c4e8ec05bb29f3dfd034c07cccab7e2c8cfe8.172",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "be8f4c64-a4d9-412a-a148-30fe286ef694"
+    }
+  },
+  "Binaries": {
+    "be8f4c64-a4d9-412a-a148-30fe286ef694": {
+      "Id": "be8f4c64-a4d9-412a-a148-30fe286ef694",
+      "PackageExpectedSignature": "5b9c4e8ec05bb29f3dfd034c07cccab7e2c8cfe8.172",
+      "DateRecorded": "2018-07-25T22:55:35.2788278Z",
+      "BackupPath": ""
+    }
+  }
+}

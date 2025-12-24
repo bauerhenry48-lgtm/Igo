@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "ngc_ProfanityFilterPatternList.cs",
+  "InitialDate": "2018-07-26T06:55:36.9703028+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "23f5c77b970c0776db1e0f0123f82ee2e2fad556.1519",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "08acc003-0631-4868-b9f4-26f447713359"
+    }
+  },
+  "Binaries": {
+    "08acc003-0631-4868-b9f4-26f447713359": {
+      "Id": "08acc003-0631-4868-b9f4-26f447713359",
+      "PackageExpectedSignature": "23f5c77b970c0776db1e0f0123f82ee2e2fad556.1519",
+      "DateRecorded": "2018-07-25T22:55:36.9703028Z",
+      "BackupPath": ""
+    }
+  }
+}

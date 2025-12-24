@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs_SdCardForDebug.cs.meta",
+  "InitialDate": "2018-07-26T06:55:34.9337514+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "bb3a05f71abe64a263ff4998d1eab56b7b3ac5fe.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "d0f19fb0-1825-4530-88f6-d85c22b06fb6"
+    }
+  },
+  "Binaries": {
+    "d0f19fb0-1825-4530-88f6-d85c22b06fb6": {
+      "Id": "d0f19fb0-1825-4530-88f6-d85c22b06fb6",
+      "PackageExpectedSignature": "bb3a05f71abe64a263ff4998d1eab56b7b3ac5fe.262",
+      "DateRecorded": "2018-07-25T22:55:34.9337514Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>銀星囲碁ドリル 問題</title>
+
+	<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+	<meta name="apple-mobile-web-app-capable" content="no">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="format-detection" content="telephone=no">
+
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Cache-Control" content="no-cache">
+
+	<!-- css の読み込み -->
+	<link rel="stylesheet" href="./css/common.css?00000001" />
+	<link rel="stylesheet" href="./css/app.css?00000001" />
+	<link rel="stylesheet" href="./css/game.css?00000001" />
+
+	<!-- JavaScript の読み込み -->
+	<script src="./js/jquery-1.11.0.min.js?00000001"></script>
+	<script src="./js/jquery.virtualevent.js?00000001"></script>
+	<script src="./js/config.js?00000001"></script>
+	<script src="./js/quizdata.js"></script>
+	<script src="./js/app.js?00000001"></script>
+	<script src="./js/quiz.js?00000001"></script>
+	<script src="./js/d2.js?00000001"></script>
+	
+</head>
+<body>
+
+<div id="main_body">
+	<div id="quiz_header">
+		<div id="quiz_header_issue"></div>
+		<div id="quiz_header_lv"></div>
+		<div id="quiz_header_num1" class="quiz_header_num"></div>
+		<div id="quiz_header_num0" class="quiz_header_num"></div>
+		<div id="quiz_header_cate"></div>
+		<div id="quiz_header_turn"><span id="turn_color">黒番</span> <span id="turn_no">000</span>手目</div>
+	</div>
+
+	<div id="board">
+	</div>
+
+	<div id="quiz_footer">
+		<div>
+			<span id="cb_undo" class="btn btnM"></span>
+			<span id="cb_trial" class="btn btnM"></span>
+			<span id="cb_trial_end" class="btn btnM" style="display:none;"></span>
+			<span id="cb_reset" class="btn btnM"></span>
+			<span id="cb_giveup" class="btn btnM"></span>
+			<span id="cb_back_detail" class="btn btnM"></span>
+			<span id="cb_menu" class="btn btnM"></span>
+		</div>
+		<div id="trial_text" style="display:none;">
+			検討画面です。
+		</div>
+		<div id="quiz_text_window" class="game" style="display:none;">
+	        <div id="quiz_text_window_text">
+			問題表示ウィンドウのテストです。<br>
+			１２３４５６７８９０１２３４５６<br>
+			１２３４５６７８９０１２３４５６
+			</div>
+			<div id="quiz_text_window_control">
+				<span class="btn sysBtn close">ＯＫ</span>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div class="effectBox" id="effectSuccess" style="display:none;"><div class="answer_mark correct"></div></div>
+<div class="effectBox" id="effectFailue" style="display:none;"><div class="answer_mark miss"></div></div>
+
+
+
+<div class="modal light" id="menuModal" style="display:none;">
+<div class="modalBody">
+<div class="modalMain">
+	<table>
+	<caption>■　メニュー　■</caption>
+	<tbody>
+	<tr>
+		<td><span id="cb_back_top">トップページ</span></td>
+	</tr>
+	<tr>
+		<td><span id="cb_back_level">難易度選択</span></td>
+	</tr>
+	<tr>
+		<td><span id="cb_setting">設定</span></td>
+	</tr>
+	<tr>
+		<td><span id="cb_help" class="btn">操作説明</span></td>
+	</tr>
+	<tr>
+		<td><span class="btn sysBtn close">閉じる</span></td>
+	</tr>
+	</tbody>
+	</table>
+
+</div>
+</div>
+</div>
+
+
+<div class="cover" id="gameCover" style="display:none;"></div>
+<div class="cover" id="appCover"></div>
+
+</body>
+</html>

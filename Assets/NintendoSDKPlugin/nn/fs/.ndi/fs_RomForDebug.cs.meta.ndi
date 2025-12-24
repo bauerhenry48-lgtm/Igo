@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs_RomForDebug.cs.meta",
+  "InitialDate": "2018-07-26T06:55:34.8838867+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "beb058256c35b929a2d99d924651313b8c845d2c.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "e653d83e-13ff-4a54-9d58-d4c6bed84ab6"
+    }
+  },
+  "Binaries": {
+    "e653d83e-13ff-4a54-9d58-d4c6bed84ab6": {
+      "Id": "e653d83e-13ff-4a54-9d58-d4c6bed84ab6",
+      "PackageExpectedSignature": "beb058256c35b929a2d99d924651313b8c845d2c.262",
+      "DateRecorded": "2018-07-25T22:55:34.8838867Z",
+      "BackupPath": ""
+    }
+  }
+}

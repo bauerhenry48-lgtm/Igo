@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs_Result.public.cs",
+  "InitialDate": "2018-07-26T06:55:34.860945+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "00b0cd334f418e4bcbeb0fc2b7658cbaa4014521.3638",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "98ee69a8-d1de-4ecd-aeb2-8fb6d5b4f871"
+    }
+  },
+  "Binaries": {
+    "98ee69a8-d1de-4ecd-aeb2-8fb6d5b4f871": {
+      "Id": "98ee69a8-d1de-4ecd-aeb2-8fb6d5b4f871",
+      "PackageExpectedSignature": "00b0cd334f418e4bcbeb0fc2b7658cbaa4014521.3638",
+      "DateRecorded": "2018-07-25T22:55:34.860945Z",
+      "BackupPath": ""
+    }
+  }
+}

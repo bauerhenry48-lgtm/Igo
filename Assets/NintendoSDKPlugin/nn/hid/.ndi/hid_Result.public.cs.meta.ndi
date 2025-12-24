@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_Result.public.cs.meta",
+  "InitialDate": "2018-07-26T06:55:35.1810897+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "e6ad715aa1aab59c7dfdd6e2a3d6e8fee234995f.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "d8d5e712-1776-4f1a-b53f-771606bb16df"
+    }
+  },
+  "Binaries": {
+    "d8d5e712-1776-4f1a-b53f-771606bb16df": {
+      "Id": "d8d5e712-1776-4f1a-b53f-771606bb16df",
+      "PackageExpectedSignature": "e6ad715aa1aab59c7dfdd6e2a3d6e8fee234995f.262",
+      "DateRecorded": "2018-07-25T22:55:35.1810897Z",
+      "BackupPath": ""
+    }
+  }
+}

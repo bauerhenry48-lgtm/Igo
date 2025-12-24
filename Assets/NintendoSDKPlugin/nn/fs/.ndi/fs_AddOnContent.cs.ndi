@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs_AddOnContent.cs",
+  "InitialDate": "2018-07-26T06:55:34.7632076+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "4646d03216ecc57b224cab41589ea925e2b22c05.1839",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "5842a77f-f7cd-4658-a5e6-40ac47a1a9dc"
+    }
+  },
+  "Binaries": {
+    "5842a77f-f7cd-4658-a5e6-40ac47a1a9dc": {
+      "Id": "5842a77f-f7cd-4658-a5e6-40ac47a1a9dc",
+      "PackageExpectedSignature": "4646d03216ecc57b224cab41589ea925e2b22c05.1839",
+      "DateRecorded": "2018-07-25T22:55:34.7642051Z",
+      "BackupPath": ""
+    }
+  }
+}

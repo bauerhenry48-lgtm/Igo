@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "ngc_Api.cs.meta",
+  "InitialDate": "2018-07-26T06:55:36.9244263+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "3a1931708d164aae9950a6e29c6d00183c59764c.284",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "fde4abe8-3f10-4daa-b847-88502dfc19ff"
+    }
+  },
+  "Binaries": {
+    "fde4abe8-3f10-4daa-b847-88502dfc19ff": {
+      "Id": "fde4abe8-3f10-4daa-b847-88502dfc19ff",
+      "PackageExpectedSignature": "3a1931708d164aae9950a6e29c6d00183c59764c.284",
+      "DateRecorded": "2018-07-25T22:55:36.9294355Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_NpadCommon.cs",
+  "InitialDate": "2018-07-26T06:55:35.0464621+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "e3af9ea5e7018618920580f4f3a27df5ea462ae0.9689",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "771b6208-ffc7-42e6-aed1-66e0906f8247"
+    }
+  },
+  "Binaries": {
+    "771b6208-ffc7-42e6-aed1-66e0906f8247": {
+      "Id": "771b6208-ffc7-42e6-aed1-66e0906f8247",
+      "PackageExpectedSignature": "e3af9ea5e7018618920580f4f3a27df5ea462ae0.9689",
+      "DateRecorded": "2018-07-25T22:55:35.0464621Z",
+      "BackupPath": ""
+    }
+  }
+}

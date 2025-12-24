@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "util_Color4u8.cs",
+  "InitialDate": "2018-07-26T06:55:37.0849949+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "bdac9aac4a1e053ee6638d2702aa8702fc0d11ea.1329",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "9470096c-c028-4bfa-af31-eac23ba092fb"
+    }
+  },
+  "Binaries": {
+    "9470096c-c028-4bfa-af31-eac23ba092fb": {
+      "Id": "9470096c-c028-4bfa-af31-eac23ba092fb",
+      "PackageExpectedSignature": "bdac9aac4a1e053ee6638d2702aa8702fc0d11ea.1329",
+      "DateRecorded": "2018-07-25T22:55:37.0849949Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_Result.controllerSupport.cs",
+  "InitialDate": "2018-07-26T06:55:35.1731113+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "b5a17433dd8f412467b31556164de3400e5a27ce.1322",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "9105761a-a815-40ed-91a3-9229ede28c48"
+    }
+  },
+  "Binaries": {
+    "9105761a-a815-40ed-91a3-9229ede28c48": {
+      "Id": "9105761a-a815-40ed-91a3-9229ede28c48",
+      "PackageExpectedSignature": "b5a17433dd8f412467b31556164de3400e5a27ce.1322",
+      "DateRecorded": "2018-07-25T22:55:35.1731113Z",
+      "BackupPath": ""
+    }
+  }
+}

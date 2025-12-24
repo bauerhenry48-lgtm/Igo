@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "fs_SaveData.cs.meta",
+  "InitialDate": "2018-07-26T06:55:34.8998426+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "7cb2ac5c52b7fcaa72fb1fea1f981e80b4fbe74c.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "f095678b-d758-4755-a758-332990243376"
+    }
+  },
+  "Binaries": {
+    "f095678b-d758-4755-a758-332990243376": {
+      "Id": "f095678b-d758-4755-a758-332990243376",
+      "PackageExpectedSignature": "7cb2ac5c52b7fcaa72fb1fea1f981e80b4fbe74c.262",
+      "DateRecorded": "2018-07-25T22:55:34.8998426Z",
+      "BackupPath": ""
+    }
+  }
+}

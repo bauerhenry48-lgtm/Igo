@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "account.meta",
+  "InitialDate": "2018-07-26T06:55:34.3253785+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "b3413ef950567d0f332722b11ea21d65cb1c6fa3.172",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "78c1f362-dd48-46d9-a121-ce619a6d0e5c"
+    }
+  },
+  "Binaries": {
+    "78c1f362-dd48-46d9-a121-ce619a6d0e5c": {
+      "Id": "78c1f362-dd48-46d9-a121-ce619a6d0e5c",
+      "PackageExpectedSignature": "b3413ef950567d0f332722b11ea21d65cb1c6fa3.172",
+      "DateRecorded": "2018-07-25T22:55:34.3253785Z",
+      "BackupPath": ""
+    }
+  }
+}

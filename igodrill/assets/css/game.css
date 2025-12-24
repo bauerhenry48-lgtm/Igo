@@ -1,0 +1,376 @@
+@charset "utf-8";
+
+/**
+ * 盤面と石
+ *
+ */
+
+/* 盤面 */
+#board {
+	-webkit-box-sizing	: border-box;
+	box-sizing			: border-box;
+
+	background-repeat	: no-repeat;
+	-webkit-background-size	: 320px 320px;
+	background-size			: 320px 320px;
+
+	width				: 320px;
+	height				: 320px;
+	position			: relative;
+}
+
+#board .stoneW {
+	color				: black;
+}
+#board .stoneB {
+	color				: white;
+}
+
+/* 19路盤 */
+.board19 {
+	padding				: 8px;
+	background-image	: url("img/D-1/D1_board01.png");
+}
+
+.board19 .board-row {
+	width				: 304px;
+	height				: 16px;
+}
+
+.board19 .cell {
+	width 				: 16px;
+	height				: 16px;
+	float				: left;
+}
+
+.board19 .stone {
+	-webkit-background-size	: 16px 16px;
+	background-size			: 16px 16px;
+	background-repeat       : no-repeat;
+
+	line-height			: 1.0;
+	width				: 16px;
+	height				: 16px;
+}
+
+.board19 .stoneW {
+	background-image	: url("img/D-1/D1_stone01_w.png");
+	text-shadow			: 1px 1px 2px #666;
+}
+
+.board19 .stoneB {
+	background-image	: url("img/D-1/D1_stone01_b.png");
+	text-shadow			: 1px 1px 2px #ccc;
+}
+
+/* 19路盤抜粋(13路) */
+
+.board13 {
+	padding				: 4px;
+	background-image	: url("img/D-1/D1_board02.png");
+}
+
+.board13 .board-row {
+	width				: 312px;
+	height				: 24px;
+}
+
+.board13.rt {
+	background-image	: url("img/D-1/D1_board03.png");
+}
+.board13.rb {
+	background-image	: url("img/D-1/D1_board04.png");
+}
+.board13.lb {
+	background-image	: url("img/D-1/D1_board05.png");
+}
+
+.board13 .cell {
+	width				: 24px;
+	height				: 24px;
+	float				: left;
+}
+
+.board13 .stone {
+	-webkit-background-size	: 24px 24px;
+	background-size			: 24px 24px;
+	background-repeat       : no-repeat;
+
+	line-height			: 1.0;
+	width				: 24px;
+	height				: 24px;
+}
+
+.board13 .stone {
+	text-align			: center;
+	font-size			: 20px;
+	line-height			: 24px;
+	font-weight			: bold;
+}
+
+.board13 .stoneW {
+	background-image	: url("img/D-1/D1_stone02_w.png");
+	text-shadow			: 1px 1px 2px #666;
+}
+
+.board13 .stoneB {
+	background-image	: url("img/D-1/D1_stone02_b.png");
+	text-shadow			: 1px 1px 2px #ccc;
+}
+
+/* マーク */
+#board .mark {
+	color				: red;
+	line-height			: 1.0;
+	text-shadow			: 1px 1px 1px #000;
+}
+
+/* カーソル */
+#cursor {
+	diaplay		: none;
+	position	: absolute;
+	top			: 0;
+	left		: 0;
+}
+#cursor0, #cursor1 {
+	diaplay		: none;
+	position	: absolute;
+	top			: 0;
+	left		: 0;
+}
+#board.board19 #cursor0 {
+	background-image	: url("img/D-1/D1_cursor01.png");
+}
+#board.board19 #cursor1 {
+	background-image	: url("img/D-1/D1_cursor01.png");
+	background-position	: 0 -24px;
+}
+#board.board19 #cursor div {
+	-webkit-background-size	: 24px 48px;
+	background-size			: 24px 48px;
+
+	width				: 24px;
+	height				: 24px;
+	margin				: -4px 0 0 -4px;
+}
+#board.board13 #cursor0 {
+	background-image	: url("img/D-1/D1_cursor02.png");
+}
+#board.board13 #cursor1 {
+	background-image	: url("img/D-1/D1_cursor02.png");
+	background-position	: 0 -30px;
+}
+#board.board13 #cursor div {
+	-webkit-background-size	: 30px 60px;
+	background-size			: 30px 60px;
+
+	width				: 30px;
+	height				: 30px;
+	margin				: -3px 0 0 -3px;
+}
+
+/**
+ * UI
+ *
+ */
+
+/* 問題表示ウィンドウ */
+#text-window {
+	border: 2px solid #000;
+	color: black;
+	background-color: white;
+	font-size: 24px;
+	padding: 0.5em;
+	
+	height: 4em;
+}
+
+#trial_text {
+	border				: ridge 4px #695235;
+	color				: #000000;
+	background-color	: #ffffff;
+
+	width				: 320px;
+	height				: 42px;
+	-webkit-box-sizing	: border-box;
+	box-sizing			: border-box;
+
+	font-size			: 16px;
+	text-align			: left;
+	letter-spacing		: 0.2em;
+	line-height			: 1.2em;
+	padding				: 0.1em 0.6em;
+
+
+	position			: absolute;
+	left				: 0;
+	top					: 42px;
+}
+
+
+/** クリア演出 */
+.effectBox {
+	position						: absolute;
+	top								: 0;
+	left							: 0;
+	width							: 100%;
+}
+
+.answer_mark {
+	background-image	: url("img/D-1/answer.png");
+	-webkit-background-size	: 320px 640px;
+	background-size			: 320px 640px;
+
+	width				: 320px;
+	height				: 320px;
+
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+
+	margin-top			: 40px;
+}
+.answer_mark.correct {
+	background-position	: 0 -0px;
+}
+.answer_mark.miss {
+	background-position	: 0 -320px;
+}
+
+.effect-success {
+	-webkit-animation-name			: anim-effect-success;
+	-webkit-animation-duration		: 1s;
+	-webkit-animation-play-state	: running;
+
+	animation-name					: anim-effect-success;
+	animation-duration				: 1s;
+	animation-play-state			: running;
+	
+	position						: absolute;
+	top								: 0;
+	left							: 0;
+	width							: 100%;
+	text-align						: center;
+}
+
+@-webkit-keyframes anim-effect-success {
+	from {
+		-webkit-animation-timing-function	: ease-in;
+		filter						: alpha(opacity=0);
+		-moz-opacity				: 0;
+		opacity						: 0;
+	}
+	50% {
+		filter						: alpha(opacity=1);
+		-moz-opacity				: 1;
+		opacity						: 1;
+	}
+	99.9%, to {
+	}
+}
+@keyframes anim-effect-success {
+	from {
+		animation-timing-function	: ease-in;
+		filter						: alpha(opacity=0);
+		-moz-opacity				: 0;
+		opacity						: 0;
+	}
+	50% {
+		filter						: alpha(opacity=1);
+		-moz-opacity				: 1;
+		opacity						: 1;
+	}
+	99.9%, to {
+	}
+}
+
+.effect-failue {
+	-webkit-animation-name			: anim-effect-failue;
+	-webkit-animation-duration		: 1s;
+	-webkit-animation-play-state	: running;
+
+	animation-name					: anim-effect-failue;
+	animation-duration				: 1s;
+	animation-play-state			: running;
+	
+	position						: absolute;
+	top								: 0;
+	left							: 0;
+	width							: 100%;
+	text-align						: center;
+}
+
+@-webkit-keyframes anim-effect-failue {
+	from {
+		-webkit-animation-timing-function	: ease-in;
+		filter						: alpha(opacity=0);
+		-moz-opacity				: 0;
+		opacity						: 0;
+	}
+	50% {
+		filter						: alpha(opacity=1);
+		-moz-opacity				: 1;
+		opacity						: 1;
+	}
+	99.9%, to {
+	}
+}
+@keyframes anim-effect-failue {
+	from {
+		animation-timing-function	: ease-in;
+		filter						: alpha(opacity=0);
+		-moz-opacity				: 0;
+		opacity						: 0;
+	}
+	50% {
+		filter						: alpha(opacity=1);
+		-moz-opacity				: 1;
+		opacity						: 1;
+	}
+	99.9%, to {
+	}
+}
+
+.effect-miss {
+	-webkit-animation-name			: anim-effect-miss;
+	-webkit-animation-duration		: 0.4s;
+	-webkit-animation-play-state	: running;
+
+	animation-name					: anim-effect-miss;
+	animation-duration				: 0.4s;
+	animation-play-state			: running;
+	
+	position						: absolute;
+	top								: 0;
+	left							: 0;
+	width							: 100%;
+	text-align						: center;
+}
+
+@-webkit-keyframes anim-effect-miss {
+	from {
+		-webkit-animation-timing-function	: ease-in;
+		filter						: alpha(opacity=1);
+		-moz-opacity				: 1;
+		opacity						: 1;
+	}
+	99.9%, to {
+		filter						: alpha(opacity=0);
+		-moz-opacity				: 0;
+		opacity						: 0;
+	}
+}
+@keyframes anim-effect-miss {
+	from {
+		animation-timing-function	: ease-in;
+		filter						: alpha(opacity=1);
+		-moz-opacity				: 1;
+		opacity						: 1;
+	}
+	99.9%, to {
+		filter						: alpha(opacity=0);
+		-moz-opacity				: 0;
+		opacity						: 0;
+	}
+}
+

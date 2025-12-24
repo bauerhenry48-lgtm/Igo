@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_NpadJoyRight.cs",
+  "InitialDate": "2018-07-26T06:55:35.1411967+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "eb316649abf5d8fca4f6ae41dd7a157b922551b0.2402",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "880927d2-ed7e-418d-9a95-350ca8958d52"
+    }
+  },
+  "Binaries": {
+    "880927d2-ed7e-418d-9a95-350ca8958d52": {
+      "Id": "880927d2-ed7e-418d-9a95-350ca8958d52",
+      "PackageExpectedSignature": "eb316649abf5d8fca4f6ae41dd7a157b922551b0.2402",
+      "DateRecorded": "2018-07-25T22:55:35.1411967Z",
+      "BackupPath": ""
+    }
+  }
+}

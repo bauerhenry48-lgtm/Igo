@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "aoc.meta",
+  "InitialDate": "2018-07-26T06:55:34.618593+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "583944b069616c2aa688550011cbc319ab32a998.172",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "696a8e5d-1372-4b5d-b8a2-a1dc50713523"
+    }
+  },
+  "Binaries": {
+    "696a8e5d-1372-4b5d-b8a2-a1dc50713523": {
+      "Id": "696a8e5d-1372-4b5d-b8a2-a1dc50713523",
+      "PackageExpectedSignature": "583944b069616c2aa688550011cbc319ab32a998.172",
+      "DateRecorded": "2018-07-25T22:55:34.618593Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Library/
+Temp/
+obj/
+[Bb]uild/
+[Bb]uilds/
+Logs/
+UserSettings/
+

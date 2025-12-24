@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "account_Api.cs",
+  "InitialDate": "2018-07-26T06:55:34.5148843+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "fc242bd76dc341d456cbdfcf17cbb25c48346467.4364",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "c8cb75f5-ede6-4775-9a23-1eb76d3b42ca"
+    }
+  },
+  "Binaries": {
+    "c8cb75f5-ede6-4775-9a23-1eb76d3b42ca": {
+      "Id": "c8cb75f5-ede6-4775-9a23-1eb76d3b42ca",
+      "PackageExpectedSignature": "fc242bd76dc341d456cbdfcf17cbb25c48346467.4364",
+      "DateRecorded": "2018-07-25T22:55:34.5148843Z",
+      "BackupPath": ""
+    }
+  }
+}

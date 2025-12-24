@@ -1,0 +1,32 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2017
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Igo_Classroom", "Igo_Classroom.csproj", "{89FDDB62-6B78-27E8-6782-A48F436CBD25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Igo_Classroom.Plugins", "Igo_Classroom.Plugins.csproj", "{211AB5FA-8DAE-C361-1257-34BDA2FE57D4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Igo_Classroom.Editor", "Igo_Classroom.Editor.csproj", "{AF28AF78-8153-2265-F645-6D8AFAF59644}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89FDDB62-6B78-27E8-6782-A48F436CBD25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89FDDB62-6B78-27E8-6782-A48F436CBD25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89FDDB62-6B78-27E8-6782-A48F436CBD25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89FDDB62-6B78-27E8-6782-A48F436CBD25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{211AB5FA-8DAE-C361-1257-34BDA2FE57D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{211AB5FA-8DAE-C361-1257-34BDA2FE57D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{211AB5FA-8DAE-C361-1257-34BDA2FE57D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{211AB5FA-8DAE-C361-1257-34BDA2FE57D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF28AF78-8153-2265-F645-6D8AFAF59644}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF28AF78-8153-2265-F645-6D8AFAF59644}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF28AF78-8153-2265-F645-6D8AFAF59644}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF28AF78-8153-2265-F645-6D8AFAF59644}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

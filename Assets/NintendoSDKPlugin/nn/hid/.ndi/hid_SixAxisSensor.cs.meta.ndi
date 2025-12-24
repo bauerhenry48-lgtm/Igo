@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_SixAxisSensor.cs.meta",
+  "InitialDate": "2018-07-26T06:55:35.1960497+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "a502c0afcc3008a084b13f11f551fdf274318289.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "ec085e24-fcb4-4fb3-ae19-73c4bfa11535"
+    }
+  },
+  "Binaries": {
+    "ec085e24-fcb4-4fb3-ae19-73c4bfa11535": {
+      "Id": "ec085e24-fcb4-4fb3-ae19-73c4bfa11535",
+      "PackageExpectedSignature": "a502c0afcc3008a084b13f11f551fdf274318289.262",
+      "DateRecorded": "2018-07-25T22:55:35.197047Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_VibrationDeviceApi.cs.meta",
+  "InitialDate": "2018-07-26T06:55:35.229958+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "1ae161aa1b34b9cb0137a321a2c6d192b2340493.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "5477a4b9-5dd2-43db-9c7e-b8131d541634"
+    }
+  },
+  "Binaries": {
+    "5477a4b9-5dd2-43db-9c7e-b8131d541634": {
+      "Id": "5477a4b9-5dd2-43db-9c7e-b8131d541634",
+      "PackageExpectedSignature": "1ae161aa1b34b9cb0137a321a2c6d192b2340493.262",
+      "DateRecorded": "2018-07-25T22:55:35.229958Z",
+      "BackupPath": ""
+    }
+  }
+}

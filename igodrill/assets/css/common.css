@@ -1,0 +1,193 @@
+@charset "utf-8";
+
+/* YUI 3.5.0 reset.css (http://developer.yahoo.com/yui/3/cssreset/) - http://cssreset.com */
+html{color:#000;background:#FFF}body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,fieldset,legend,input,textarea,p,blockquote,th,td{margin:0;padding:0}table{border-collapse:collapse;border-spacing:0}fieldset,img{border:0}address,caption,cite,code,dfn,em,strong,th,var{font-style:normal;font-weight:normal}ol,ul{list-style:none}caption,th{text-align:left}h1,h2,h3,h4,h5,h6{font-size:100%;font-weight:normal}q:before,q:after{content:''}abbr,acronym{border:0;font-variant:normal}sup{vertical-align:text-top}sub{vertical-align:text-bottom}input,textarea,select{font-family:inherit;font-size:inherit;font-weight:inherit}input,textarea,select{*font-size:100%}legend{color:#000}#yui3-css-stamp.cssreset{display:none}
+
+/******************************************************************************
+
+ 共通
+
+******************************************************************************/
+
+html {
+	/* font-family		: verdana, sans-serif; */
+	-webkit-user-select			: none;
+	-webkit-touch-callout		: none;
+	-webkit-tap-highlight-color	: rgba(0,0,0,0);
+	user-select					: none;
+	touch-callout				: none;
+	tap-highlight-color			: rgba(0,0,0,0);
+}
+
+a,
+a:visited,
+a:hover,
+a:active {
+	text-decoration			: none;
+	color					: #000000;
+}
+table, tbody, tr, td, span {
+	position:relative;
+}
+
+
+/******************************************************************************
+  縦向きと横向きの設定
+******************************************************************************/
+@media only screen and (orientation : portrait) { /*縦向き*/
+	body {
+		-webkit-transform	: rotate(0deg);
+		transform			: rotate(0deg);
+	}
+}
+@media only screen and (orientation : landscape) { /*横向き*/
+	body {
+		-webkit-transform	: rotate(90deg);
+		transform			: rotate(90deg);
+
+		-webkit-transform	: rotate(0deg);
+		transform			: rotate(0deg);
+	}
+}
+
+/******************************************************************************
+  画面ごとの設定
+******************************************************************************/
+ 
+@media screen and (max-width: 360px) {
+}
+@media screen and (min-width: 360px) {
+}
+@media screen and (max-width: 512px) {
+}
+@media screen and (min-width: 513px) {
+}
+@media screen and (min-width: 769px) {
+}
+
+
+
+
+
+/* 全体の設定 */
+html, body {
+	position			: relative;
+	background-color	: #978560;
+	-webkit-box-sizing	: border-box;
+	box-sizing			: border-box;
+
+	width				: 100%;
+	height				: 100%;
+	margin				: 0;
+	padding				: 0;
+}
+
+/* ボタン */
+.btn {
+	display					: block;
+	cursor					: pointer;
+}
+td.btn {
+	display					: table-cell;
+}
+.btn a {
+	display					: block;
+	width					: 100%;
+	height					: 100%;
+}
+
+.btnM {
+	display					: inline-block;
+	-webkit-box-sizing		: border-box;
+	box-sizing				: border-box;
+
+	-webkit-background-size	: 106px 126px;
+	background-size			: 106px 126px;
+
+	width					: 106px;
+	height					: 42px;
+
+	position				: absolute;
+}
+
+.sysBtn {
+	display					: inline-block;
+	-webkit-box-sizing		: border-box;
+	box-sizing				: border-box;
+
+	width					: 100px;
+	height					: 32px;
+	line-height				: 32px;
+	
+	font-weight				: bold;
+	color					: #000000;
+
+	border					: solid 1px #694914;
+	   -moz-border-radius	: 8px;
+	-webkit-border-radius	: 8px;
+	        border-radius	: 8px;
+
+	background-color		: #ffffff;
+}
+
+.sysBtn.tch-active {
+	background-color		: #FCD209;
+}
+
+
+
+/* モーダル */
+.modal {
+	background-color	: rgba(0, 0, 0, 0.6);
+	width				: 100%;
+	height				: 100%;
+	position			: absolute;
+	left				: 0;
+	top					: 0;
+}
+.modal.light {
+	background-color	: rgba(256, 256, 256, 0);
+}
+.modalBody {
+	width				: 320px;
+	position			: relative;
+	margin				: 0 auto;
+}
+.modalMain {
+	background-color	: #F7F3E7;
+	border				: ridge 5px #A67E3C;
+	-webkit-box-sizing	: border-box;
+	box-sizing			: border-box;
+
+	width				: 90%;
+	padding				: 1em;
+
+	position			: absolute;
+	left				: 5%;
+	top					: 50px;
+}
+.modalMain table {
+	margin				: 0 auto;
+}
+.modalMain caption {
+	text-align			: center;
+}
+
+.modalMain td {
+	text-align			: center;
+	padding				: 0.4em;
+}
+.modalMain td.left {
+	text-align			: left;
+}
+
+
+/* カバー */
+.cover {
+	width			: 100%;
+	height			: 100%;
+	position		: absolute;
+	left			: 0;
+	top				: 0;
+}
+

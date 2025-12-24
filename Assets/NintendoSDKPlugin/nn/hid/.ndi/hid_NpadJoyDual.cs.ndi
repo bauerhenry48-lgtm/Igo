@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "hid_NpadJoyDual.cs",
+  "InitialDate": "2018-07-26T06:55:35.1092974+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "0e81f516b9d29aecc08f01edf5d4ae4a4ea99381.2393",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "b3e6b750-902f-401d-8678-dec5f89c09ec"
+    }
+  },
+  "Binaries": {
+    "b3e6b750-902f-401d-8678-dec5f89c09ec": {
+      "Id": "b3e6b750-902f-401d-8678-dec5f89c09ec",
+      "PackageExpectedSignature": "0e81f516b9d29aecc08f01edf5d4ae4a4ea99381.2393",
+      "DateRecorded": "2018-07-25T22:55:35.1092974Z",
+      "BackupPath": ""
+    }
+  }
+}

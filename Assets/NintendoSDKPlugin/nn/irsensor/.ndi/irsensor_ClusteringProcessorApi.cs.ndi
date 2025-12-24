@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "irsensor_ClusteringProcessorApi.cs",
+  "InitialDate": "2018-07-26T06:55:35.2947851+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "6c5e4555000e587049da62cc31317fbd7bc40772.2001",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "21d72f7f-c03f-4143-ae61-ec379d5d22a7"
+    }
+  },
+  "Binaries": {
+    "21d72f7f-c03f-4143-ae61-ec379d5d22a7": {
+      "Id": "21d72f7f-c03f-4143-ae61-ec379d5d22a7",
+      "PackageExpectedSignature": "6c5e4555000e587049da62cc31317fbd7bc40772.2001",
+      "DateRecorded": "2018-07-25T22:55:35.2947851Z",
+      "BackupPath": ""
+    }
+  }
+}

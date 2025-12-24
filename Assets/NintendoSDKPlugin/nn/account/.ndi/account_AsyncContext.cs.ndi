@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "account_AsyncContext.cs",
+  "InitialDate": "2018-07-26T06:55:34.5467851+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "85a083c62c04e03d6e89b597eb05db12fe120d5c.3310",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "74f938f6-5590-4058-8b66-76dfb18c7664"
+    }
+  },
+  "Binaries": {
+    "74f938f6-5590-4058-8b66-76dfb18c7664": {
+      "Id": "74f938f6-5590-4058-8b66-76dfb18c7664",
+      "PackageExpectedSignature": "85a083c62c04e03d6e89b597eb05db12fe120d5c.3310",
+      "DateRecorded": "2018-07-25T22:55:34.5467851Z",
+      "BackupPath": ""
+    }
+  }
+}

@@ -1,0 +1,24 @@
+﻿{
+  "Version": "2.0.0",
+  "EnvironmentFileName": "irsensor_ImageProcessorTypes.cs.meta",
+  "InitialDate": "2018-07-26T06:55:35.9819472+08:00",
+  "ReleaseInstallationSequence": [
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b"
+  ],
+  "Tracking": {
+    "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b": {
+      "ExpectedSignature": "aa6b3a7446ac1e3b176eacd380e94e1dd9ae3877.262",
+      "PackageId": "14f60e5a-e4fd-44aa-bbb9-ad1e2032610b",
+      "Type": 0,
+      "BinaryId": "9438b403-6836-488b-a13f-789edfd03f4c"
+    }
+  },
+  "Binaries": {
+    "9438b403-6836-488b-a13f-789edfd03f4c": {
+      "Id": "9438b403-6836-488b-a13f-789edfd03f4c",
+      "PackageExpectedSignature": "aa6b3a7446ac1e3b176eacd380e94e1dd9ae3877.262",
+      "DateRecorded": "2018-07-25T22:55:35.9819472Z",
+      "BackupPath": ""
+    }
+  }
+}
