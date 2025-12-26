@@ -379,6 +379,13 @@ public class csProblemMgr : MonoBehaviour {
     Texture txSetSel;
     Texture txScrollUp;
     Texture txScrollDown;
+    // Individual choice button textures
+    Texture txChoiceBtn1;
+    Texture txChoiceBtn2;
+    Texture txChoiceBtn3;
+    Texture txChoiceBtn1Focus;
+    Texture txChoiceBtn2Focus;
+    Texture txChoiceBtn3Focus;
     Texture[] txReturnArrowState = new Texture[3];
     Texture[] txNextArrowState = new Texture[3];
     Texture txReturnArrow;
@@ -695,6 +702,19 @@ public class csProblemMgr : MonoBehaviour {
         isSetSel = false;
         txScrollUp = Resources.Load<Texture>("PNG/COMN/COMN_btn_scroll_up_1");
         txScrollDown = Resources.Load<Texture>("PNG/COMN/COMN_btn_scroll_down_3");
+        // Load choice button textures (fallback to main button if specific textures don't exist)
+        txChoiceBtn1 = Resources.Load<Texture>("PNG/COMN/Windows/COMN_btn_choice1");
+        if (txChoiceBtn1 == null) txChoiceBtn1 = Resources.Load<Texture>("PNG/TR-1/TR1_window_s");
+        txChoiceBtn1Focus = Resources.Load<Texture>("PNG/COMN/Windows/COMN_btn_choice1_cursor");
+        if (txChoiceBtn1Focus == null) txChoiceBtn1Focus = Resources.Load<Texture>("PNG/TR-1/TR1_window_c");
+        txChoiceBtn2 = Resources.Load<Texture>("PNG/COMN/Windows/COMN_btn_choice2");
+        if (txChoiceBtn2 == null) txChoiceBtn2 = Resources.Load<Texture>("PNG/TR-1/TR1_window_s");
+        txChoiceBtn2Focus = Resources.Load<Texture>("PNG/COMN/Windows/COMN_btn_choice2_cursor");
+        if (txChoiceBtn2Focus == null) txChoiceBtn2Focus = Resources.Load<Texture>("PNG/TR-1/TR1_window_c");
+        txChoiceBtn3 = Resources.Load<Texture>("PNG/COMN/Windows/COMN_btn_choice3");
+        if (txChoiceBtn3 == null) txChoiceBtn3 = Resources.Load<Texture>("PNG/TR-1/TR1_window_s");
+        txChoiceBtn3Focus = Resources.Load<Texture>("PNG/COMN/Windows/COMN_btn_choice3_cursor");
+        if (txChoiceBtn3Focus == null) txChoiceBtn3Focus = Resources.Load<Texture>("PNG/TR-1/TR1_window_c");
         for (int i = 0; i < 3; i++)
         {
             txReturnArrowState[i] = Resources.Load<Texture>("PNG/TR-1/TR1_btn_retrun_" + (i + 1));
@@ -3125,38 +3145,118 @@ public class csProblemMgr : MonoBehaviour {
 
         if (isSetSel == true)
         {
-            MyDrawTexture(m_ptSelView.x, m_ptSelView.y, txSel);//m_SelView.draw(m_ptSelView.x, m_ptSelView.y);
-            MyDrawTexture(743, 364/*368*/, txScrollUp);
-            MyDrawTexture(743, 450/*446*/, txScrollDown);
+            // Draw individual choice buttons instead of toggle buttons
+            if (m_probType == PROB_YES_NO)
+            {
+                // Draw 2 choice buttons for Yes/No (text will be drawn at the end of method)
+                float btnX = 443f;
+                float btnY1 = 384f;
+                float btnY2 = 450f;
+                
+                // Use normal button texture size as reference to ensure consistent sizing
+                Texture refTexture = txChoiceBtn1 != null ? txChoiceBtn1 : txChoiceBtn1Focus;
+                float btnWidth = refTexture != null ? refTexture.width : 200f;
+                float btnHeight = refTexture != null ? refTexture.height : 60f;
+                
+                // Draw all button textures with consistent size
+                // Draw button 1 (Yes/○) - upper button (index 0)
+                if (m_nAnsSelCursor == 0)
+                    DrawTextureFixedSize(btnX, btnY1, txChoiceBtn1Focus, btnWidth, btnHeight);
+                else
+                    MyDrawTexture(btnX, btnY1, txChoiceBtn1);
+                
+                // Draw button 2 (No/×) - lower button (index 1)
+                refTexture = txChoiceBtn2 != null ? txChoiceBtn2 : txChoiceBtn2Focus;
+                btnWidth = refTexture != null ? refTexture.width : 200f;
+                btnHeight = refTexture != null ? refTexture.height : 60f;
+                if (m_nAnsSelCursor == 1)
+                    DrawTextureFixedSize(btnX, btnY2, txChoiceBtn2Focus, btnWidth, btnHeight);
+                else
+                    MyDrawTexture(btnX, btnY2, txChoiceBtn2);
+                
+                // Text will be drawn at the end of drawBackGround() method to ensure it's on top
+            }
+            else if (m_probType == PROB_SPEC_TYPE)
+            {
+                // Draw all 3 choice buttons for stone type (text will be drawn at the end of method)
+                float btnX = 443f;
+                float btnY1 = 318f;
+                float btnY2 = 387f;
+                float btnY3 = 456f;
+                
+                // Use normal button texture size as reference to ensure consistent sizing
+                Texture refTexture = txChoiceBtn1 != null ? txChoiceBtn1 : txChoiceBtn1Focus;
+                float btnWidth = refTexture != null ? refTexture.width : 200f;
+                float btnHeight = refTexture != null ? refTexture.height : 60f;
+                
+                // Draw all button textures with consistent size
+                // Draw button 1 - upper button (index 0)
+                if (m_nAnsSelCursor == 0)
+                    DrawTextureFixedSize(btnX, btnY1, txChoiceBtn1Focus, btnWidth, btnHeight);
+                else
+                    MyDrawTexture(btnX, btnY1, txChoiceBtn1);
+                
+                // Draw button 2 - middle button (index 1)
+                refTexture = txChoiceBtn2 != null ? txChoiceBtn2 : txChoiceBtn2Focus;
+                btnWidth = refTexture != null ? refTexture.width : 200f;
+                btnHeight = refTexture != null ? refTexture.height : 60f;
+                if (m_nAnsSelCursor == 1)
+                    DrawTextureFixedSize(btnX, btnY2, txChoiceBtn2Focus, btnWidth, btnHeight);
+                else
+                    MyDrawTexture(btnX, btnY2, txChoiceBtn2);
+                
+                // Draw button 3 - lower button (index 2)
+                refTexture = txChoiceBtn3 != null ? txChoiceBtn3 : txChoiceBtn3Focus;
+                btnWidth = refTexture != null ? refTexture.width : 200f;
+                btnHeight = refTexture != null ? refTexture.height : 60f;
+                if (m_nAnsSelCursor == 2)
+                    DrawTextureFixedSize(btnX, btnY3, txChoiceBtn3Focus, btnWidth, btnHeight);
+                else
+                    MyDrawTexture(btnX, btnY3, txChoiceBtn3);
+                
+                // Text will be drawn at the end of drawBackGround() method to ensure it's on top - all 3 answers
+            }
+            else
+            {
+                // For PROB_DIGIT, keep the old toggle system
+                MyDrawTexture(m_ptSelView.x, m_ptSelView.y, txSel);
+                MyDrawTexture(443, 384/*388*/, txScrollUp);
+                MyDrawTexture(443, 450/*446*/, txScrollDown);
+            }
         }
         
 
         int color = 0xFFFFFF | (m_nAlpha << 24);
 
+        // Don't show old center text display for YES_NO and SPEC_TYPE (answers are on buttons now)
         if ((m_nShowSelect % 2) != 0 || m_bShowAnswer == true)
         {
             if (m_bShowProbText == false)
             {
-                if (m_probType == PROB_SPEC_TYPE)
+                // Only show center text for PROB_DIGIT, not for YES_NO or SPEC_TYPE
+                if (m_probType != PROB_YES_NO && m_probType != PROB_SPEC_TYPE)
                 {
-                    //drawRectStr((int)m_ptSelView.x, (int)m_ptSelView.y, 210, 70, color, 24, ANCHOR_CENTER | ANCHOR_MIDDLE, m_sSelect);
-					if (m_ptSelView.x == 345 && m_ptSelView.y == 265)
-					{
-						MyDrawTexture(345, 265, txSel);
-						MyDrawTexture(302, 242, txAnswer);
-					}
-                    csGlobal.DrawTextByFont(m_ptSelView.x, m_ptSelView.y, txSel.width / 2, txSel.height / 2, 24, csGlobal.Text_MiddleCenter, m_sSelect);
-                }
-                else
-                {
-                    //drawRectStr((int)m_ptSelView.x, (int)m_ptSelView.y, 210, 70, color, 36, ANCHOR_CENTER | ANCHOR_MIDDLE, m_sSelect);
-                    if (m_ptSelView.x == 345 && m_ptSelView.y == 265)
+                    if (m_probType == PROB_SPEC_TYPE)
                     {
-                        MyDrawTexture(345, 265, txSel);
-                        MyDrawTexture(302, 242, txAnswer);
+                        //drawRectStr((int)m_ptSelView.x, (int)m_ptSelView.y, 210, 70, color, 24, ANCHOR_CENTER | ANCHOR_MIDDLE, m_sSelect);
+                        if (m_ptSelView.x == 345 && m_ptSelView.y == 265)
+                        {
+                            MyDrawTexture(345, 265, txSel);
+                            MyDrawTexture(302, 242, txAnswer);
+                        }
+                        csGlobal.DrawTextByFont(m_ptSelView.x - 200, m_ptSelView.y, txSel.width / 2, txSel.height / 2, 24, csGlobal.Text_MiddleCenter, m_sSelect);
                     }
-                    csGlobal.DrawTextByFont(m_ptSelView.x, m_ptSelView.y, txSel.width / 2, txSel.height / 2, 36, csGlobal.Text_MiddleCenter, m_sSelect);
+                    else
+                    {
+                        //drawRectStr((int)m_ptSelView.x, (int)m_ptSelView.y, 210, 70, color, 36, ANCHOR_CENTER | ANCHOR_MIDDLE, m_sSelect);
+                        if (m_ptSelView.x == 345 && m_ptSelView.y == 265)
+                        {
+                            MyDrawTexture(345, 265, txSel);
+                            MyDrawTexture(302, 242, txAnswer);
+                        }
+                        csGlobal.DrawTextByFont(m_ptSelView.x - 200 , m_ptSelView.y, txSel.width / 2, txSel.height / 2, 36, csGlobal.Text_MiddleCenter, m_sSelect);
 
+                    }
                 }
             }
         }
@@ -3236,6 +3336,49 @@ public class csProblemMgr : MonoBehaviour {
         ////else
         ////    csGlobal.MyDrawTexture(785, 500, txMainBtn);
         ////csGlobal.MyDrawTexture(785, 500, txBtnMovOn);
+        
+        // Draw answer text on top of everything (highest layer) for multiple choice questions
+        if (isSetSel == true && (m_probType == PROB_YES_NO || m_probType == PROB_SPEC_TYPE))
+        {
+            float btnX = 443f;
+            float btnWidth = (txChoiceBtn1 != null) ? txChoiceBtn1.width : 200f;
+            float btnHeight = (txChoiceBtn1 != null) ? txChoiceBtn1.height : 60f;
+            float textXOffset = -250f; // Move text 200 pixels to the left
+            float textYOffset = -5f; // Move text 10 pixels up
+            
+            if (m_probType == PROB_YES_NO)
+            {
+                // Draw all 2 answer texts on top
+                float btnY1 = 384f;
+                float btnY2 = 450f;
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 36, csGlobal.Text_MiddleCenter, "○");
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 36, csGlobal.Text_MiddleCenter, "×");
+            }
+            else if (m_probType == PROB_SPEC_TYPE)
+            {
+                // Draw all 3 answer texts on top
+                float btnY1 = 318f;
+                float btnY2 = 387f;
+                float btnY3 = 456f;
+                
+                string text1 = m_pProbEngine.m_pPInfo[m_nProbNum].m_szStoneTypeName[0];
+                if (csGlobal.m_pyon == 0 && csGlobal.m_kwon == 5 && csGlobal.m_jang == 4 && csCommon.instance.m_nCurProb == 118 && 0 == 0)
+                    text1 = "6";
+                
+                string text2 = m_pProbEngine.m_pPInfo[m_nProbNum].m_szStoneTypeName[1];
+                if (csGlobal.m_pyon == 0 && csGlobal.m_kwon == 5 && csGlobal.m_jang == 4 && csCommon.instance.m_nCurProb == 118 && 1 == 0)
+                    text2 = "6";
+                
+                string text3 = m_pProbEngine.m_pPInfo[m_nProbNum].m_szStoneTypeName[2];
+                if (csGlobal.m_pyon == 0 && csGlobal.m_kwon == 5 && csGlobal.m_jang == 4 && csCommon.instance.m_nCurProb == 118 && 2 == 0)
+                    text3 = "6";
+                
+                // Draw all 3 texts - ensure all are displayed
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text1);
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text2);
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY3 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text3);
+            }
+        }
     }
 
     void DrawStone()
@@ -4050,6 +4193,15 @@ public class csProblemMgr : MonoBehaviour {
         rcDraw.y = y * csGlobal.scaleH + csGlobal.upper;
         rcDraw.width = tx.width * csGlobal.scaleW / 2;//csc scale
         rcDraw.height = tx.height * csGlobal.scaleH / 2;//csc scale
+        GUI.DrawTexture(rcDraw, tx);
+    }
+    void DrawTextureFixedSize(float x, float y, Texture tx, float width, float height)
+    {
+        // Draw texture at a fixed size regardless of texture's actual dimensions
+        rcDraw.x = x * csGlobal.scaleW + csGlobal.left;
+        rcDraw.y = y * csGlobal.scaleH + csGlobal.upper;
+        rcDraw.width = width * csGlobal.scaleW / 2;//csc scale
+        rcDraw.height = height * csGlobal.scaleH / 2;//csc scale
         GUI.DrawTexture(rcDraw, tx);
     }
     void MyDrawTexture_2(float x, float y, Texture tx)
@@ -5100,69 +5252,168 @@ public class csProblemMgr : MonoBehaviour {
 				}
 			}
 
-            if (InputManager.Instance.IsTrigger(BTN.UP)
-                    || InputManager.Instance.IsTrigger(BTN.PD_L_UP)
-                    || InputManager.Instance.IsTrigger(BTN.PD_R_UP))
+            // For YES_NO and SPEC_TYPE, reverse UP/DOWN and add wraparound
+            if (m_probType == PROB_YES_NO || m_probType == PROB_SPEC_TYPE)
             {
-                //Debug.Log("1");
-                pressTime = Time.time;
-                responseTime = Time.time;
-                OnSelUp(1);
-                if (m_nAnsSelCursor >= nLimit)
-                    txScrollUp = csGlobal.instance.txScrollUp3;
-                else
-                    txScrollUp = csGlobal.instance.txScrollUp2;
-                txScrollDown = csGlobal.instance.txScrollDown1;
+                // Set nLimit first
+                if (m_probType == PROB_YES_NO)
+                    nLimit = 1;
+                else if (m_probType == PROB_SPEC_TYPE)
+                    nLimit = 2;
+                
+                // UP key - go to upper button (decrease cursor with wraparound)
+                if (InputManager.Instance.IsTrigger(BTN.UP)
+                        || InputManager.Instance.IsTrigger(BTN.PD_L_UP)
+                        || InputManager.Instance.IsTrigger(BTN.PD_R_UP))
+                {
+                    pressTime = Time.time;
+                    responseTime = Time.time;
+                    // Reverse: UP decreases cursor (goes to upper button)
+                    if (m_nAnsSelCursor <= 0)
+                    {
+                        // Wraparound: at top, go to bottom
+                        m_nAnsSelCursor = nLimit;
+                    }
+                    else
+                    {
+                        m_nAnsSelCursor--;
+                    }
+                    csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+                    CheckInterface();
+                }
+                if (InputManager.Instance.IsHold(BTN.UP)
+                        || InputManager.Instance.IsHold(BTN.PD_L_UP)
+                        || InputManager.Instance.IsHold(BTN.PD_R_UP))
+                {
+                    if (Time.time - pressTime < csGlobal.downReadyInterval)
+                        return;
+                    if (Time.time - responseTime < csGlobal.responseInterval)
+                        return;
+                    responseTime = Time.time;
+                    // Reverse: UP decreases cursor (goes to upper button)
+                    if (m_nAnsSelCursor <= 0)
+                    {
+                        // Wraparound: at top, go to bottom
+                        m_nAnsSelCursor = nLimit;
+                    }
+                    else
+                    {
+                        m_nAnsSelCursor--;
+                    }
+                    csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+                    CheckInterface();
+                }
+                
+                // DOWN key - go to lower button (increase cursor with wraparound)
+                if (InputManager.Instance.IsTrigger(BTN.DOWN)
+                        || InputManager.Instance.IsTrigger(BTN.PD_L_DOWN)
+                        || InputManager.Instance.IsTrigger(BTN.PD_R_DOWN))
+                {
+                    pressTime = Time.time;
+                    responseTime = Time.time;
+                    // Reverse: DOWN increases cursor (goes to lower button)
+                    if (m_nAnsSelCursor >= nLimit)
+                    {
+                        // Wraparound: at bottom, go to top
+                        m_nAnsSelCursor = 0;
+                    }
+                    else
+                    {
+                        m_nAnsSelCursor++;
+                    }
+                    csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+                    CheckInterface();
+                }
+                if (InputManager.Instance.IsHold(BTN.DOWN)
+                        || InputManager.Instance.IsHold(BTN.PD_L_DOWN)
+                        || InputManager.Instance.IsHold(BTN.PD_R_DOWN))
+                {
+                    if (Time.time - pressTime < csGlobal.downReadyInterval)
+                        return;
+                    if (Time.time - responseTime < csGlobal.responseInterval)
+                        return;
+                    responseTime = Time.time;
+                    // Reverse: DOWN increases cursor (goes to lower button)
+                    if (m_nAnsSelCursor >= nLimit)
+                    {
+                        // Wraparound: at bottom, go to top
+                        m_nAnsSelCursor = 0;
+                    }
+                    else
+                    {
+                        m_nAnsSelCursor++;
+                    }
+                    csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+                    CheckInterface();
+                }
             }
-            if (Input.GetKeyUp(csKeyCode.KEY_UP))
+            else
             {
-                if (m_nAnsSelCursor >= nLimit)
-                    txScrollUp = csGlobal.instance.txScrollUp3;
-                else
-                    txScrollUp = csGlobal.instance.txScrollUp1;
-            }
-            if (InputManager.Instance.IsHold(BTN.UP)
-                    || InputManager.Instance.IsHold(BTN.PD_L_UP)
-                    || InputManager.Instance.IsHold(BTN.PD_R_UP))
-            {
-                if (Time.time - pressTime < csGlobal.downReadyInterval)
-                    return;
-                if (Time.time - responseTime < csGlobal.responseInterval)
-                    return;
-                responseTime = Time.time;
-                OnSelUp(1);
-
-            }
-            if (Input.GetKeyUp(csKeyCode.KEY_DOWN))
-            {
-                if (m_nAnsSelCursor <= 0)
-                    txScrollDown = csGlobal.instance.txScrollDown3;
-                else
+                // For PROB_DIGIT, keep original behavior
+                if (InputManager.Instance.IsTrigger(BTN.UP)
+                        || InputManager.Instance.IsTrigger(BTN.PD_L_UP)
+                        || InputManager.Instance.IsTrigger(BTN.PD_R_UP))
+                {
+                    //Debug.Log("1");
+                    pressTime = Time.time;
+                    responseTime = Time.time;
+                    OnSelUp(1);
+                    if (m_nAnsSelCursor >= nLimit)
+                        txScrollUp = csGlobal.instance.txScrollUp3;
+                    else
+                        txScrollUp = csGlobal.instance.txScrollUp2;
                     txScrollDown = csGlobal.instance.txScrollDown1;
-            }
-            if (InputManager.Instance.IsTrigger(BTN.DOWN)
-                    || InputManager.Instance.IsTrigger(BTN.PD_L_DOWN)
-                    || InputManager.Instance.IsTrigger(BTN.PD_R_DOWN))
-            {
-                pressTime = Time.time;
-                responseTime = Time.time;
-                OnSelDown(1);
-                if (m_nAnsSelCursor <= 0)
-                    txScrollDown = csGlobal.instance.txScrollDown3;
-                else
-                    txScrollDown = csGlobal.instance.txScrollDown2;
-                txScrollUp = csGlobal.instance.txScrollUp1;
-            }
-            if (InputManager.Instance.IsHold(BTN.DOWN)
-                    || InputManager.Instance.IsHold(BTN.PD_L_DOWN)
-                    || InputManager.Instance.IsHold(BTN.PD_R_DOWN))
-            {
-                if (Time.time - pressTime < csGlobal.downReadyInterval)
-                    return;
-                if (Time.time - responseTime < csGlobal.responseInterval)
-                    return;
-                responseTime = Time.time;
-                OnSelDown(1);
+                }
+                if (Input.GetKeyUp(csKeyCode.KEY_UP))
+                {
+                    if (m_nAnsSelCursor >= nLimit)
+                        txScrollUp = csGlobal.instance.txScrollUp3;
+                    else
+                        txScrollUp = csGlobal.instance.txScrollUp1;
+                }
+                if (InputManager.Instance.IsHold(BTN.UP)
+                        || InputManager.Instance.IsHold(BTN.PD_L_UP)
+                        || InputManager.Instance.IsHold(BTN.PD_R_UP))
+                {
+                    if (Time.time - pressTime < csGlobal.downReadyInterval)
+                        return;
+                    if (Time.time - responseTime < csGlobal.responseInterval)
+                        return;
+                    responseTime = Time.time;
+                    OnSelUp(1);
+
+                }
+                if (Input.GetKeyUp(csKeyCode.KEY_DOWN))
+                {
+                    if (m_nAnsSelCursor <= 0)
+                        txScrollDown = csGlobal.instance.txScrollDown3;
+                    else
+                        txScrollDown = csGlobal.instance.txScrollDown1;
+                }
+                if (InputManager.Instance.IsTrigger(BTN.DOWN)
+                        || InputManager.Instance.IsTrigger(BTN.PD_L_DOWN)
+                        || InputManager.Instance.IsTrigger(BTN.PD_R_DOWN))
+                {
+                    pressTime = Time.time;
+                    responseTime = Time.time;
+                    OnSelDown(1);
+                    if (m_nAnsSelCursor <= 0)
+                        txScrollDown = csGlobal.instance.txScrollDown3;
+                    else
+                        txScrollDown = csGlobal.instance.txScrollDown2;
+                    txScrollUp = csGlobal.instance.txScrollUp1;
+                }
+                if (InputManager.Instance.IsHold(BTN.DOWN)
+                        || InputManager.Instance.IsHold(BTN.PD_L_DOWN)
+                        || InputManager.Instance.IsHold(BTN.PD_R_DOWN))
+                {
+                    if (Time.time - pressTime < csGlobal.downReadyInterval)
+                        return;
+                    if (Time.time - responseTime < csGlobal.responseInterval)
+                        return;
+                    responseTime = Time.time;
+                    OnSelDown(1);
+                }
             }
 
         }
@@ -5515,15 +5766,61 @@ public class csProblemMgr : MonoBehaviour {
         }
         if (isSetSel == true)
         {
-            if (csGlobal.isMouseInTexture(mousePos, 743, 364, txScrollUp))
+            if (m_probType == PROB_YES_NO)
             {
-                isUpBtnDown = true;
+                // Check clicks on individual choice buttons for Yes/No
+                if (csGlobal.isMouseInTexture(mousePos, 443, 384, txChoiceBtn1) || 
+                    csGlobal.isMouseInTexture(mousePos, 443, 384, txChoiceBtn1Focus))
+                {
+                    // Button 1 (Yes/○) clicked
+                    m_nAnsSelCursor = 0;
+                    OnSetSel();
+                }
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2) || 
+                         csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2Focus))
+                {
+                    // Button 2 (No/×) clicked
+                    m_nAnsSelCursor = 1;
+                    OnSetSel();
+                }
             }
-            else if (csGlobal.isMouseInTexture(mousePos, 743, 450, txScrollDown))
+            else if (m_probType == PROB_SPEC_TYPE)
             {
-                isDownBtnDown = true;
+                // Check clicks on individual choice buttons for stone type
+                if (csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1) || 
+                    csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1Focus))
+                {
+                    // Button 1 clicked
+                    m_nAnsSelCursor = 0;
+                    OnSetSel();
+                }
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2) || 
+                         csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2Focus))
+                {
+                    // Button 2 clicked
+                    m_nAnsSelCursor = 1;
+                    OnSetSel();
+                }
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3) || 
+                         csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3Focus))
+                {
+                    // Button 3 clicked
+                    m_nAnsSelCursor = 2;
+                    OnSetSel();
+                }
             }
-
+            else
+            {
+                // For PROB_DIGIT, keep the old toggle button behavior
+                if (csGlobal.isMouseInTexture(mousePos, 443, 384, txScrollUp))
+                {
+                    isUpBtnDown = true;
+                }
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 450, txScrollDown))
+                {
+                    isDownBtnDown = true;
+                }
+            }
         }
         if (m_probType == PROB_YES_NO || m_probType == PROB_DIGIT || m_probType == PROB_SPEC_TYPE)
         {
@@ -5782,23 +6079,28 @@ public class csProblemMgr : MonoBehaviour {
             if (csGlobal.nStatus != csGlobal.TR1_SolveProb)
                 return;
 
-            if (isSetSel && isUpBtnDown && csGlobal.isMouseInTexture(mousePos, 743, 364, txScrollUp))
+            // Only handle toggle button hold/repeat for PROB_DIGIT
+            // PROB_YES_NO and PROB_SPEC_TYPE use individual buttons (handled in mouse down)
+            if (m_probType == PROB_DIGIT)
             {
-                if (Time.time - pressTime < csGlobal.downReadyInterval)
-                    return;
-                if (Time.time - responseTime < csGlobal.responseInterval)
-                    return;
-                responseTime = Time.time;
-                OnSelUp(1);
-            }
-            if (isSetSel && isDownBtnDown && csGlobal.isMouseInTexture(mousePos, 743, 450, txScrollDown))
-            {
-                if (Time.time - pressTime < csGlobal.downReadyInterval)
-                    return;
-                if (Time.time - responseTime < csGlobal.responseInterval)
-                    return;
-                responseTime = Time.time;
-                OnSelDown(1);
+                if (isSetSel && isUpBtnDown && csGlobal.isMouseInTexture(mousePos, 443, 384, txScrollUp))
+                {
+                    if (Time.time - pressTime < csGlobal.downReadyInterval)
+                        return;
+                    if (Time.time - responseTime < csGlobal.responseInterval)
+                        return;
+                    responseTime = Time.time;
+                    OnSelUp(1);
+                }
+                if (isSetSel && isDownBtnDown && csGlobal.isMouseInTexture(mousePos, 443, 450, txScrollDown))
+                {
+                    if (Time.time - pressTime < csGlobal.downReadyInterval)
+                        return;
+                    if (Time.time - responseTime < csGlobal.responseInterval)
+                        return;
+                    responseTime = Time.time;
+                    OnSelDown(1);
+                }
             }
             
         }
@@ -5912,21 +6214,26 @@ public class csProblemMgr : MonoBehaviour {
                     return;
                 if (csGlobal.nStatus == csGlobal.TR1_SolveProb)
                 {
-                    if (isSetSel && isUpBtnDown && csGlobal.isMouseInTexture(mousePos, 743, 364, txScrollUp))
+                    // Only handle toggle button state updates for PROB_DIGIT
+                    // PROB_YES_NO and PROB_SPEC_TYPE use individual buttons
+                    if (m_probType == PROB_DIGIT)
                     {
-                        if (m_nAnsSelCursor >= nLimit)
-                            txScrollUp = csGlobal.instance.txScrollUp3;
-                        else
-                            txScrollUp = csGlobal.instance.txScrollUp1;
+                        if (isSetSel && isUpBtnDown && csGlobal.isMouseInTexture(mousePos, 443, 384, txScrollUp))
+                        {
+                            if (m_nAnsSelCursor >= nLimit)
+                                txScrollUp = csGlobal.instance.txScrollUp3;
+                            else
+                                txScrollUp = csGlobal.instance.txScrollUp1;
 
-                    }
+                        }
 
-                    if (isSetSel && isDownBtnDown && csGlobal.isMouseInTexture(mousePos, 743, 450, txScrollDown))
-                    {
-                        if (m_nAnsSelCursor <= 0)
-                            txScrollDown = csGlobal.instance.txScrollDown3;
-                        else
-                            txScrollDown = csGlobal.instance.txScrollDown1;
+                        if (isSetSel && isDownBtnDown && csGlobal.isMouseInTexture(mousePos, 443, 450, txScrollDown))
+                        {
+                            if (m_nAnsSelCursor <= 0)
+                                txScrollDown = csGlobal.instance.txScrollDown3;
+                            else
+                                txScrollDown = csGlobal.instance.txScrollDown1;
+                        }
                     }
                 }
             }
