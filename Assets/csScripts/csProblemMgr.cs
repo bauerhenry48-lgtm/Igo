@@ -3150,7 +3150,7 @@ public class csProblemMgr : MonoBehaviour {
             {
                 // Draw 2 choice buttons for Yes/No (text will be drawn at the end of method)
                 float btnX = 443f;
-                float btnY1 = 384f;
+                float btnY1 = 374f;
                 float btnY2 = 450f;
                 
                 // Use normal button texture size as reference to ensure consistent sizing
@@ -3349,17 +3349,20 @@ public class csProblemMgr : MonoBehaviour {
             if (m_probType == PROB_YES_NO)
             {
                 // Draw all 2 answer texts on top
-                float btnY1 = 384f;
-                float btnY2 = 450f;
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 36, csGlobal.Text_MiddleCenter, "○");
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 36, csGlobal.Text_MiddleCenter, "×");
+                float btnY1 = 308f;
+                float btnY2 = 384f;
+                string[] yesNoLabels = GetYesNoLabels();
+                string yesLabel = yesNoLabels[0];
+                string noLabel = yesNoLabels[1];
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, yesLabel);
+                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, noLabel);
             }
             else if (m_probType == PROB_SPEC_TYPE)
             {
                 // Draw all 3 answer texts on top
-                float btnY1 = 318f;
-                float btnY2 = 387f;
-                float btnY3 = 456f;
+                float btnY1 = 250f;
+                float btnY2 = 319f;
+                float btnY3 = 392f;
                 
                 string text1 = m_pProbEngine.m_pPInfo[m_nProbNum].m_szStoneTypeName[0];
                 if (csGlobal.m_pyon == 0 && csGlobal.m_kwon == 5 && csGlobal.m_jang == 4 && csCommon.instance.m_nCurProb == 118 && 0 == 0)
@@ -3997,7 +4000,7 @@ public class csProblemMgr : MonoBehaviour {
     string[] g_szTextProb = {
 		"黒の活路をすべて押さえてみましょう。",
 		"黒△の活路をすべて押さえてみましょう。",
-		"白△がアタリになっていれば○を、\nそうでなければ×を選択して下さい。",
+		"白△が「アタリである」か\n「アタリでない」か\nを選択して下さい。",
 		"白石をとるのに不要な石をすべて\n選択して下さい。",
 		"黒の手番。\n白△を取ってみましょう。",
 		"黒の手番。\n黒△が取られそうです。\n石を打って生かしてください。",
@@ -4005,38 +4008,38 @@ public class csProblemMgr : MonoBehaviour {
 		"黒△はアとイのなかでどちらに\n逃げればよいでしょうか。\nアとイのいずれか一つを選択して下さい。",
 		"黒が白△をとるためにはア、イの\nどちらに打てばよいでしょうか。\nアとイのいずれか一つを選択して下さい。",
 		"黒が白△を取るためにはどちらから\nアタリにしますか。\n碁盤に石を打ってください。",
-		"黒△が逃げられるなら○を、\n逃げられないなら×を選択して下さい。",
+		"黒△が「逃げられる」か\n「逃げられない」か\nを選択して下さい。",
 		"白△を両アタリにするところはどこですか？\n碁盤に石を打ってください。",
 		"白石を両アタリにするところはどこですか？\n碁盤に石を打ってください。",
 		"ア、イのどちらが正しい両アタリですか？\nアとイのいずれか一つを選択して下さい。",
-		"黒△と打てるなら○を、打つと\n反則負けになるなら×を選択して下さい。",
+		"黒△と「打てる」か\n「切れない」か\nを選択して下さい。",
 		"黒の番です。コウの形を作ってみましょう。\n碁盤に石を打ってください。",
 		"白△と打ったところです。\n黒の次の一手はどこですか？",
 		"黒△の石を助けるにはどこに打ちますか？",
 		"黒△をつなぐにはどう打ちますか？\n碁盤に石を打ってください。",
 		"白△を切るにはどう打ちますか？\n碁盤に石を打ってください。",
-		"黒△と切れるなら○を、\n切れないなら×を選択して下さい。",
+		"黒△と「切れる」か\n「反則負けになる」か\nを選択して下さい。",
 		"白△をシチョウで最後まで\n追いかけて取ってください。",
-		"シチョウになるなら○を、\nならなければ×を選択してください。",
+		"「シチョウになる」か\n「シチョウにならない」か\nを選択して下さい。",
 		"黒の手番。\n白△をゲタで取ってみましょう。",
 		"黒の手番。\n白△をウッテガエシで取ってみましょう。",
 		"黒の手番。\n白△をオイオトシで取ってみましょう。",
 		"黒△と白△が攻め合いの形です。\n黒の次の手はどこでしょう。",
-		"黒△と白△が攻め合いの形です。\nこのまま黒から打ち続けた場合、\n黒が勝つなら○を、打たなくても黒が\n勝つなら×を選択して下さい。",
+		"黒△と白△が攻め合いの形です。\nこのまま黒から打ち続けた場合、\n黒が勝つか、打たなくても黒が\n勝つかを選択して下さい。",
 		"黒の手番。\n二眼を作って黒を生きてみましょう。",
 		"黒の手番。\n白の二眼を阻止してみましょう。",
 		"完全な地を作るためには黒は\nどこに打ちますか？",
 		"黒地は何目ですか？\n目数を入力して下さい。",
 		"黒地は何目ですか？\n（黒地の中の白石のところは\n２目に数えます）\n目数を入力して下さい。",
 		"黒△をセキで生きるためには\nどこに打ちますか？\n碁盤に石を打って下さい。",
-		"黒△と白△がセキなら○を、\nセキでなければ×を選択して下さい。",
+		"黒△と白△が「セキである」か\n「セキでない」か\nを選択して下さい。",
 		"黒の手番。\n二眼を作って黒を生きてみましょう。",
 		"黒の手番。\nカケ眼にして白の二眼を\n阻止してみましょう。",
 		"黒の手番。\n白の広さをせばめて二眼を\n阻止してみましょう。",
 		"黒の手番。\n急所に打って白の二眼を\n阻止してみましょう。",
 		"黒の活路はいくつありますか？\n位置を選択して下さい。",
 		"白△を取るためにはどう打ちますか？\n碁盤に石を打って下さい。",
-		"黒△と打てるなら○を、\n打てないなら×を選択して下さい。",
+		"黒△と「打てる」か\n「打てない」か\nを選択して下さい。",
 		"白△が取れるようにアタリに\nしてみましょう。",
 		"白△を両アタリにしてみましょう。\n碁盤に石を打って下さい。",
 		"黒△をつなぐにはどう打ちますか？\n碁盤に石を打って下さい。",
@@ -4250,6 +4253,88 @@ public class csProblemMgr : MonoBehaviour {
         
         GUI.Label(rcDraw, str, style);
     }
+    // Get Yes/No answer text labels based on problem identifier
+    // Returns: string array [YesLabel, NoLabel]
+    string[] GetYesNoLabels()
+    {
+        int pyon = csGlobal.m_pyon;
+        int kwon = csGlobal.m_kwon;
+        int jang = csGlobal.m_jang;
+        int probNum = csCommon.instance.m_nCurProb; // 0-based
+        
+        // 入門編 (pyon = 0)
+        if (pyon == 0)
+        {
+            // 1-4: problems 1-14 (0-13 in 0-based)
+            if (kwon == 0 && jang == 3)
+            {
+                if (probNum >= 0 && probNum <= 13)
+                    return new string[] { "アタリである", "アタリでない" };
+            }
+            // 2-2: problems 1-34 (0-33 in 0-based)
+            else if (kwon == 1 && jang == 1)
+            {
+                if (probNum >= 0 && probNum <= 33)
+                    return new string[] { "逃げられる", "逃げられない" };
+            }
+            // 2-4: problems 1-28 (0-27 in 0-based)
+            else if (kwon == 1 && jang == 3)
+            {
+                if (probNum >= 0 && probNum <= 27)
+                    return new string[] { "打てる", "反則負けになる" };
+            }
+            // 3-2: problems 1-35 (0-34 in 0-based)
+            else if (kwon == 2 && jang == 1)
+            {
+                if (probNum >= 0 && probNum <= 34)
+                    return new string[] { "切れる", "切れない" };
+            }
+            // 3-3: problems 43-48 (42-47 in 0-based)
+            else if (kwon == 2 && jang == 2)
+            {
+                if (probNum >= 42 && probNum <= 47)
+                    return new string[] { "シチョウになる", "ならない" };
+            }
+            // 4-3: problems 31-36 (30-35 in 0-based)
+            else if (kwon == 3 && jang == 2)
+            {
+                if (probNum >= 30 && probNum <= 35)
+                    return new string[] { "黒が勝つ", "打たなくて良い" };
+            }
+            // 5-1: problems 13-18 (12-17 in 0-based)
+            else if (kwon == 4 && jang == 0)
+            {
+                if (probNum >= 12 && probNum <= 17)
+                    return new string[] { "セキである", "セキでない" };
+            }
+            // 6-1: problems 17-24 (16-23 in 0-based)
+            else if (kwon == 5 && jang == 0)
+            {
+                if (probNum >= 16 && probNum <= 23)
+                    return new string[] { "打てる", "打てない" };
+            }
+        }
+        // 初級編 (pyon = 1)
+        else if (pyon == 1)
+        {
+            // 1-1: problems 27-42 (26-41 in 0-based)
+            if (kwon == 0 && jang == 0)
+            {
+                if (probNum >= 26 && probNum <= 41)
+                    return new string[] { "正しい", "間違い" };
+            }
+            // 4-3: problems 8,32,53,64,89 (7,31,52,63,88 in 0-based)
+            else if (kwon == 3 && jang == 2)
+            {
+                if (probNum == 7 || probNum == 31 || probNum == 52 || probNum == 63 || probNum == 88)
+                    return new string[] { "必要", "不要" };
+            }
+        }
+        
+        // Default: return ○ and ×
+        return new string[] { "○", "×" };
+    }
+    
     bool IsYoseProblem()
     {
 	    if ( csGlobal.m_kwon == 0 && csGlobal.m_jang == 4 && csGlobal.m_pyon == 2)
@@ -4945,9 +5030,9 @@ public class csProblemMgr : MonoBehaviour {
 
         //FirstSun
         //if (Input.GetMouseButtonDown(0))
-        //    OnMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        //    HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
         //if (Input.GetMouseButtonUp(0))
-        //    OnMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        //    HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
         //OnMouseMove(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
 
 
@@ -5507,7 +5592,7 @@ public class csProblemMgr : MonoBehaviour {
     string[] g_szTextProb1 = {
 		"黒の活路をすべて押さえてみましょう。",
 		"黒△の活路をすべて押さえてみましょう。",
-		"白△がアタリになっていれば○を、\nそうでなければ×を選択して下さい。",
+		"白△が「アタリである」か\n「アタリでない」か\nを選択して下さい。",
 		"白石をとるのに不要な石をすべて\n選択して下さい。",
 		"黒の手番。\n白△を取ってみましょう。",
 		"黒の手番。\n黒△が取られそうです。\n石を打って生かしてください。",
@@ -5515,38 +5600,38 @@ public class csProblemMgr : MonoBehaviour {
 		"黒△はアとイのなかでどちらに\n逃げればよいでしょうか。\nアとイのいずれか一つを選択して下さい。",
 		"黒が白△をとるためにはア、イの\nどちらに打てばよいでしょうか。\nアとイのいずれか一つを選択して下さい。",
 		"黒が白△を取るためにはどちらから\nアタリにしますか。\n碁盤に石を打ってください。",
-		"黒△が逃げられるなら○を、\n逃げられないなら×を選択して下さい。",
+		"黒△が「逃げられる」か\n「逃げられない」か\nを選択して下さい。",
 		"白△を両アタリにするところはどこですか？\n碁盤に石を打ってください。",
 		"白石を両アタリにするところはどこですか？\n碁盤に石を打ってください。",
 		"ア、イのどちらが正しい両アタリですか？\nアとイのいずれか一つを選択して下さい。",
-		"黒△と打てるなら○を、打つと\n反則負けになるなら×を選択して下さい。",
+		"黒△と「打てる」か\n「切れない」か\nを選択して下さい。",
 		"黒の番です。コウの形を作ってみましょう。\n碁盤に石を打ってください。",
 		"白△と打ったところです。\n黒の次の一手はどこですか？",
 		"黒△の石を助けるにはどこに打ちますか？",
 		"黒△をつなぐにはどう打ちますか？\n碁盤に石を打ってください。",
 		"白△を切るにはどう打ちますか？\n碁盤に石を打ってください。",
-		"黒△と切れるなら○を、\n切れないなら×を選択して下さい。",
+		"黒△と「切れる」か\n「反則負けになる」か\nを選択して下さい。",
 		"白△をシチョウで最後まで\n追いかけて取ってください。",
-		"シチョウになるなら○を、\nならなければ×を選択してください。",
+		"「シチョウになる」か\n「シチョウにならない」か\nを選択して下さい。",
 		"黒の手番。\n白△をゲタで取ってみましょう。",
 		"黒の手番。\n白△をウッテガエシで取ってみましょう。",
 		"黒の手番。\n白△をオイオトシで取ってみましょう。",
 		"黒△と白△が攻め合いの形です。\n黒の次の手はどこでしょう。",
-		"黒△と白△が攻め合いの形です。\nこのまま黒から打ち続けた場合、\n黒が勝つなら○を、打たなくても黒が\n勝つなら×を選択して下さい。",
+		"黒△と白△が攻め合いの形です。\nこのまま黒から打ち続けた場合、\n黒が勝つか、打たなくても黒が\n勝つかを選択して下さい。",
 		"黒の手番。\n二眼を作って黒を生きてみましょう。",
 		"黒の手番。\n白の二眼を阻止してみましょう。",
 		"完全な地を作るためには黒は\nどこに打ちますか？",
 		"黒地は何目ですか？\n目数を入力して下さい。",
 		"黒地は何目ですか？\n（黒地の中の白石のところは\n２目に数えます）\n目数を入力して下さい。",
 		"黒△をセキで生きるためには\nどこに打ちますか？\n碁盤に石を打って下さい。",
-		"黒△と白△がセキなら○を、\nセキでなければ×を選択して下さい。",
+		"黒△と白△が「セキである」か\n「セキでない」か\nを選択して下さい。",
 		"黒の手番。\n二眼を作って黒を生きてみましょう。",
 		"黒の手番。\nカケ眼にして白の二眼を\n阻止してみましょう。",
 		"黒の手番。\n白の広さをせばめて二眼を\n阻止してみましょう。",
 		"黒の手番。\n急所に打って白の二眼を\n阻止してみましょう。",
 		"黒の活路はいくつありますか？\n位置を選択して下さい。",
 		"白△を取るためにはどう打ちますか？\n碁盤に石を打って下さい。",
-		"黒△と打てるなら○を、\n打てないなら×を選択して下さい。",
+		"黒△と「打てる」か\n「打てない」か\nを選択して下さい。",
 		"白△が取れるようにアタリに\nしてみましょう。",
 		"白△を両アタリにしてみましょう。\n碁盤に石を打って下さい。",
 		"黒△をつなぐにはどう打ちますか？\n碁盤に石を打って下さい。",
@@ -5566,8 +5651,8 @@ public class csProblemMgr : MonoBehaviour {
 
     string[] g_szTextProb2 = {
 		"黒△と打つのを何といいますか？\n答えを選んで下さい。",
-		"次のシマリで正しいものには○、\n間違いには×をつけましょう。",
-		"次のカカリで正しいものには○、\n間違いには×をつけましょう。",
+		"次のシマリで「正しい」か\n「間違い」かを選択して下さい",
+		"次のシマリで「正しい」か\n「間違い」かを選択して下さい",
 		"白△とツケてきたところです。\n次に黒がハネを打つ場合、\n最も正しい場所はどこですか？",
 		"白△とハネてきたところです。\n次に黒がノビを打つ場合、\n最も正しい場所はどこですか？",
 		"白△と引いたところです。\n次に黒がツギを打つ場合、\n最も正しい場所はどこですか？",
@@ -5596,12 +5681,12 @@ public class csProblemMgr : MonoBehaviour {
 		"黒の手番。\n攻め合いで白を取ってみましょう。",
 		"黒の手番。\n黒から正しくヨセてみましょう。",
 		"黒△は何目のヨセですか？\n黒△によって、黒の得た目数と、白が\n失った目数の合計を計算してください。",
-		"黒の手番。\n白△に対して黒は応手が必要でしょうか？\n必要なら○を、\n不要なら×を選択してください。",
+		"黒の手番。\n白△に対して黒は応手が必要でしょうか？\n「必要」か「不要」かを選択して下さい。",
 		"白△は何目のヨセですか？\n白△によって、白の得た目数と、黒が\n失った目数の合計を計算してください。",
 		"黒の手番。\n黒を正しくヨセてみましょう。",
 		"黒の手番。\n手筋を見つけてみましょう。",
 		"黒△の手を何といいますか？\n答えを選んで下さい。",
-		"黒の手番。白△を取る為には、まだ応手が必要ですか？\n応手が必要なら○を、\n不要なら×を選択してください。",
+		"黒の手番。白△を取る為には、まだ応手\nが必要でしょうか？　応手が\n「必要」か「不要」かを選択して下さい。",
 		"黒の手番。\nダメヅマリの白△を利用して、\n更に他の白を取る手を打ってみましょう。",
 		"黒の手番。\n黒△をつなげてみましょう。",
 		"この盤面の悪手を選んでください。",
@@ -5670,7 +5755,7 @@ public class csProblemMgr : MonoBehaviour {
         isBoardDown = false;
     }
     //FirstSun
-    private void OnMouseDown(Vector2 mousePos)
+    private void HandleMouseDown(Vector2 mousePos)
     {
 
         //csc add
@@ -6032,7 +6117,7 @@ public class csProblemMgr : MonoBehaviour {
 
         
     }
-    private void OnMouseMove(Vector2 mousePos)
+    private void HandleMouseMove(Vector2 mousePos)
     {
         if (isNextBtnDown && csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrow))
         {
@@ -6131,7 +6216,7 @@ public class csProblemMgr : MonoBehaviour {
             }
         }
     }
-    private void OnMouseUp(Vector2 mousePos)
+    private void HandleMouseUp(Vector2 mousePos)
     {
         
         //csc add

@@ -3,56 +3,60 @@
   "WorkspaceRootPath": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|c:\\users\\1\\documents\\baduk\\dxigo_switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\splashpanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\splashpanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\cgsshogiwndmgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\cgsshogiwndmgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\gameengineinterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\gameengineinterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\gamepanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\gamepanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\rulepanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\rulepanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\titlepanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\titlepanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\logoscenemananger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\logoscenemananger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\screenmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\screenmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\oyc\\utils\\switch\\swtich_savedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\oyc\\utils\\switch\\swtich_savedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\ngui\\scripts\\internal\\uidrawcall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\ngui\\scripts\\internal\\uidrawcall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_main\\scripts\\ui\\panelmanager\\optionpanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_main\\scripts\\ui\\panelmanager\\optionpanelmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\assets\\baduk_drill\\scripts\\problemdisplayscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\baduk_drill\\scripts\\problemdisplayscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\csScripts\\csProblemMgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\csScripts\\csProblemMgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\SplashScreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\SplashScreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GameEngineInterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GameEngineInterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\OYC\\Utils\\Switch\\Swtich_SaveData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\OYC\\Utils\\Switch\\Swtich_SaveData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\LogoSceneMananger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\LogoSceneMananger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GamePanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GamePanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\ScreenManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\ScreenManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\CGSShogiWndMgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\CGSShogiWndMgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\RulePanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\RulePanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\TitlePanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\TitlePanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\NGUI\\Scripts\\Internal\\UIDrawCall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\NGUI\\Scripts\\Internal\\UIDrawCall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\OptionPanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\OptionPanelManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Drill\\Scripts\\ProblemDisplayScreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Baduk_Drill\\Scripts\\ProblemDisplayScreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -67,19 +71,30 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "csProblemMgr.cs",
+              "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\csScripts\\csProblemMgr.cs",
+              "RelativeDocumentMoniker": "Assets\\csScripts\\csProblemMgr.cs",
+              "ToolTip": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\csScripts\\csProblemMgr.cs",
+              "RelativeToolTip": "Assets\\csScripts\\csProblemMgr.cs",
+              "ViewState": "AgIAAAcNAAAAAAAAAAAtwB4NAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T09:42:47.37Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "SplashPanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs",
               "ToolTip": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs",
               "RelativeToolTip": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs",
-              "ViewState": "AgIAAHkAAAAAAAAAAAAAAIIAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAHYAAAAAAAAAAIBJwIIAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T17:26:31.884Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-23T17:26:31.884Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "GameEngineInterface.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GameEngineInterface.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GameEngineInterface.cs",
@@ -91,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 4,
               "Title": "Swtich_SaveData.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\OYC\\Utils\\Switch\\Swtich_SaveData.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\OYC\\Utils\\Switch\\Swtich_SaveData.cs",
@@ -103,7 +118,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "LogoSceneMananger.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\LogoSceneMananger.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\LogoSceneMananger.cs",
@@ -115,7 +130,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "GamePanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GamePanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GamePanelManager.cs",
@@ -139,7 +154,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 8,
               "Title": "CGSShogiWndMgr.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\CGSShogiWndMgr.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\CGSShogiWndMgr.cs",
@@ -151,7 +166,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 1,
               "Title": "SplashScreen.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\SplashScreen.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\SplashScreen.cs",
@@ -163,7 +178,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
               "Title": "RulePanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\RulePanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\RulePanelManager.cs",
@@ -175,7 +190,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "TitlePanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\TitlePanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\TitlePanelManager.cs",
@@ -187,7 +202,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "UIDrawCall.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\NGUI\\Scripts\\Internal\\UIDrawCall.cs",
               "RelativeDocumentMoniker": "Assets\\NGUI\\Scripts\\Internal\\UIDrawCall.cs",
@@ -199,7 +214,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "OptionPanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\OptionPanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\OptionPanelManager.cs",
@@ -211,7 +226,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "ProblemDisplayScreen.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Drill\\Scripts\\ProblemDisplayScreen.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Drill\\Scripts\\ProblemDisplayScreen.cs",
