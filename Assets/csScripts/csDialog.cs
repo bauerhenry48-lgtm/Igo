@@ -32,6 +32,11 @@ public class csDialog : MonoBehaviour {
     Texture txMainBtn;
     Texture txMainBtnFocus;
     bool isCloseBtnDown = false;
+    
+    // Mouse hover and click tracking
+    int hoveredChoiceIndex = -1; // -1 means no button is hovered
+    int clickedChoiceIndex = -1; // -1 means no button is clicked
+    float clickTime = 0f; // Time when button was clicked
 
     public GameObject guideObj;//csc add
     public bool isAutoSaving = false;
@@ -46,10 +51,19 @@ public class csDialog : MonoBehaviour {
     {
         if (isAutoSaving)
             return;
-        //if (Input.GetMouseButtonDown(0))
-        //    OnMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-        //if (Input.GetMouseButtonUp(0))
-        //    OnMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        // Enable mouse input for hover and click
+        UpdateMouseHover(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        if (Input.GetMouseButtonDown(0))
+            HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        if (Input.GetMouseButtonUp(0))
+            HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        
+        // Check if 0.1 seconds have passed since click to execute button function
+        if (clickTime > 0f && Time.time - clickTime >= 0.1f)
+        {
+            ExecuteDelayedButtonAction();
+            clickTime = 0f; // Reset click time
+        }
 
         if (csGlobal.nStatus != csGlobal.TR1_Yose2_Pass) { 
             if (InputManager.Instance.IsTrigger(BTN.DOWN)
@@ -428,32 +442,69 @@ public class csDialog : MonoBehaviour {
                 csGlobal.MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[7]);
             else if (nDlgType == csGlobal.FORMAT)
                 csGlobal.MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[9]);
-            csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn2);
-            csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtnChoice[5]);
+            // Click takes priority (show normal), then hover (show focus)
+            if (clickedChoiceIndex == 0)
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            else if (hoveredChoiceIndex == 0)
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn2); // Focus when hovered
+            else
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
+            
+            // Draw text on top layer with gray color when hovered
+            GUI.depth = -1; // Top layer (lower number = higher priority)
+            if (nDlgType == csGlobal.PRSAVE || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.CONFIRM)
+            {
+                // Ensure text is visible - set color to white (or gray if hovered)
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray when hovered
+                else
+                    GUI.color = Color.white; // White when not hovered
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtnChoice[5]);
+            }
+            GUI.depth = 0; // Restore depth
             return;
         }
         if(nDlgType == csGlobal.CONFIRM)
         {
             csGlobal.MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[7]);
-            csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn2);
-            csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtnChoice[5]);
+            // Don't change button image on hover
+            if (clickedChoiceIndex == 0)
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            else
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtn2);
+            // Text will be drawn at the end with color change on hover
         }
         if (nDlgType == csGlobal.BRANCH)
         {
             //Debug.Log("Dlg type:   csGlobal.BRANCH");
             MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[0]);
-            if (nChoice == 0)
+            // Don't change button image on hover, only show focus for keyboard selection
+            if (clickedChoiceIndex == 0)
             {
-                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1); // Normal when clicked
                 MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (clickedChoiceIndex == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            }
+            else if (nChoice == 0)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nChoice == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
             }
             else
             {
                 MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
-                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
             }
-            MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[7]);
-            MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[8]);
+            // Text will be drawn at the end with color change on hover
 			if (csCommon.instance.m_byProblem[csGlobal.m_pyon].data[csGlobal.m_kwon, csGlobal.m_jang, 0] == 1)
 				MyDrawTexture(400, 379, csGlobal.instance.txCheck2);
             if (csCommon.instance.m_byTheme[csGlobal.m_pyon, csGlobal.m_kwon, csGlobal.m_jang] == 1)
@@ -464,63 +515,116 @@ public class csDialog : MonoBehaviour {
             //Debug.Log("Dlg type:  csGlobal.FORMAT");
 
             MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[2 + csGlobal.m_pyon]);
-            if (nChoice == 0)
+            // Don't change button image on hover, only show focus for keyboard selection
+            if (clickedChoiceIndex == 0)
             {
-                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1); // Normal when clicked
                 MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (clickedChoiceIndex == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            }
+            else if (nChoice == 0)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nChoice == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
             }
             else
             {
                 MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
-                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
             }
-            MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[5]);
-            MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[6]);
+            // Text will be drawn at the end with color change on hover
         }
         if (nDlgType == csGlobal.EXBRANCH)
         {
             //Debug.Log("Dlg type:   csGlobal.EXBRANCH");
 
             MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[0]);
-            if (nChoice == 0)
+            // Don't change button image on hover, only show focus for keyboard selection
+            if (clickedChoiceIndex == 0)
             {
-                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1); // Normal when clicked
                 MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (clickedChoiceIndex == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            }
+            else if (nChoice == 0)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nChoice == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
             }
             else
             {
                 MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
-                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
             }
-            MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[0]);
-            MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[1 + csGlobal.m_pyon]);
+            // Text will be drawn at the end with color change on hover
         }
         if (nDlgType == csGlobal.PRBRANCH)
         {
             //Debug.Log("Dlg type:   csGlobal.PRBRANCH");
 
             MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[0]);
-            if (nChoice == 0)
+            // Don't change button image on hover, only show focus for keyboard selection
+            if (clickedChoiceIndex == 0)
             {
-                MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn1); // Normal when clicked
+                MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn1);
+            }
+            else if (clickedChoiceIndex == 1)
+            {
+                MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn1); // Normal when clicked
+                MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn1);
+            }
+            else if (clickedChoiceIndex == 2)
+            {
+                MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            }
+            else if (nChoice == 0)
+            {
+                MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
                 MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn1);
                 MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn1);
             }
             else if (nChoice == 1)
             {
                 MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn1);
-                MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
                 MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nChoice == 2)
+            {
+                MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
             }
             else
             {
                 MyDrawTexture(372, 241, csGlobal.instance.txMenuBtn1);
                 MyDrawTexture(372, 312, csGlobal.instance.txMenuBtn1);
-                MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 383, csGlobal.instance.txMenuBtn1);
             }
-            MyDrawTexture(372, 241, csGlobal.instance.txMenuBtnChoice[9]);
-            MyDrawTexture(372, 312, csGlobal.instance.txMenuBtnChoice[1 + csGlobal.m_pyon]);
-            MyDrawTexture(372, 383, csGlobal.instance.txMenuBtnChoice[4]);
+            // Text will be drawn at the end with color change on hover
             
         }
         if (nDlgType == csGlobal.PRSAVE)
@@ -528,18 +632,33 @@ public class csDialog : MonoBehaviour {
             //Debug.Log("Dlg type:   csGlobal.PRSAVE");
 
             MyDrawTexture(179, 132, csGlobal.instance.txMenuConfirm[1]);
-            if (nChoice == 0)
+            // Don't change button image on hover, only show focus for keyboard selection
+            if (clickedChoiceIndex == 0)
             {
-                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1); // Normal when clicked
                 MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (clickedChoiceIndex == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1); // Normal when clicked
+            }
+            else if (nChoice == 0)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nChoice == 1)
+            {
+                MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2); // Focus for keyboard selection
             }
             else
             {
                 MyDrawTexture(372, 265, csGlobal.instance.txMenuBtn1);
-                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn2);
+                MyDrawTexture(372, 353, csGlobal.instance.txMenuBtn1);
             }
-            MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[5]);
-            MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[6]);
+            // Text will be drawn at the end with color change on hover
         }
         //Debug.Log("nDlgType:" + nDlgType);
         //csc add
@@ -551,6 +670,105 @@ public class csDialog : MonoBehaviour {
         //    else
         //        csGlobal.MyDrawTexture(800, 60, txBtnClose);
         //}
+        
+        // Draw text on top layer (higher depth) with gray color when hovered
+        GUI.depth = -1; // Top layer (lower number = higher priority)
+        Color originalTextColor = GUI.color;
+        // Note: TR1_Yose2_Pass text is drawn earlier before the return statement
+        if (csGlobal.nStatus != csGlobal.TR1_Yose2_Pass)
+        {
+            if (nDlgType == csGlobal.CONFIRM)
+            {
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray when hovered
+                else
+                    GUI.color = Color.white; // White when not hovered
+                csGlobal.MyDrawTexture(372, 292, csGlobal.instance.txMenuBtnChoice[5]);
+            }
+            else if (nDlgType == csGlobal.BRANCH)
+            {
+                // Button 0 (index 0)
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray when hovered
+                else
+                    GUI.color = Color.white; // White when not hovered
+                csGlobal.MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[7]);
+                // Button 1 (index 1)
+                if (hoveredChoiceIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray when hovered
+                else
+                    GUI.color = Color.white; // White when not hovered
+                csGlobal.MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[8]);
+            }
+            else if (nDlgType == csGlobal.FORMAT)
+            {
+                // Button 0 (index 0)
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray when hovered
+                else
+                    GUI.color = Color.white; // White when not hovered
+                csGlobal.MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[5]);
+                // Button 1 (index 1)
+                if (hoveredChoiceIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray when hovered
+                else
+                    GUI.color = Color.white; // White when not hovered
+                csGlobal.MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[6]);
+            }
+            else if (nDlgType == csGlobal.EXBRANCH)
+            {
+                // Button 0 (index 0)
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[0]);
+                // Button 1 (index 1)
+                if (hoveredChoiceIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[1 + csGlobal.m_pyon]);
+            }
+            else if (nDlgType == csGlobal.PRBRANCH)
+            {
+                // Button 0 (index 0)
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 241, csGlobal.instance.txMenuBtnChoice[9]);
+                // Button 1 (index 1)
+                if (hoveredChoiceIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 312, csGlobal.instance.txMenuBtnChoice[1 + csGlobal.m_pyon]);
+                // Button 2 (index 2)
+                if (hoveredChoiceIndex == 2)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 383, csGlobal.instance.txMenuBtnChoice[4]);
+            }
+            else if (nDlgType == csGlobal.PRSAVE)
+            {
+                // Button 0 (index 0)
+                if (hoveredChoiceIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 265, csGlobal.instance.txMenuBtnChoice[5]);
+                // Button 1 (index 1)
+                if (hoveredChoiceIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray when hovered
+                else
+                    GUI.color = originalTextColor;
+                csGlobal.MyDrawTexture(372, 353, csGlobal.instance.txMenuBtnChoice[6]);
+            }
+        }
+        GUI.color = originalTextColor;
+        GUI.depth = 0; // Restore original depth
     }
     void OnClickButton()
     {
@@ -664,6 +882,274 @@ public class csDialog : MonoBehaviour {
         //csDialog.eventReceiver = gameObject;
         //dlgBranch.SetActive(true);
     }
+    private void UpdateMouseHover(Vector2 mousePos)
+    {
+        // Reset hover state
+        hoveredChoiceIndex = -1;
+        
+        // Handle TR1_Yose2_Pass status (new confirm window after format)
+        if (csGlobal.nStatus == csGlobal.TR1_Yose2_Pass)
+        {
+            if (nDlgType == csGlobal.PRSAVE || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.CONFIRM)
+            {
+                if (csGlobal.isMouseInTexture(mousePos, 372, 292, csGlobal.instance.txMenuBtn1))
+                    hoveredChoiceIndex = 0;
+            }
+            return;
+        }
+            
+        if (nDlgType == csGlobal.CONFIRM)
+        {
+            if (csGlobal.isMouseInTexture(mousePos, 372, 292, csGlobal.instance.txMenuBtn1))
+                hoveredChoiceIndex = 0;
+        }
+        else if (nDlgType == csGlobal.BRANCH || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.EXBRANCH || nDlgType == csGlobal.PRSAVE)
+        {
+            if (csGlobal.isMouseInTexture(mousePos, 372, 265, csGlobal.instance.txMenuBtn1))
+                hoveredChoiceIndex = 0;
+            else if (csGlobal.isMouseInTexture(mousePos, 372, 353, csGlobal.instance.txMenuBtn1))
+                hoveredChoiceIndex = 1;
+        }
+        else if (nDlgType == csGlobal.PRBRANCH)
+        {
+            if (csGlobal.isMouseInTexture(mousePos, 372, 241, csGlobal.instance.txMenuBtn1))
+                hoveredChoiceIndex = 0;
+            else if (csGlobal.isMouseInTexture(mousePos, 372, 312, csGlobal.instance.txMenuBtn1))
+                hoveredChoiceIndex = 1;
+            else if (csGlobal.isMouseInTexture(mousePos, 372, 383, csGlobal.instance.txMenuBtn1))
+                hoveredChoiceIndex = 2;
+        }
+    }
+    
+    private void HandleMouseDown(Vector2 pos)
+    {
+        clickedChoiceIndex = -1;
+        
+        // Handle TR1_Yose2_Pass status (new confirm window after format)
+        if (csGlobal.nStatus == csGlobal.TR1_Yose2_Pass)
+        {
+            if (nDlgType == csGlobal.PRSAVE || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.CONFIRM)
+            {
+                if (csGlobal.isMouseInTexture(pos, 372, 292, csGlobal.instance.txMenuBtn1))
+                {
+                    clickedChoiceIndex = 0;
+                    clickTime = Time.time;
+                    return;
+                }
+            }
+            return;
+        }
+            
+        if (nDlgType == csGlobal.CONFIRM)
+        {
+            if (csGlobal.isMouseInTexture(pos, 372, 292, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 0;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        else if (nDlgType == csGlobal.BRANCH)
+        {
+            if (csGlobal.isMouseInTexture(pos, 372, 265, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 0;
+                clickTime = Time.time;
+                return;
+            }
+            else if (csGlobal.isMouseInTexture(pos, 372, 353, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 1;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        else if (nDlgType == csGlobal.FORMAT)
+        {
+            if (csGlobal.isMouseInTexture(pos, 372, 265, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 0;
+                clickTime = Time.time;
+                return;
+            }
+            else if (csGlobal.isMouseInTexture(pos, 372, 353, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 1;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        else if (nDlgType == csGlobal.EXBRANCH)
+        {
+            if (csGlobal.isMouseInTexture(pos, 372, 265, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 0;
+                clickTime = Time.time;
+                return;
+            }
+            else if (csGlobal.isMouseInTexture(pos, 372, 353, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 1;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        else if (nDlgType == csGlobal.PRBRANCH)
+        {
+            if (csGlobal.isMouseInTexture(pos, 372, 241, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 0;
+                clickTime = Time.time;
+                return;
+            }
+            else if (csGlobal.isMouseInTexture(pos, 372, 312, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 1;
+                clickTime = Time.time;
+                return;
+            }
+            else if (csGlobal.isMouseInTexture(pos, 372, 383, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 2;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        else if (nDlgType == csGlobal.PRSAVE)
+        {
+            if (csGlobal.isMouseInTexture(pos, 372, 265, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 0;
+                clickTime = Time.time;
+                return;
+            }
+            else if (csGlobal.isMouseInTexture(pos, 372, 353, csGlobal.instance.txMenuBtn1))
+            {
+                clickedChoiceIndex = 1;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        
+        // Close button
+        if (nDlgType == csGlobal.PRBRANCH || nDlgType == csGlobal.EXBRANCH || nDlgType == csGlobal.BRANCH
+            || nDlgType == csGlobal.PRSAVE)
+        {
+            if (csGlobal.isMouseInTexture(pos, 800, 60, txBtnClose))
+                isCloseBtnDown = true;
+        }
+    }
+    
+    private void HandleMouseUp(Vector2 pos)
+    {
+        // Cancel click if mouse released outside button
+        if (clickedChoiceIndex >= 0)
+        {
+            bool stillOverButton = false;
+            
+            // Handle TR1_Yose2_Pass status (new confirm window after format)
+            if (csGlobal.nStatus == csGlobal.TR1_Yose2_Pass)
+            {
+                if (nDlgType == csGlobal.PRSAVE || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.CONFIRM)
+                {
+                    stillOverButton = csGlobal.isMouseInTexture(pos, 372, 292, csGlobal.instance.txMenuBtn1);
+                }
+            }
+            else if (nDlgType == csGlobal.CONFIRM)
+            {
+                stillOverButton = csGlobal.isMouseInTexture(pos, 372, 292, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nDlgType == csGlobal.BRANCH || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.EXBRANCH || nDlgType == csGlobal.PRSAVE)
+            {
+                if (clickedChoiceIndex == 0)
+                    stillOverButton = csGlobal.isMouseInTexture(pos, 372, 265, csGlobal.instance.txMenuBtn1);
+                else if (clickedChoiceIndex == 1)
+                    stillOverButton = csGlobal.isMouseInTexture(pos, 372, 353, csGlobal.instance.txMenuBtn1);
+            }
+            else if (nDlgType == csGlobal.PRBRANCH)
+            {
+                if (clickedChoiceIndex == 0)
+                    stillOverButton = csGlobal.isMouseInTexture(pos, 372, 241, csGlobal.instance.txMenuBtn1);
+                else if (clickedChoiceIndex == 1)
+                    stillOverButton = csGlobal.isMouseInTexture(pos, 372, 312, csGlobal.instance.txMenuBtn1);
+                else if (clickedChoiceIndex == 2)
+                    stillOverButton = csGlobal.isMouseInTexture(pos, 372, 383, csGlobal.instance.txMenuBtn1);
+            }
+            
+            if (!stillOverButton)
+            {
+                clickedChoiceIndex = -1;
+                clickTime = 0f;
+            }
+        }
+        
+        // Handle close button (immediate, no delay)
+        if ((isCloseBtnDown && csGlobal.isMouseInTexture(pos, 800, 60, txBtnClose)) || !csGlobal.isMouseInTexture(pos, 131, 65, txWindow))
+        {
+            if (csGlobal.nStatus != csGlobal.TR1_Yose2_Pass)
+            {
+                csGlobal.SoundEffect(csGlobal.SOUND_CANCEL);
+                csGlobal.GoBackStatus();
+                gameObject.SetActive(false);
+                nChoice = 0;
+            }
+        }
+        isCloseBtnDown = false;
+    }
+    
+    private void ExecuteDelayedButtonAction()
+    {
+        if (clickedChoiceIndex < 0)
+            return;
+            
+        // Handle TR1_Yose2_Pass status (new confirm window after format)
+        if (csGlobal.nStatus == csGlobal.TR1_Yose2_Pass)
+        {
+            if (nDlgType == csGlobal.PRSAVE || nDlgType == csGlobal.FORMAT || nDlgType == csGlobal.CONFIRM)
+            {
+                int choice = clickedChoiceIndex;
+                clickedChoiceIndex = -1;
+                nChoice = choice;
+                
+                // Close the window (same as keyboard A button)
+                csGlobal.SoundEffect(csGlobal.SOUND_SET);
+                csGlobal.SetStatus(nStatus);
+                isPressSpace = false;
+                nResultChoice = nChoice;
+                nChoice = 0;
+                gameObject.SetActive(false);
+                
+                if (nDlgType == csGlobal.PRBRANCH)
+                {
+                    if (eventReceiver != null)
+                        eventReceiver.SendMessage("OnDestroyDialogBranch", nResultChoice);
+                }
+                else if (nDlgType == csGlobal.PRSAVE)
+                {
+                    if (eventReceiver != null)
+                        eventReceiver.SendMessage("OnDestroyDialogSave", nResultChoice);
+                }
+                else if (nDlgType == csGlobal.FORMAT)
+                {
+                    nResultChoice = 1;
+                    if (eventReceiver != null)
+                        eventReceiver.SendMessage("OnDestroyDialogFormat", nResultChoice);
+                }
+                else
+                {
+                    if (eventReceiver != null)
+                        eventReceiver.SendMessage("OnDestroyDialog", nResultChoice);
+                }
+                return;
+            }
+        }
+            
+        int choice2 = clickedChoiceIndex;
+        clickedChoiceIndex = -1;
+        nChoice = choice2;
+        OnClickButton();
+    }
+    
     //FirstSun
     private void OnMouseUp(Vector2 pos)
     {

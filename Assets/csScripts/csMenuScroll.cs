@@ -77,6 +77,250 @@ public class csMenuScroll : MonoBehaviour {
     bool isScrollItemDown = false;
 
     Vector2 oldMousePos;
+    
+    // Mouse hover and click tracking
+    bool isInitialBtnHovered = false;
+    bool isTitleBtnHovered = false;
+    bool isInitialBtnClicked = false;
+    bool isTitleBtnClicked = false;
+    int hoveredListItemIndex = -1; // -1 means no list item is hovered
+    int clickedListItemIndex = -1; // -1 means no list item is clicked
+    float clickTime = 0f; // Time when button was clicked
+    private void UpdateMouseHover(Vector2 mousePos)
+    {
+        // Reset hover states
+        isInitialBtnHovered = false;
+        isTitleBtnHovered = false;
+        hoveredListItemIndex = -1;
+        
+        // Check main buttons
+        if (csGlobal.isMouseInTexture(mousePos, 772, 486, txMainBtn) || 
+            csGlobal.isMouseInTexture(mousePos, 772, 486, txMainBtnFocus))
+        {
+            isInitialBtnHovered = true;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtn) || 
+                 csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtnFocus))
+        {
+            isTitleBtnHovered = true;
+        }
+        
+        // Check list items
+        for (int i = 0; i < 5; i++)
+        {
+            rcListFocus.y = (97 + i * 74);
+            if (csGlobal.isMouseInTexture(mousePos, 84, rcListFocus.y, txListFocus))
+            {
+                hoveredListItemIndex = i;
+                break;
+            }
+        }
+    }
+    
+    private void HandleMouseDown(Vector2 mousePos)
+    {
+        // Reset click states
+        isInitialBtnClicked = false;
+        isTitleBtnClicked = false;
+        clickedListItemIndex = -1;
+        
+        // Check main buttons
+        if (csGlobal.isMouseInTexture(mousePos, 772, 486, txMainBtn) || 
+            csGlobal.isMouseInTexture(mousePos, 772, 486, txMainBtnFocus))
+        {
+            isInitialBtnDown = true;
+            isInitialBtnClicked = true;
+            clickTime = Time.time;
+            return;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtn) || 
+                 csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtnFocus))
+        {
+            isTitleBtnDown = true;
+            isTitleBtnClicked = true;
+            clickTime = Time.time;
+            return;
+        }
+        
+        // Check list items
+        for (int i = 0; i < 5; i++)
+        {
+            rcListFocus.y = (97 + i * 74);
+            if (csGlobal.isMouseInTexture(mousePos, 84, rcListFocus.y, txListFocus))
+            {
+                clickedListItemIndex = i;
+                clickTime = Time.time;
+                return;
+            }
+        }
+        
+        // Handle scroll buttons (immediate, no delay)
+        if (csGlobal.isMouseInTexture(mousePos, 849, 81, csGlobal.instance.txScrollUp3))
+        {
+            pressTime = Time.time;
+            responseTime = Time.time;
+            csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+            nChoice--;
+            if (nChoice == -1)
+            {
+                nChoice = 0;
+                if (nFirstNum > 0)
+                    nFirstNum--;
+                else
+                    return;
+            }
+            txScrollUp = csGlobal.instance.txScrollUp2;
+            isScrollUpBtnDown = true;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 849, 439, csGlobal.instance.txScrollDown3))
+        {
+            pressTime = Time.time;
+            responseTime = Time.time;
+            csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+            nChoice++;
+            if (nChoice == 5)
+            {
+                nChoice = 4;
+                if (nFirstNum + nChoice < lvCount - 1)
+                    nFirstNum++;
+                else
+                    return;
+            }
+            txScrollDown = csGlobal.instance.txScrollDown2;
+            isScrollDownBtnDown = true;
+        }
+        
+        //scroll
+        if (csGlobal.isMouseInTexture(mousePos, rcScrollBar.x, rcScrollBar.y, csGlobal.instance.txScrollBar1))
+        {
+            isScrollBtnDown = true;
+        }
+        
+        oldMousePos = mousePos;
+    }
+    
+    private void HandleMouseUp(Vector2 mousePos)
+    {
+        // Cancel click if mouse released outside button
+        if (isInitialBtnDown && !csGlobal.isMouseInTexture(mousePos, 772, 486, txMainBtn) && 
+            !csGlobal.isMouseInTexture(mousePos, 772, 486, txMainBtnFocus))
+        {
+            isInitialBtnClicked = false;
+            isInitialBtnDown = false;
+            clickTime = 0f;
+        }
+        if (isTitleBtnDown && !csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtn) && 
+            !csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtnFocus))
+        {
+            isTitleBtnClicked = false;
+            isTitleBtnDown = false;
+            clickTime = 0f;
+        }
+        if (clickedListItemIndex >= 0)
+        {
+            bool stillOverItem = false;
+            for (int i = 0; i < 5; i++)
+            {
+                rcListFocus.y = (97 + i * 74);
+                if (i == clickedListItemIndex && csGlobal.isMouseInTexture(mousePos, 84, rcListFocus.y, txListFocus))
+                {
+                    stillOverItem = true;
+                    break;
+                }
+            }
+            if (!stillOverItem)
+            {
+                clickedListItemIndex = -1;
+                clickTime = 0f;
+            }
+        }
+        
+        // Handle scroll buttons (immediate)
+        if (isScrollUpBtnDown && csGlobal.isMouseInTexture(mousePos, 849, 81, csGlobal.instance.txScrollUp3))
+        {
+            txScrollUp = csGlobal.instance.txScrollUp1;
+        }
+        else if (isScrollDownBtnDown && csGlobal.isMouseInTexture(mousePos, 849, 439, csGlobal.instance.txScrollDown3))
+        {
+            txScrollDown = csGlobal.instance.txScrollDown1;
+        }
+        if(isScrollItemDown)
+        {
+            //item
+            for (int i = 0; i < 5; i++)
+            {
+                rcListFocus.y = (97 + i * 74);
+                if (csGlobal.isMouseInTexture(mousePos, 84, rcListFocus.y, txListFocus))
+                {
+                    nChoice = i;
+                    // Will be handled by ExecuteDelayedButtonAction if clickedListItemIndex is set
+                }
+            }
+        }
+        isScrollUpBtnDown = false;
+        isScrollDownBtnDown = false;
+        isScrollBtnDown = false;
+        isScrollItemDown = false;
+    }
+    
+    private void ExecuteDelayedButtonAction()
+    {
+        if (isInitialBtnClicked)
+        {
+            isInitialBtnClicked = false;
+            isInitialBtnDown = false;
+            csGlobal.SetStatus(csGlobal.B2_Format);
+            csGlobal.SoundEffect(csGlobal.SOUND_SET);
+            csDialog.nDlgType = csGlobal.FORMAT;
+            dlgBranch.GetComponent<csDialog>().SetDefaultChoice(1);
+            csDialog.eventReceiver = gameObject;
+            dlgBranch.SetActive(true);
+            return;
+        }
+        
+        if (isTitleBtnClicked)
+        {
+            isTitleBtnClicked = false;
+            isTitleBtnDown = false;
+            csGlobal.SoundEffect(csGlobal.SOUND_CANCEL);
+            csGlobal.GotoScene(gameObject, Title);
+            return;
+        }
+        
+        if (clickedListItemIndex >= 0)
+        {
+            int itemIndex = clickedListItemIndex;
+            clickedListItemIndex = -1;
+            nChoice = itemIndex;
+            
+            csGlobal.SoundEffect(csGlobal.SOUND_SET);
+            string strLevel = pos[nFirstNum + nChoice + 1];
+            kwon = System.Convert.ToInt32(strLevel.Substring(0, 1)) - 1;
+            jang = System.Convert.ToInt32(strLevel.Substring(2, 1)) - 1;
+            if (hasExplain[nFirstNum + nChoice + 1])
+            {
+                if (hasProblem[nFirstNum + nChoice + 1])
+                {
+                    csGlobal.m_kwon = kwon;
+                    csGlobal.m_jang = jang;
+                    csGlobal.SetStatus(csGlobal.B2_SelectExProb);
+                    csDialog.nDlgType = csGlobal.BRANCH;
+                    csDialog.eventReceiver = this.gameObject;
+                    dlgBranch.SetActive(true);
+                }
+                else
+                {
+                    GotoExplain();
+                }
+            }
+            else if (hasProblem[nFirstNum + nChoice + 1])
+            {
+                GotoProblemList();
+            }
+            return;
+        }
+    }
+    
     //FirstSun
     private void OnMouseUp(Vector2 mousePos)
     {
@@ -382,6 +626,38 @@ public class csMenuScroll : MonoBehaviour {
         
         if (csGlobal.nStatus == csGlobal.LI1_ProbList)
             return;
+        
+        // Disable mouse input in background when Initialize window (dlgBranch) is active
+        bool isInitializeWindowActive = (dlgBranch != null && dlgBranch.activeSelf);
+        
+        if (!isInitializeWindowActive)
+        {
+            // Enable mouse input for hover and click only when Initialize window is not active
+            UpdateMouseHover(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            if (Input.GetMouseButtonDown(0))
+                HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            if (Input.GetMouseButtonUp(0))
+                HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            
+            // Check if 0.1 seconds have passed since click to execute button function
+            if (clickTime > 0f && Time.time - clickTime >= 0.1f)
+            {
+                ExecuteDelayedButtonAction();
+                clickTime = 0f; // Reset click time
+            }
+        }
+        else
+        {
+            // Reset hover and click states when Initialize window is active
+            isInitialBtnHovered = false;
+            isTitleBtnHovered = false;
+            hoveredListItemIndex = -1;
+            isInitialBtnClicked = false;
+            isTitleBtnClicked = false;
+            clickedListItemIndex = -1;
+            clickTime = 0f;
+        }
+        
         ProcessGuide();
     }
     public void OnDestroyDialog(int nResult)
@@ -501,24 +777,46 @@ public class csMenuScroll : MonoBehaviour {
                     csGlobal.MyDrawTexture(rcCheck.x, rcCheck.y, txCheck);//GUI.DrawTexture(rcCheck, txCheck);
                 }
             }
-            
-            
-            rcB2Level.y = (109 + i * 74);
-            csGlobal.MyDrawTexture(266, rcB2Level.y, txB2Level[nFirstNum + i]);//GUI.DrawTexture(rcB2Level, txB2Level[nFirstNum + i]);
         }
 
-        //csc add
-        //if (isInitialBtnDown)
-        //    csGlobal.MyDrawTexture(772, 486, txMainBtnFocus);
-        //else
-        //    csGlobal.MyDrawTexture(772, 486, txMainBtn);
-        //csGlobal.MyDrawTexture(772, 486, txBtnInitial);
+        //csc add - Main buttons with hover and click support
+        // Initial button
+        if (isInitialBtnClicked)
+            csGlobal.MyDrawTexture(772, 486, txMainBtn); // Normal texture when clicked
+        else if (isInitialBtnHovered)
+            csGlobal.MyDrawTexture(772, 486, txMainBtnFocus); // Focus texture when hovered
+        else
+            csGlobal.MyDrawTexture(772, 486, txMainBtn); // Normal texture otherwise
+        csGlobal.MyDrawTexture(772, 486, txBtnInitial);
 
-        //if (isTitleBtnDown)
-        //    csGlobal.MyDrawTexture(61, 486, txMainBtnFocus);
-        //else
-        //    csGlobal.MyDrawTexture(61, 486, txMainBtn);
-        //csGlobal.MyDrawTexture(61, 486, txBtnTitle);
+        // Title button
+        if (isTitleBtnClicked)
+            csGlobal.MyDrawTexture(61, 486, txMainBtn); // Normal texture when clicked
+        else if (isTitleBtnHovered)
+            csGlobal.MyDrawTexture(61, 486, txMainBtnFocus); // Focus texture when hovered
+        else
+            csGlobal.MyDrawTexture(61, 486, txMainBtn); // Normal texture otherwise
+        csGlobal.MyDrawTexture(61, 486, txBtnTitle);
+        
+        // Draw text on top layer (higher depth) so it's not hidden by other layers
+        GUI.depth = 0; // Top layer
+        Color originalTextColor = GUI.color;
+        for (int i = 0; i < 5; i++)
+        {
+            rcB2Level.y = (109 + i * 74);
+            // Change text color to gray when hovered
+            if (hoveredListItemIndex == i)
+            {
+                GUI.color = new Color(0.5f, 0.5f, 0.5f, originalTextColor.a); // Gray color
+            }
+            else
+            {
+                GUI.color = originalTextColor;
+            }
+            csGlobal.MyDrawTexture(266, rcB2Level.y, txB2Level[nFirstNum + i]);
+        }
+        GUI.color = originalTextColor;
+        GUI.depth = 2; // Restore original depth
     }
     void LoadResources()
     {

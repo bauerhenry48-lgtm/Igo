@@ -28,6 +28,11 @@ public class csTitle : KeyEventHandler
     Texture txDxBtn;
     Texture txDxBtnFocus;
     bool isDxBtnDown = false;
+    
+    // Mouse hover and click tracking
+    int hoveredButtonIndex = -1; // -1 means no button is hovered, 0-3 for main buttons
+    int clickedButtonIndex = -1; // -1 means no button is clicked
+    float clickTime = 0f; // Time when button was clicked
 
     Rect rcRoom;
     Rect rcChara;
@@ -162,6 +167,139 @@ public class csTitle : KeyEventHandler
         isDxBtnDown = false;
 
     }
+    private void UpdateMouseHover(Vector2 mousePos)
+    {
+        // Reset hover state
+        hoveredButtonIndex = -1;
+        
+        // Check main buttons (4 buttons)
+        if (csGlobal.isMouseInTexture(mousePos, 141, 327, txBtn) || 
+            csGlobal.isMouseInTexture(mousePos, 141, 327, txBtnFocus))
+        {
+            hoveredButtonIndex = 0;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 361, 327, txBtn) || 
+                 csGlobal.isMouseInTexture(mousePos, 361, 327, txBtnFocus))
+        {
+            hoveredButtonIndex = 1;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 141, 395, txBtn) || 
+                 csGlobal.isMouseInTexture(mousePos, 141, 395, txBtnFocus))
+        {
+            hoveredButtonIndex = 2;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 361, 395, txBtn) || 
+                 csGlobal.isMouseInTexture(mousePos, 361, 395, txBtnFocus))
+        {
+            hoveredButtonIndex = 3;
+        }
+    }
+    
+    private void HandleMouseDown(Vector2 pos)
+    {
+        clickedButtonIndex = -1;
+        
+        // Check main buttons
+        if (csGlobal.isMouseInTexture(pos, 141, 327, txBtn) || 
+            csGlobal.isMouseInTexture(pos, 141, 327, txBtnFocus))
+        {
+            clickedButtonIndex = 0;
+            clickTime = Time.time;
+            return;
+        }
+        else if (csGlobal.isMouseInTexture(pos, 361, 327, txBtn) || 
+                 csGlobal.isMouseInTexture(pos, 361, 327, txBtnFocus))
+        {
+            clickedButtonIndex = 1;
+            clickTime = Time.time;
+            return;
+        }
+        else if (csGlobal.isMouseInTexture(pos, 141, 395, txBtn) || 
+                 csGlobal.isMouseInTexture(pos, 141, 395, txBtnFocus))
+        {
+            clickedButtonIndex = 2;
+            clickTime = Time.time;
+            return;
+        }
+        else if (csGlobal.isMouseInTexture(pos, 361, 395, txBtn) || 
+                 csGlobal.isMouseInTexture(pos, 361, 395, txBtnFocus))
+        {
+            clickedButtonIndex = 3;
+            clickTime = Time.time;
+            return;
+        }
+        
+        // Beginner button (immediate, no delay)
+        if (csGlobal.isMouseInTexture(pos, 12, 410, txBeginner))
+        {
+            txBeginner = txBeginnerState[1];
+        }
+        // DX button (immediate, no delay)
+        else if(csGlobal.isMouseInTexture(pos, 10, 10, txDxBtn))
+        {
+            isDxBtnDown = true;
+        }
+    }
+    
+    private void HandleMouseUp(Vector2 pos)
+    {
+        // Cancel click if mouse released outside button
+        if (clickedButtonIndex >= 0)
+        {
+            bool stillOverButton = false;
+            if (clickedButtonIndex == 0)
+                stillOverButton = csGlobal.isMouseInTexture(pos, 141, 327, txBtn) || 
+                                 csGlobal.isMouseInTexture(pos, 141, 327, txBtnFocus);
+            else if (clickedButtonIndex == 1)
+                stillOverButton = csGlobal.isMouseInTexture(pos, 361, 327, txBtn) || 
+                                 csGlobal.isMouseInTexture(pos, 361, 327, txBtnFocus);
+            else if (clickedButtonIndex == 2)
+                stillOverButton = csGlobal.isMouseInTexture(pos, 141, 395, txBtn) || 
+                                 csGlobal.isMouseInTexture(pos, 141, 395, txBtnFocus);
+            else if (clickedButtonIndex == 3)
+                stillOverButton = csGlobal.isMouseInTexture(pos, 361, 395, txBtn) || 
+                                 csGlobal.isMouseInTexture(pos, 361, 395, txBtnFocus);
+            
+            if (!stillOverButton)
+            {
+                clickedButtonIndex = -1;
+                clickTime = 0f;
+            }
+        }
+        
+        // Handle DX button (immediate)
+        if(isDxBtnDown && csGlobal.isMouseInTexture(pos, 10, 10, txDxBtn))
+        {
+            csGlobal.SoundEffect(csGlobal.SOUND_SET);
+            UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainScene");
+        }
+        // Handle beginner button (immediate)
+        if (csGlobal.isMouseInTexture(pos, 12, 414, txBeginner))
+        {
+            txBeginner = txBeginnerState[1];
+            isPressB3 = true;
+            lastTime = Time.time;
+            csGlobal.SoundEffect(csGlobal.SOUND_SET);
+        }
+        else
+        {
+            txBeginner = txBeginnerState[0];
+        }
+        isDxBtnDown = false;
+    }
+    
+    private void ExecuteDelayedButtonAction()
+    {
+        if (clickedButtonIndex < 0)
+            return;
+            
+        int choice = clickedButtonIndex;
+        clickedButtonIndex = -1;
+        nChoice = choice;
+        csGlobal.SoundEffect(csGlobal.SOUND_SET);
+        OnClickButton();
+    }
+    
     //FirstSun
     private void OnMouseDown(Vector2 pos)
     {
@@ -282,11 +420,19 @@ public class csTitle : KeyEventHandler
 #endif
             //CheckKeyEvent();
             //FirstSun
-
-            //if (Input.GetMouseButtonDown(0))
-            //    OnMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-            //if (Input.GetMouseButtonUp(0))
-            //    OnMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            // Enable mouse input for hover and click
+            UpdateMouseHover(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            if (Input.GetMouseButtonDown(0))
+                HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            if (Input.GetMouseButtonUp(0))
+                HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+            
+            // Check if 0.1 seconds have passed since click to execute button function
+            if (clickTime > 0f && Time.time - clickTime >= 0.1f)
+            {
+                ExecuteDelayedButtonAction();
+                clickTime = 0f; // Reset click time
+            }
 
 
             if (InputManager.Instance.IsTrigger(BTN.RIGHT)
@@ -456,74 +602,33 @@ public class csTitle : KeyEventHandler
         csGlobal.MyDrawTexture(655, 37, txChara);//GUI.DrawTexture(rcChara, txChara);//csc change33
         csGlobal.MyDrawTexture(389, 498, txCopyright);// GUI.DrawTexture(rcCopyright, txCopyright);
         csGlobal.MyDrawTexture(12, 410, txBeginner);
-        switch (nChoice){
-            case 0:
-                if (csGlobal.IsCompletedPyon(0) == false)
-                    csGlobal.MyDrawTexture(141, 327, txBtnFocus);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-                else
-                    csGlobal.MyDrawTexture(141, 327, txBtnFocus_c);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-
-                if (csGlobal.IsCompletedPyon(1) == false)
-                    csGlobal.MyDrawTexture(361, 327, txBtn);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-                else
-                    csGlobal.MyDrawTexture(361, 327, txBtn_c);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-
-                if (csGlobal.IsCompletedPyon(2) == false)
-                    csGlobal.MyDrawTexture(141, 395, txBtn);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-                else
-                    csGlobal.MyDrawTexture(141, 395, txBtn_c);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-
-                csGlobal.MyDrawTexture(361, 395, txBtn);//GUI.DrawTexture(rcBtnOption, txBtn);
-
-                break;
-            case 1:
-                if (csGlobal.IsCompletedPyon(0) == false)
-                    csGlobal.MyDrawTexture(141, 327, txBtn);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-                else
-                    csGlobal.MyDrawTexture(141, 327, txBtn_c);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-                if (csGlobal.IsCompletedPyon(1) == false)
-                    csGlobal.MyDrawTexture(361, 327, txBtnFocus);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-                else
-                    csGlobal.MyDrawTexture(361, 327, txBtnFocus_c);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-                if (csGlobal.IsCompletedPyon(2) == false)
-                    csGlobal.MyDrawTexture(141, 395, txBtn);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-                else
-                    csGlobal.MyDrawTexture(141, 395, txBtn_c);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-                csGlobal.MyDrawTexture(361, 395, txBtn);//GUI.DrawTexture(rcBtnOption, txBtn);
-                break;
-            case 2:
-                if (csGlobal.IsCompletedPyon(0) == false)
-                    csGlobal.MyDrawTexture(141, 327, txBtn);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-                else
-                    csGlobal.MyDrawTexture(141, 327, txBtn_c);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-                if (csGlobal.IsCompletedPyon(1) == false)
-                    csGlobal.MyDrawTexture(361, 327, txBtn);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-                else
-                    csGlobal.MyDrawTexture(361, 327, txBtn_c);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-                if (csGlobal.IsCompletedPyon(2) == false)
-                    csGlobal.MyDrawTexture(141, 395, txBtnFocus);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-                else
-                    csGlobal.MyDrawTexture(141, 395, txBtnFocus_c);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-                csGlobal.MyDrawTexture(361, 395, txBtn);//GUI.DrawTexture(rcBtnOption, txBtn);
-                break;
-            case 3:
-                if (csGlobal.IsCompletedPyon(0) == false)
-                    csGlobal.MyDrawTexture(141, 327, txBtn);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-                else
-                    csGlobal.MyDrawTexture(141, 327, txBtn_c);//GUI.DrawTexture(rcBtnInRoom, txBtnFocus);
-
-                if (csGlobal.IsCompletedPyon(1) == false)
-                    csGlobal.MyDrawTexture(361, 327, txBtn);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-                else
-                    csGlobal.MyDrawTexture(361, 327, txBtn_c);//GUI.DrawTexture(rcBtnBeginner, txBtn);
-
-                if (csGlobal.IsCompletedPyon(2) == false)
-                    csGlobal.MyDrawTexture(141, 395, txBtn);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-                else
-                    csGlobal.MyDrawTexture(141, 395, txBtn_c);//GUI.DrawTexture(rcBtnMiddle, txBtn);
-
-                csGlobal.MyDrawTexture(361, 395, txBtnFocus);//GUI.DrawTexture(rcBtnOption, txBtn);
-                break;
+        // Draw buttons with hover/click support
+        // Priority: Click (normal) > Hover (focus) > Keyboard selection (focus) > Normal
+        for (int i = 0; i < 4; i++)
+        {
+            bool isCompleted = csGlobal.IsCompletedPyon(i);
+            Texture normalTex = isCompleted ? txBtn_c : txBtn;
+            Texture focusTex = isCompleted ? txBtnFocus_c : txBtnFocus;
+            
+            int x = (i % 2 == 0) ? 141 : 361;
+            int y = (i < 2) ? 327 : 395;
+            
+            // Determine which texture to use
+            if (clickedButtonIndex == i)
+            {
+                // Show normal texture when clicked
+                csGlobal.MyDrawTexture(x, y, normalTex);
+            }
+            else if (hoveredButtonIndex == i || (nChoice == i && hoveredButtonIndex < 0))
+            {
+                // Show focus texture when hovered or keyboard selected (if not hovered)
+                csGlobal.MyDrawTexture(x, y, focusTex);
+            }
+            else
+            {
+                // Show normal texture otherwise
+                csGlobal.MyDrawTexture(x, y, normalTex);
+            }
         }
 
         csGlobal.MyDrawTexture(141, 327, txBtnInRoom);//GUI.DrawTexture(rcBtnInRoom, txBtnInRoom);

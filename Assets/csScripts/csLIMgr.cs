@@ -35,6 +35,13 @@ public class csLIMgr : MonoBehaviour {
     Texture txMainBtn;
     Texture txMainBtnFocus;
     bool isPrevBtnDown = false;
+    
+    // Mouse hover and click tracking
+    int hoveredProblemIndex = -1; // -1 means no problem button is hovered
+    int clickedProblemIndex = -1; // -1 means no problem button is clicked
+    bool isPrevBtnHovered = false;
+    bool isPrevBtnClicked = false;
+    float clickTime = 0f; // Time when button was clicked
 
     // Use this for initialization
     void Start () {
@@ -85,12 +92,19 @@ public class csLIMgr : MonoBehaviour {
 			return;
 
         //FirstSun
-        //if (Input.GetMouseButtonDown(0))
-        //    OnMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-        //if (Input.GetMouseButtonUp(0))
-        //    OnMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-        //OnMouseMove(Input.mousePosition);
-        //OnMouseWheel();
+        // Enable mouse input for hover and click
+        UpdateMouseHover(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        if (Input.GetMouseButtonDown(0))
+            HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        if (Input.GetMouseButtonUp(0))
+            HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        
+        // Check if 0.1 seconds have passed since click to execute button function
+        if (clickTime > 0f && Time.time - clickTime >= 0.1f)
+        {
+            ExecuteDelayedButtonAction();
+            clickTime = 0f; // Reset click time
+        }
 
         if (InputManager.Instance.IsTrigger(BTN.DOWN)
             || InputManager.Instance.IsTrigger(BTN.PD_L_DOWN)
@@ -668,19 +682,22 @@ public class csLIMgr : MonoBehaviour {
             rcBtn.x = (103 + rowNum * 73);
             rcBtn.y = (101 + colNum * 73);
 
-            if (i == nChoice)
+            // Priority: Click (normal) > Hover (focus) > Keyboard selection (focus) > Normal
+            if (clickedProblemIndex == i)
             {
-                if(/*!isScrollBtnDown || */isShowSelItem == true)//firstsun add
-                    csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtnFocus);//GUI.DrawTexture(rcBtn, txBtnFocus);
-                else
-                    csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtn);//GUI.DrawTexture(rcBtn, txBtn);
-
-
-                //----------csc remove
-                //csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtnFocus);//GUI.DrawTexture(rcBtn, txBtnFocus);
+                // Show normal texture when clicked
+                csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtn);
+            }
+            else if (hoveredProblemIndex == i || (i == nChoice && hoveredProblemIndex < 0 && isShowSelItem == true))
+            {
+                // Show focus texture when hovered or keyboard selected (if not hovered)
+                csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtnFocus);
             }
             else
-                csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtn);//GUI.DrawTexture(rcBtn, txBtn);
+            {
+                // Show normal texture otherwise
+                csGlobal.MyDrawTexture(rcBtn.x, rcBtn.y, txBtn);
+            }
 
             //draw check
 			if (csCommon.instance.m_byProblem[csGlobal.m_pyon].data[csGlobal.m_kwon, csGlobal.m_jang, i + nFirstNum + 1] == 1)
@@ -784,13 +801,14 @@ public class csLIMgr : MonoBehaviour {
 
 
 
-        //csc add
-        //if (isPrevBtnDown)
-        //    //csGlobal.MyDrawTexture(772, 486, txMainBtnFocus);
-        //    csGlobal.MyDrawTexture(61, 486, txMainBtnFocus);
-        //else
-        //    csGlobal.MyDrawTexture(61, 486, txMainBtn);
-        //csGlobal.MyDrawTexture(61, 486, txBtnPrev);
+        //csc add - Previous button with hover and click support
+        if (isPrevBtnClicked)
+            csGlobal.MyDrawTexture(61, 486, txMainBtn); // Normal texture when clicked
+        else if (isPrevBtnHovered)
+            csGlobal.MyDrawTexture(61, 486, txMainBtnFocus); // Focus texture when hovered
+        else
+            csGlobal.MyDrawTexture(61, 486, txMainBtn); // Normal texture otherwise
+        csGlobal.MyDrawTexture(61, 486, txBtnPrev);
     }
 
     //FirstSun
@@ -801,6 +819,214 @@ public class csLIMgr : MonoBehaviour {
     bool isShowSelItem = true;
 
     Vector2 oldMousePos;
+    private void UpdateMouseHover(Vector2 mousePos)
+    {
+        // Reset hover states
+        hoveredProblemIndex = -1;
+        isPrevBtnHovered = false;
+        
+        // Check previous button
+        if (csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtn) || 
+            csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtnFocus))
+        {
+            isPrevBtnHovered = true;
+        }
+        
+        // Check problem buttons
+        for (int i = 0; i < 50; i++)
+        {
+            if (i + nFirstNum >= probSize)
+                break;
+            int colNum, rowNum;
+            colNum = i / 10;
+            rowNum = i % 10;
+            rcBtn.x = (103 + rowNum * 73);
+            rcBtn.y = (101 + colNum * 73);
+            
+            if (csGlobal.isMouseInTexture(mousePos, rcBtn.x, rcBtn.y, txBtn) || 
+                csGlobal.isMouseInTexture(mousePos, rcBtn.x, rcBtn.y, txBtnFocus))
+            {
+                hoveredProblemIndex = i;
+                break;
+            }
+        }
+    }
+    
+    private void HandleMouseDown(Vector2 mousePos)
+    {
+        clickedProblemIndex = -1;
+        isPrevBtnClicked = false;
+        
+        // Check previous button
+        if (csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtn) || 
+            csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtnFocus))
+        {
+            isPrevBtnDown = true;
+            isPrevBtnClicked = true;
+            clickTime = Time.time;
+            return;
+        }
+        
+        // Check problem buttons
+        for (int i = 0; i < 50; i++)
+        {
+            if (i + nFirstNum >= probSize)
+                break;
+            int colNum, rowNum;
+            colNum = i / 10;
+            rowNum = i % 10;
+            rcBtn.x = (103 + rowNum * 73);
+            rcBtn.y = (101 + colNum * 73);
+            
+            if (csGlobal.isMouseInTexture(mousePos, rcBtn.x, rcBtn.y, txBtn) || 
+                csGlobal.isMouseInTexture(mousePos, rcBtn.x, rcBtn.y, txBtnFocus))
+            {
+                clickedProblemIndex = i;
+                clickTime = Time.time;
+                nChoice = i;
+                return;
+            }
+        }
+        
+        // Handle scroll buttons (immediate, no delay)
+        if (csGlobal.isMouseInTexture(mousePos, 849, 81, csGlobal.instance.txScrollUp3))
+        {
+            pressTime = Time.time;
+            responseTime = Time.time;
+            csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+            nChoice -= 10;
+            if (nChoice < 0)
+            {
+                if (nFirstNum - 50 >= 0)
+                {
+                    nChoice = (nChoice + 50) % 50;
+                    nFirstNum -= 50;
+                }
+                else
+                    nChoice += 10;
+            }
+            txScrollUp = csGlobal.instance.txScrollUp2;
+            isScrollUpBtnDown = true;
+        }
+        else if (csGlobal.isMouseInTexture(mousePos, 849, 439, csGlobal.instance.txScrollDown3))
+        {
+            pressTime = Time.time;
+            responseTime = Time.time;
+            csGlobal.SoundEffect(csGlobal.SOUND_CURSOR);
+            nChoice += 10;
+            if (nChoice >= 50)
+            {
+                if (nFirstNum + 50 < probSize)
+                {
+                    nChoice = nChoice % 50;
+                    nFirstNum += 50;
+                    if (nChoice + nFirstNum + 1 >= probSize)
+                        nChoice = probSize - nFirstNum - 1;
+                }
+            }
+            if ((nFirstNum + nChoice) / 10 == ((probSize - 1) / 10 + 1))
+                nChoice -= 10;
+            else if (nFirstNum + nChoice + 1 > probSize)
+                nChoice = probSize - nFirstNum - 1;
+            txScrollDown = csGlobal.instance.txScrollDown2;
+            isScrollDownBtnDown = true;
+        }
+        
+        //scroll
+        if (csGlobal.isMouseInTexture(mousePos, rcScroll.x, rcScroll.y, csGlobal.instance.txScrollBar1))
+        {
+            if (probSize > 50)
+                isScrollBtnDown = true;
+        }
+        
+        oldMousePos = mousePos;
+    }
+    
+    private void HandleMouseUp(Vector2 mousePos)
+    {
+        // Cancel click if mouse released outside button
+        if (clickedProblemIndex >= 0)
+        {
+            bool stillOverButton = false;
+            for (int i = 0; i < 50; i++)
+            {
+                if (i + nFirstNum >= probSize)
+                    break;
+                int colNum, rowNum;
+                colNum = i / 10;
+                rowNum = i % 10;
+                rcBtn.x = (103 + rowNum * 73);
+                rcBtn.y = (101 + colNum * 73);
+                
+                if (i == clickedProblemIndex && 
+                    (csGlobal.isMouseInTexture(mousePos, rcBtn.x, rcBtn.y, txBtn) || 
+                     csGlobal.isMouseInTexture(mousePos, rcBtn.x, rcBtn.y, txBtnFocus)))
+                {
+                    stillOverButton = true;
+                    break;
+                }
+            }
+            if (!stillOverButton)
+            {
+                clickedProblemIndex = -1;
+                clickTime = 0f;
+            }
+        }
+        
+        if (isPrevBtnDown && !csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtn) && 
+            !csGlobal.isMouseInTexture(mousePos, 61, 486, txMainBtnFocus))
+        {
+            isPrevBtnClicked = false;
+            isPrevBtnDown = false;
+            clickTime = 0f;
+        }
+        
+        // Handle scroll buttons (immediate)
+        if (isScrollUpBtnDown && csGlobal.isMouseInTexture(mousePos, 849, 81, csGlobal.instance.txScrollUp3))
+        {
+            txScrollUp = csGlobal.instance.txScrollUp1;
+        }
+        else if (isScrollDownBtnDown && csGlobal.isMouseInTexture(mousePos, 849, 439, csGlobal.instance.txScrollDown3))
+        {
+            txScrollDown = csGlobal.instance.txScrollDown1;
+        }
+        
+        isScrollUpBtnDown = false;
+        isScrollDownBtnDown = false;
+        isScrollBtnDown = false;
+        isScrollItemDown = false;
+    }
+    
+    private void ExecuteDelayedButtonAction()
+    {
+        if (isPrevBtnClicked)
+        {
+            isPrevBtnClicked = false;
+            isPrevBtnDown = false;
+            if (csGlobal.nOldStatus == csGlobal.B2_MainMenu)
+            {
+                GotoMainMenu();
+                csGlobal.SoundEffect(csGlobal.SOUND_CANCEL);
+            }
+            else
+            {
+                GoBackProblem();
+                csGlobal.SoundEffect(csGlobal.SOUND_CANCEL);
+            }
+            return;
+        }
+        
+        if (clickedProblemIndex >= 0)
+        {
+            int index = clickedProblemIndex;
+            clickedProblemIndex = -1;
+            nChoice = index;
+            csGlobal.SoundEffect(csGlobal.SOUND_SET);
+            GotoProblem(nFirstNum + nChoice);
+            return;
+        }
+    }
+    
     //FirstSun
     private void OnMouseUp(Vector2 mousePos)
     {

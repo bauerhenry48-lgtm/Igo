@@ -50,6 +50,10 @@ namespace IgoGame
         public GAMEMENU_BTN_LIST nSelectedMenu = GAMEMENU_BTN_LIST.IDC_BTN_GAME_NEW;
         public WND_LIST nPrevWnd = WND_LIST.WND_NONE;
         bool bBackReq;
+        
+        // Mouse click delay tracking
+        GAMEMENU_BTN_LIST? clickedButton = null; // null means no button is clicked
+        float clickTime = 0f; // Time when button was clicked
 
         public static GAMEMENU_BTN_LIST selectedKifuType;//기보열람창으로 갈때 어느 단추에 의하여 갔는가를 판정하기 위하여
         public MenuPanelManager()
@@ -200,6 +204,13 @@ namespace IgoGame
                 return;
 
             CheckKeyEvent();
+            
+            // Check if 0.1 seconds have passed since click to execute button function
+            if (clickTime > 0f && Time.time - clickTime >= 0.1f)
+            {
+                ExecuteDelayedButtonAction();
+                clickTime = 0f; // Reset click time
+            }
 
             //if (Input.GetKeyDown(csKeyCode.KEY_LEFT))
             //    OnKeyDown((DWORD)KEY_CODE.KEY_LEFT);
@@ -491,8 +502,11 @@ namespace IgoGame
                         Debug.Log($"MenuPanelManager: Mouse clicked on button {buttonIndex} ({btnType})");
                         if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
                         {
+                            // Set click state for delayed execution
+                            clickedButton = btnType;
+                            clickTime = Time.time;
                             nSelectedMenu = btnType;
-                            onCommand(btnType);
+                            UpdateBtnFocus(); // Update visual immediately
                         }
                         else
                         {
@@ -525,8 +539,11 @@ namespace IgoGame
                         Debug.Log($"MenuPanelManager: UIButton clicked on button {buttonIndex} ({btnType})");
                         if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
                         {
+                            // Set click state for delayed execution
+                            clickedButton = btnType;
+                            clickTime = Time.time;
                             nSelectedMenu = btnType;
-                            onCommand(btnType);
+                            UpdateBtnFocus(); // Update visual immediately
                         }
                     });
                     uiButton.onClick.Add(onClickDelegate);
@@ -565,7 +582,9 @@ namespace IgoGame
                             Debug.Log("MenuPanelManager: Mouse clicked on Back button");
                             if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
                             {
-                                onClickBackBtn();
+                                // Set click state for delayed execution
+                                clickedButton = GAMEMENU_BTN_LIST.IDC_BTN_CROSS;
+                                clickTime = Time.time;
                             }
                         };
                     }
@@ -583,7 +602,9 @@ namespace IgoGame
                             Debug.Log("MenuPanelManager: UIButton clicked on Back button");
                             if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
                             {
-                                onClickBackBtn();
+                                // Set click state for delayed execution
+                                clickedButton = GAMEMENU_BTN_LIST.IDC_BTN_CROSS;
+                                clickTime = Time.time;
                             }
                         });
                         backUIButton.onClick.Add(backDelegate);
@@ -618,7 +639,9 @@ namespace IgoGame
                             Debug.Log("MenuPanelManager: Mouse clicked on OK button");
                             if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
                             {
-                                onClickOKBtn();
+                                // Set click state for delayed execution
+                                clickedButton = GAMEMENU_BTN_LIST.IDC_BTN_CIRCLE;
+                                clickTime = Time.time;
                             }
                         };
                     }
@@ -636,7 +659,9 @@ namespace IgoGame
                             Debug.Log("MenuPanelManager: UIButton clicked on OK button");
                             if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
                             {
-                                onClickOKBtn();
+                                // Set click state for delayed execution
+                                clickedButton = GAMEMENU_BTN_LIST.IDC_BTN_CIRCLE;
+                                clickTime = Time.time;
                             }
                         });
                         okUIButton.onClick.Add(okDelegate);
@@ -710,6 +735,22 @@ namespace IgoGame
         {
             if (button == null) return;
             EnsureGameObjectHasCollider(button.gameObject);
+        }
+        
+        /// <summary>
+        /// Execute button action after 0.1 second delay
+        /// </summary>
+        void ExecuteDelayedButtonAction()
+        {
+            if (clickedButton == null)
+                return;
+                
+            GAMEMENU_BTN_LIST button = clickedButton.Value;
+            clickedButton = null;
+            
+            UIManager.GetComponent<CGSShogiWndMgr>().diableScreenTouch();
+            SoundManager.ME.PlayEM(SND_EFFECT.SE_SET);
+            onCommand(button);
         }
     }
 }

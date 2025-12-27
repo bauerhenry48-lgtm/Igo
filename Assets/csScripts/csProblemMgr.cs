@@ -502,6 +502,25 @@ public class csProblemMgr : MonoBehaviour {
     bool isUndoBtnDown = false;
     //bool isBackBtnDown = false;
     //bool isMovOnBtnDown = false;
+    
+    // Mouse hover tracking
+    bool isMenuBtnHovered = false;
+    bool isAnswerBtnHovered = false;
+    bool isUndoBtnHovered = false;
+    bool isNextArrowHovered = false;
+    bool isReturnArrowHovered = false;
+    int hoveredChoiceButtonIndex = -1; // -1 means no choice button is hovered, 0-2 for choice buttons
+    
+    // Mouse click tracking (to show normal texture when clicked)
+    bool isMenuBtnClicked = false;
+    bool isAnswerBtnClicked = false;
+    bool isUndoBtnClicked = false;
+    bool isNextArrowClicked = false;
+    bool isReturnArrowClicked = false;
+    int clickedChoiceButtonIndex = -1; // -1 means no choice button is clicked
+    float clickTime = 0f; // Time when button was clicked
+    float lastNextPrevActionTime = 0f; // Time when last next/prev action was executed (for cooldown)
+    bool isNextPrevActionInProgress = false; // Flag to prevent multiple rapid clicks on next/prev buttons
 
 
     void Awake() { 
@@ -3160,7 +3179,10 @@ public class csProblemMgr : MonoBehaviour {
                 
                 // Draw all button textures with consistent size
                 // Draw button 1 (Yes/○) - upper button (index 0)
-                if (m_nAnsSelCursor == 0)
+                // Click takes priority (show normal), then hover, then keyboard selection
+                if (clickedChoiceButtonIndex == 0)
+                    MyDrawTexture(btnX, btnY1, txChoiceBtn1); // Normal texture when clicked
+                else if (hoveredChoiceButtonIndex == 0 || m_nAnsSelCursor == 0)
                     DrawTextureFixedSize(btnX, btnY1, txChoiceBtn1Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY1, txChoiceBtn1);
@@ -3169,7 +3191,10 @@ public class csProblemMgr : MonoBehaviour {
                 refTexture = txChoiceBtn2 != null ? txChoiceBtn2 : txChoiceBtn2Focus;
                 btnWidth = refTexture != null ? refTexture.width : 200f;
                 btnHeight = refTexture != null ? refTexture.height : 60f;
-                if (m_nAnsSelCursor == 1)
+                // Click takes priority (show normal), then hover, then keyboard selection
+                if (clickedChoiceButtonIndex == 1)
+                    MyDrawTexture(btnX, btnY2, txChoiceBtn2); // Normal texture when clicked
+                else if (hoveredChoiceButtonIndex == 1 || m_nAnsSelCursor == 1)
                     DrawTextureFixedSize(btnX, btnY2, txChoiceBtn2Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY2, txChoiceBtn2);
@@ -3191,7 +3216,10 @@ public class csProblemMgr : MonoBehaviour {
                 
                 // Draw all button textures with consistent size
                 // Draw button 1 - upper button (index 0)
-                if (m_nAnsSelCursor == 0)
+                // Click takes priority (show normal), then hover, then keyboard selection
+                if (clickedChoiceButtonIndex == 0)
+                    MyDrawTexture(btnX, btnY1, txChoiceBtn1); // Normal texture when clicked
+                else if (hoveredChoiceButtonIndex == 0 || m_nAnsSelCursor == 0)
                     DrawTextureFixedSize(btnX, btnY1, txChoiceBtn1Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY1, txChoiceBtn1);
@@ -3200,7 +3228,10 @@ public class csProblemMgr : MonoBehaviour {
                 refTexture = txChoiceBtn2 != null ? txChoiceBtn2 : txChoiceBtn2Focus;
                 btnWidth = refTexture != null ? refTexture.width : 200f;
                 btnHeight = refTexture != null ? refTexture.height : 60f;
-                if (m_nAnsSelCursor == 1)
+                // Click takes priority (show normal), then hover, then keyboard selection
+                if (clickedChoiceButtonIndex == 1)
+                    MyDrawTexture(btnX, btnY2, txChoiceBtn2); // Normal texture when clicked
+                else if (hoveredChoiceButtonIndex == 1 || m_nAnsSelCursor == 1)
                     DrawTextureFixedSize(btnX, btnY2, txChoiceBtn2Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY2, txChoiceBtn2);
@@ -3209,7 +3240,10 @@ public class csProblemMgr : MonoBehaviour {
                 refTexture = txChoiceBtn3 != null ? txChoiceBtn3 : txChoiceBtn3Focus;
                 btnWidth = refTexture != null ? refTexture.width : 200f;
                 btnHeight = refTexture != null ? refTexture.height : 60f;
-                if (m_nAnsSelCursor == 2)
+                // Click takes priority (show normal), then hover, then keyboard selection
+                if (clickedChoiceButtonIndex == 2)
+                    MyDrawTexture(btnX, btnY3, txChoiceBtn3); // Normal texture when clicked
+                else if (hoveredChoiceButtonIndex == 2 || m_nAnsSelCursor == 2)
                     DrawTextureFixedSize(btnX, btnY3, txChoiceBtn3Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY3, txChoiceBtn3);
@@ -3270,47 +3304,62 @@ public class csProblemMgr : MonoBehaviour {
         if (m_arCaption.Length >= 2)
             csGlobal.DrawTextByFont(610, 151, 500, 60, 25, 0, m_arCaption[1]);
 
+        // Draw next/return arrows with hover and click support
         if (csCommon.instance.m_nCurProb == csCommon.instance.m_nCurProbSize - 1)
             MyDrawTexture(849, 89, txNextArrowState[2]);
+        else if (isNextArrowClicked)
+            MyDrawTexture(849, 89, txNextArrow); // Normal texture when clicked
+        else if (isNextArrowHovered)
+            MyDrawTexture(849, 89, txNextArrowState[1]); // Use hover state if available
         else
             MyDrawTexture(849, 89, txNextArrow);
 
         if (csCommon.instance.m_nCurProb == 0)
             MyDrawTexture(602, 89, txReturnArrowState[2]);
+        else if (isReturnArrowClicked)
+            MyDrawTexture(602, 89, txReturnArrow); // Normal texture when clicked
+        else if (isReturnArrowHovered)
+            MyDrawTexture(602, 89, txReturnArrowState[1]); // Use hover state if available
         else
             MyDrawTexture(602, 89, txReturnArrow);
 
         // if (csSaveData.instance.IsVisibleListWnd ())
         //	csGlobal.MyDrawTexture(0, 0, csGlobal.instance.txBackground_Black);
 
-        //csc add
-        //if (isMenuBtnDown)
-        //    csGlobal.MyDrawTexture(889, 13, txBtnMenuFocus);
-        //else
-        //    csGlobal.MyDrawTexture(889, 13, txBtnMenu);
-        ////csGlobal.MyDrawTexture(800, 20, txBtnMenu);
+        //csc add - Menu button with hover and click support
+        // When clicked, show normal texture; when hovered (not clicked), show focus texture
+        if (isMenuBtnClicked)
+            MyDrawTexture(889, 13, txBtnMenu); // Normal texture when clicked
+        else if (isMenuBtnHovered)
+            MyDrawTexture(889, 13, txBtnMenuFocus); // Focus texture when hovered
+        else
+            MyDrawTexture(889, 13, txBtnMenu); // Normal texture otherwise
 
-        //if (csGlobal.nStatus == csGlobal.TR1_SolveProb 
-        //    || csGlobal.nStatus == csGlobal.TR1_Incorrect
-        //    || csGlobal.nStatus == csGlobal.TR1_Correct
-        //    || csGlobal.nStatus == csGlobal.ClearLastProb)
-        //{
-        //    //
-        //    if (isUndoBtnDown)
-        //        csGlobal.MyDrawTexture(811, 492, txMainBtnFocus);
-        //    else
-        //        csGlobal.MyDrawTexture(811, 492, txMainBtn);
-        //    csGlobal.MyDrawTexture(811, 492, txBtnUndo);
-        //}
-        //if (csGlobal.nStatus == csGlobal.TR1_Incorrect)
-        //{
-        //    //
-        //    if (isAnswerBtnDown)
-        //        csGlobal.MyDrawTexture(674, 492, txMainBtnFocus);
-        //    else
-        //        csGlobal.MyDrawTexture(674, 492, txMainBtn);
-        //    csGlobal.MyDrawTexture(674, 492, txBtnAnswer);
-        //}
+        // Undo button with hover and click support
+        if (csGlobal.nStatus == csGlobal.TR1_SolveProb 
+            || csGlobal.nStatus == csGlobal.TR1_Incorrect
+            || csGlobal.nStatus == csGlobal.TR1_Correct
+            || csGlobal.nStatus == csGlobal.ClearLastProb)
+        {
+            if (isUndoBtnClicked)
+                MyDrawTexture(811, 492, txMainBtn); // Normal texture when clicked
+            else if (isUndoBtnHovered)
+                MyDrawTexture(811, 492, txMainBtnFocus); // Focus texture when hovered
+            else
+                MyDrawTexture(811, 492, txMainBtn); // Normal texture otherwise
+            MyDrawTexture(811, 492, txBtnUndo);
+        }
+        // Answer button with hover and click support
+        if (csGlobal.nStatus == csGlobal.TR1_Incorrect)
+        {
+            if (isAnswerBtnClicked)
+                MyDrawTexture(674, 492, txMainBtn); // Normal texture when clicked
+            else if (isAnswerBtnHovered)
+                MyDrawTexture(674, 492, txMainBtnFocus); // Focus texture when hovered
+            else
+                MyDrawTexture(674, 492, txMainBtn); // Normal texture otherwise
+            MyDrawTexture(674, 492, txBtnAnswer);
+        }
         //////
         ////if (isPrevMoveBtnDown)
         ////    csGlobal.MyDrawTexture(25, 500, txMainBtnFocus);
@@ -5028,12 +5077,21 @@ public class csProblemMgr : MonoBehaviour {
         if (dialog.activeSelf == true)
             return;
 
-        //FirstSun
-        //if (Input.GetMouseButtonDown(0))
-        //    HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-        //if (Input.GetMouseButtonUp(0))
-        //    HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-        //OnMouseMove(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        //FirstSun - Enable mouse click detection
+        if (Input.GetMouseButtonDown(0))
+            HandleMouseDown(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        if (Input.GetMouseButtonUp(0))
+            HandleMouseUp(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        // Update mouse hover every frame for button brightness adjustment
+        UpdateMouseHover(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        OnMouseMove(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+        
+        // Check if 0.1 seconds have passed since click to execute button function
+        if (clickTime > 0f && Time.time - clickTime >= 0.1f)
+        {
+            ExecuteDelayedButtonAction();
+            clickTime = 0f; // Reset click time
+        }
 
 
         //Debug.Log(csGlobal.nStatus);
@@ -5754,14 +5812,120 @@ public class csProblemMgr : MonoBehaviour {
         isDownBtnDown = false;
         isBoardDown = false;
     }
+    
+    private void UpdateMouseHover(Vector2 mousePos)
+    {
+        // Reset all hover states
+        isMenuBtnHovered = false;
+        isAnswerBtnHovered = false;
+        isUndoBtnHovered = false;
+        isNextArrowHovered = false;
+        isReturnArrowHovered = false;
+        hoveredChoiceButtonIndex = -1;
+        
+        // Check menu button hover
+        if (csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenu) || 
+            csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenuFocus))
+        {
+            isMenuBtnHovered = true;
+        }
+        
+        // Check undo button hover
+        if (csGlobal.nStatus == csGlobal.TR1_SolveProb 
+            || csGlobal.nStatus == csGlobal.TR1_Incorrect
+            || csGlobal.nStatus == csGlobal.TR1_Correct
+            || csGlobal.nStatus == csGlobal.ClearLastProb)
+        {
+            if (csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtn) || 
+                csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtnFocus))
+            {
+                isUndoBtnHovered = true;
+            }
+        }
+        
+        // Check answer button hover
+        if (csGlobal.nStatus == csGlobal.TR1_Incorrect)
+        {
+            if (csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtn) || 
+                csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtnFocus))
+            {
+                isAnswerBtnHovered = true;
+            }
+        }
+        
+        // Check next/return arrow hover
+        if (csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrow) || 
+            csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrowState[1]) ||
+            csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrowState[2]))
+        {
+            isNextArrowHovered = true;
+        }
+        
+        if (csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrow) || 
+            csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrowState[1]) ||
+            csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrowState[2]))
+        {
+            isReturnArrowHovered = true;
+        }
+        
+        // Check choice button hover (for YES_NO and SPEC_TYPE)
+        if (isSetSel == true)
+        {
+            if (m_probType == PROB_YES_NO)
+            {
+                // Check button 1 (Yes/○) - upper button (index 0)
+                if (csGlobal.isMouseInTexture(mousePos, 443, 374, txChoiceBtn1) || 
+                    csGlobal.isMouseInTexture(mousePos, 443, 374, txChoiceBtn1Focus))
+                {
+                    hoveredChoiceButtonIndex = 0;
+                }
+                // Check button 2 (No/×) - lower button (index 1)
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2) || 
+                         csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2Focus))
+                {
+                    hoveredChoiceButtonIndex = 1;
+                }
+            }
+            else if (m_probType == PROB_SPEC_TYPE)
+            {
+                // Check button 1 - upper button (index 0)
+                if (csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1) || 
+                    csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1Focus))
+                {
+                    hoveredChoiceButtonIndex = 0;
+                }
+                // Check button 2 - middle button (index 1)
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2) || 
+                         csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2Focus))
+                {
+                    hoveredChoiceButtonIndex = 1;
+                }
+                // Check button 3 - lower button (index 2)
+                else if (csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3) || 
+                         csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3Focus))
+                {
+                    hoveredChoiceButtonIndex = 2;
+                }
+            }
+        }
+    }
     //FirstSun
     private void HandleMouseDown(Vector2 mousePos)
     {
+        // Reset all click states (except next/prev which have their own cooldown)
+        isMenuBtnClicked = false;
+        isAnswerBtnClicked = false;
+        isUndoBtnClicked = false;
+        // Don't reset next/prev here - they have cooldown logic
+        clickedChoiceButtonIndex = -1;
 
         //csc add
-        if (csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenu))
+        if (csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenu) || 
+            csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenuFocus))
         {
             isMenuBtnDown = true;
+            isMenuBtnClicked = true;
+            clickTime = Time.time; // Record click time for delayed execution
             return;
         }
         if (csGlobal.nStatus == csGlobal.TR1_SolveProb
@@ -5769,17 +5933,23 @@ public class csProblemMgr : MonoBehaviour {
             || csGlobal.nStatus == csGlobal.TR1_Correct
             || csGlobal.nStatus == csGlobal.ClearLastProb)
         {
-            if (csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtn))
+            if (csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtn) || 
+                csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtnFocus))
             {
                 isUndoBtnDown = true;
+                isUndoBtnClicked = true;
+                clickTime = Time.time; // Record click time for delayed execution
                 return;
             }
         }
         if (csGlobal.nStatus == csGlobal.TR1_Incorrect)
         {
-            if (csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtn))
+            if (csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtn) || 
+                csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtnFocus))
             {
                 isAnswerBtnDown = true;
+                isAnswerBtnClicked = true;
+                clickTime = Time.time; // Record click time for delayed execution
                 return;
             }
         }
@@ -5800,52 +5970,44 @@ public class csProblemMgr : MonoBehaviour {
         //if (csGlobal.isMouseInTexture(mousePos, 785, 500, txMainBtn))
         //{ isMovOnBtnDown = true; }
 
-        if (csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrow))
+        // Handle next/return arrows with click feedback and delay logic
+        if (csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrow) || 
+            csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrowState[1]) ||
+            csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrowState[2]))
         {
-            pressTime = Time.time;
-            responseTime = Time.time;
-            switch (csGlobal.nStatus)
+            // Prevent multiple rapid clicks - check cooldown period only for next/prev buttons
+            if (isNextPrevActionInProgress || (Time.time - lastNextPrevActionTime < 0.1f))
             {
-                case csGlobal.TR1_AnswerProb:
-                case csGlobal.TR1_Correct:
-                case csGlobal.TR1_DisplayProb:
-                case csGlobal.TR1_Incorrect:
-                case csGlobal.TR1_SolveProb:
-                    //csGlobal.SoundEffect(csGlobal.SOUND_UP);
-                    csGlobal.SetStatus(csGlobal.TR1_DisplayProb);
-                    OnListNext();
-                    if (csCommon.instance.m_nCurProb == csCommon.instance.m_nCurProbSize - 1)
-                        txNextArrow = txNextArrowState[2];
-                    else
-                        txNextArrow = txNextArrowState[1];
-                    txReturnArrow = txReturnArrowState[0];
-                    break;
+                // Still in cooldown or action in progress, ignore new clicks
+                return;
             }
-            isNextBtnDown = true;
+            // Only process if not already clicked (prevent multiple rapid clicks)
+            if (!isNextArrowClicked)
+            {
+                isNextBtnDown = true;
+                isNextArrowClicked = true;
+                isNextPrevActionInProgress = true; // Set flag to prevent multiple clicks
+                clickTime = Time.time; // Record click time for delayed execution
+            }
             return;
         }
-        else if (csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrow))
+        else if (csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrow) || 
+                 csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrowState[1]) ||
+                 csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrowState[2]))
         {
-            isReturnBtnDown = true;
-            pressTime = Time.time;
-            responseTime = Time.time;
-            switch (csGlobal.nStatus)
+            // Prevent multiple rapid clicks - check cooldown period only for next/prev buttons
+            if (isNextPrevActionInProgress || (Time.time - lastNextPrevActionTime < 0.3f))
             {
-                case csGlobal.TR1_AnswerProb:
-                case csGlobal.TR1_Correct:
-                case csGlobal.TR1_DisplayProb:
-                case csGlobal.TR1_Incorrect:
-                case csGlobal.TR1_SolveProb:
-                case csGlobal.ClearLastProb:
-                    //csGlobal.SoundEffect(csGlobal.SOUND_DOWN);
-                    OnListPrev();
-                    if (csCommon.instance.m_nCurProb == 0)
-                        txReturnArrow = txReturnArrowState[2];
-                    else
-                        txReturnArrow = txReturnArrowState[1];
-                    txNextArrow = txNextArrowState[0];
-                    csGlobal.SetStatus(csGlobal.TR1_DisplayProb);
-                    break;
+                // Still in cooldown or action in progress, ignore new clicks
+                return;
+            }
+            // Only process if not already clicked (prevent multiple rapid clicks)
+            if (!isReturnArrowClicked)
+            {
+                isReturnBtnDown = true;
+                isReturnArrowClicked = true;
+                isNextPrevActionInProgress = true; // Set flag to prevent multiple clicks
+                clickTime = Time.time; // Record click time for delayed execution
             }
             return;
         }
@@ -5854,19 +6016,21 @@ public class csProblemMgr : MonoBehaviour {
             if (m_probType == PROB_YES_NO)
             {
                 // Check clicks on individual choice buttons for Yes/No
-                if (csGlobal.isMouseInTexture(mousePos, 443, 384, txChoiceBtn1) || 
-                    csGlobal.isMouseInTexture(mousePos, 443, 384, txChoiceBtn1Focus))
+                if (csGlobal.isMouseInTexture(mousePos, 443, 374, txChoiceBtn1) || 
+                    csGlobal.isMouseInTexture(mousePos, 443, 374, txChoiceBtn1Focus))
                 {
                     // Button 1 (Yes/○) clicked
-                    m_nAnsSelCursor = 0;
-                    OnSetSel();
+                    clickedChoiceButtonIndex = 0;
+                    clickTime = Time.time; // Record click time for delayed execution
+                    return;
                 }
                 else if (csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2) || 
                          csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2Focus))
                 {
                     // Button 2 (No/×) clicked
-                    m_nAnsSelCursor = 1;
-                    OnSetSel();
+                    clickedChoiceButtonIndex = 1;
+                    clickTime = Time.time; // Record click time for delayed execution
+                    return;
                 }
             }
             else if (m_probType == PROB_SPEC_TYPE)
@@ -5876,22 +6040,25 @@ public class csProblemMgr : MonoBehaviour {
                     csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1Focus))
                 {
                     // Button 1 clicked
-                    m_nAnsSelCursor = 0;
-                    OnSetSel();
+                    clickedChoiceButtonIndex = 0;
+                    clickTime = Time.time; // Record click time for delayed execution
+                    return;
                 }
                 else if (csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2) || 
                          csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2Focus))
                 {
                     // Button 2 clicked
-                    m_nAnsSelCursor = 1;
-                    OnSetSel();
+                    clickedChoiceButtonIndex = 1;
+                    clickTime = Time.time; // Record click time for delayed execution
+                    return;
                 }
                 else if (csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3) || 
                          csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3Focus))
                 {
                     // Button 3 clicked
-                    m_nAnsSelCursor = 2;
-                    OnSetSel();
+                    clickedChoiceButtonIndex = 2;
+                    clickTime = Time.time; // Record click time for delayed execution
+                    return;
                 }
             }
             else
@@ -6117,8 +6284,19 @@ public class csProblemMgr : MonoBehaviour {
 
         
     }
-    private void HandleMouseMove(Vector2 mousePos)
+    private void OnMouseMove(Vector2 mousePos)
     {
+        // Disable OnMouseMove actions for next/prev buttons when using delayed click system
+        // This prevents multiple rapid executions when mouse moves while button is held
+        if (isNextArrowClicked || isReturnArrowClicked || isNextPrevActionInProgress)
+        {
+            // Button click is being processed with delay, don't execute here
+            return;
+        }
+        
+        // Keep the old behavior for other cases (if needed)
+        // But disable for next/return arrows to prevent multiple steps
+        /*
         if (isNextBtnDown && csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrow))
         {
             if (Time.time - pressTime < csGlobal.downReadyInterval)
@@ -6159,6 +6337,7 @@ public class csProblemMgr : MonoBehaviour {
             }
             return;
         }
+        */
         if (m_probType == PROB_YES_NO || m_probType == PROB_DIGIT || m_probType == PROB_SPEC_TYPE)
         {
             if (csGlobal.nStatus != csGlobal.TR1_SolveProb)
@@ -6218,64 +6397,84 @@ public class csProblemMgr : MonoBehaviour {
     }
     private void HandleMouseUp(Vector2 mousePos)
     {
+        // Mouse up is now handled by delayed execution - just reset flags if mouse is released outside button
+        // The actual button actions will be executed after 0.1 seconds in ExecuteDelayedButtonAction
+        if (isMenuBtnDown && !csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenu) && 
+            !csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenuFocus))
+        {
+            // Mouse released outside button, cancel click
+            isMenuBtnClicked = false;
+            isMenuBtnDown = false;
+            clickTime = 0f;
+        }
+        if (isAnswerBtnDown && !csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtn) && 
+            !csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtnFocus))
+        {
+            isAnswerBtnClicked = false;
+            isAnswerBtnDown = false;
+            clickTime = 0f;
+        }
+        if (isUndoBtnDown && !csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtn) && 
+            !csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtnFocus))
+        {
+            isUndoBtnClicked = false;
+            isUndoBtnDown = false;
+            clickTime = 0f;
+        }
+        if (isNextBtnDown && !csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrow) && 
+            !csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrowState[1]) &&
+            !csGlobal.isMouseInTexture(mousePos, 849, 89, txNextArrowState[2]))
+        {
+            isNextArrowClicked = false;
+            isNextBtnDown = false;
+            isNextPrevActionInProgress = false; // Clear flag when mouse released outside
+            clickTime = 0f;
+        }
+        if (isReturnBtnDown && !csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrow) && 
+            !csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrowState[1]) &&
+            !csGlobal.isMouseInTexture(mousePos, 602, 89, txReturnArrowState[2]))
+        {
+            isReturnArrowClicked = false;
+            isReturnBtnDown = false;
+            isNextPrevActionInProgress = false; // Clear flag when mouse released outside
+            clickTime = 0f;
+        }
+        if (clickedChoiceButtonIndex >= 0)
+        {
+            // Check if mouse is still over the clicked choice button
+            bool stillOverButton = false;
+            if (m_probType == PROB_YES_NO)
+            {
+                if (clickedChoiceButtonIndex == 0)
+                    stillOverButton = csGlobal.isMouseInTexture(mousePos, 443, 374, txChoiceBtn1) || 
+                                     csGlobal.isMouseInTexture(mousePos, 443, 374, txChoiceBtn1Focus);
+                else if (clickedChoiceButtonIndex == 1)
+                    stillOverButton = csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2) || 
+                                     csGlobal.isMouseInTexture(mousePos, 443, 450, txChoiceBtn2Focus);
+            }
+            else if (m_probType == PROB_SPEC_TYPE)
+            {
+                if (clickedChoiceButtonIndex == 0)
+                    stillOverButton = csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1) || 
+                                     csGlobal.isMouseInTexture(mousePos, 443, 318, txChoiceBtn1Focus);
+                else if (clickedChoiceButtonIndex == 1)
+                    stillOverButton = csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2) || 
+                                     csGlobal.isMouseInTexture(mousePos, 443, 387, txChoiceBtn2Focus);
+                else if (clickedChoiceButtonIndex == 2)
+                    stillOverButton = csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3) || 
+                                     csGlobal.isMouseInTexture(mousePos, 443, 456, txChoiceBtn3Focus);
+            }
+            if (!stillOverButton)
+            {
+                clickedChoiceButtonIndex = -1;
+                clickTime = 0f;
+            }
+        }
         
-        //csc add
-        if (isMenuBtnDown && csGlobal.isMouseInTexture(mousePos, 889, 13, txBtnMenu))
+        // Reset button down flags (but keep clicked flags for visual feedback)
+        if (isMenuBtnDown || isAnswerBtnDown || isUndoBtnDown || isNextBtnDown || isReturnBtnDown)
         {
-            switch (csGlobal.nStatus)
-            {
-                case csGlobal.TR1_AnswerProb:
-                case csGlobal.TR1_Correct:
-                case csGlobal.TR1_DisplayProb:
-                case csGlobal.TR1_Incorrect:
-                case csGlobal.TR1_SolveProb:
-                case csGlobal.ClearLastProb:
-                    GotoMenu();
-                    break;
-            }
-            resetMainBtnFlag();
-            return;
-        }
-        ////
-        //if (isPrevMoveBtnDown && csGlobal.isMouseInTexture(mousePos, 25, 500, txMainBtn))
-        //{
-        //    resetMainBtnFlag();
-        //    return;
-        //}
-        ////
-        //if (isNextMoveBtnDown && csGlobal.isMouseInTexture(mousePos, 170, 500, txMainBtn))
-        //{
-        //    resetMainBtnFlag();
-        //    return;
-        //}
-        //
-        if (isAnswerBtnDown && csGlobal.isMouseInTexture(mousePos, 674, 492, txMainBtn))
-        {
-            switch (csGlobal.nStatus)
-            {
-                case csGlobal.TR1_Incorrect:
-                    OnShowAnswer();
-                    csGlobal.SetStatus(csGlobal.TR1_AnswerProb);
-                    break;
-            }
-            resetMainBtnFlag();
-            return;
-        }
-        //
-        if (isUndoBtnDown && csGlobal.isMouseInTexture(mousePos, 811, 492, txMainBtn))
-        {
-            switch (csGlobal.nStatus)
-            {
-                case csGlobal.TR1_SolveProb:
-                case csGlobal.TR1_Correct:
-                case csGlobal.TR1_Incorrect:
-                case csGlobal.ClearLastProb:
-                    csGlobal.SetStatus(csGlobal.TR1_DisplayProb);
-                    onCancel();
-                    break;
-            }
-            resetMainBtnFlag();
-            return;
+            // Don't reset here - let ExecuteDelayedButtonAction handle it after delay
         }
         ////
         //if (isBackBtnDown && csGlobal.isMouseInTexture(mousePos, 650, 500, txMainBtn))
@@ -6452,6 +6651,119 @@ public class csProblemMgr : MonoBehaviour {
         }
 
         resetMainBtnFlag();
+    }
+    
+    private void ExecuteDelayedButtonAction()
+    {
+        // Execute button actions after 0.1 second delay
+        if (isMenuBtnClicked)
+        {
+            isMenuBtnClicked = false;
+            isMenuBtnDown = false;
+            switch (csGlobal.nStatus)
+            {
+                case csGlobal.TR1_AnswerProb:
+                case csGlobal.TR1_Correct:
+                case csGlobal.TR1_DisplayProb:
+                case csGlobal.TR1_Incorrect:
+                case csGlobal.TR1_SolveProb:
+                case csGlobal.ClearLastProb:
+                    GotoMenu();
+                    break;
+            }
+            return;
+        }
+        
+        if (isAnswerBtnClicked)
+        {
+            isAnswerBtnClicked = false;
+            isAnswerBtnDown = false;
+            switch (csGlobal.nStatus)
+            {
+                case csGlobal.TR1_Incorrect:
+                    OnShowAnswer();
+                    csGlobal.SetStatus(csGlobal.TR1_AnswerProb);
+                    break;
+            }
+            return;
+        }
+        
+        if (isUndoBtnClicked)
+        {
+            isUndoBtnClicked = false;
+            isUndoBtnDown = false;
+            switch (csGlobal.nStatus)
+            {
+                case csGlobal.TR1_SolveProb:
+                case csGlobal.TR1_Correct:
+                case csGlobal.TR1_Incorrect:
+                case csGlobal.ClearLastProb:
+                    csGlobal.SetStatus(csGlobal.TR1_DisplayProb);
+                    onCancel();
+                    break;
+            }
+            return;
+        }
+        
+        if (isNextArrowClicked)
+        {
+            isNextArrowClicked = false;
+            isNextBtnDown = false;
+            isNextPrevActionInProgress = false; // Clear flag
+            lastNextPrevActionTime = Time.time; // Record execution time for cooldown
+            switch (csGlobal.nStatus)
+            {
+                case csGlobal.TR1_AnswerProb:
+                case csGlobal.TR1_Correct:
+                case csGlobal.TR1_DisplayProb:
+                case csGlobal.TR1_Incorrect:
+                case csGlobal.TR1_SolveProb:
+                    csGlobal.SetStatus(csGlobal.TR1_DisplayProb);
+                    OnListNext();
+                    if (csCommon.instance.m_nCurProb == csCommon.instance.m_nCurProbSize - 1)
+                        txNextArrow = txNextArrowState[2];
+                    else
+                        txNextArrow = txNextArrowState[0];
+                    txReturnArrow = txReturnArrowState[0];
+                    break;
+            }
+            return;
+        }
+        
+        if (isReturnArrowClicked)
+        {
+            isReturnArrowClicked = false;
+            isReturnBtnDown = false;
+            isNextPrevActionInProgress = false; // Clear flag
+            lastNextPrevActionTime = Time.time; // Record execution time for cooldown
+            switch (csGlobal.nStatus)
+            {
+                case csGlobal.TR1_AnswerProb:
+                case csGlobal.TR1_Correct:
+                case csGlobal.TR1_DisplayProb:
+                case csGlobal.TR1_Incorrect:
+                case csGlobal.TR1_SolveProb:
+                case csGlobal.ClearLastProb:
+                    OnListPrev();
+                    if (csCommon.instance.m_nCurProb == 0)
+                        txReturnArrow = txReturnArrowState[2];
+                    else
+                        txReturnArrow = txReturnArrowState[0];
+                    txNextArrow = txNextArrowState[0];
+                    csGlobal.SetStatus(csGlobal.TR1_DisplayProb);
+                    break;
+            }
+            return;
+        }
+        
+        if (clickedChoiceButtonIndex >= 0)
+        {
+            int buttonIndex = clickedChoiceButtonIndex;
+            clickedChoiceButtonIndex = -1;
+            m_nAnsSelCursor = buttonIndex;
+            OnSetSel();
+            return;
+        }
     }
 
 
