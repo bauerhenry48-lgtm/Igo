@@ -29,6 +29,9 @@ namespace IgoGame
             gameObject.GetComponent<TweenAlpha>().PlayForward();
 
             Invoke("refreshFocusButton", 0.25f);
+            
+            // Setup mouse click handlers after animation completes
+            Invoke("SetupButtons", 0.25f);
 
         }
         IEnumerator hideMenu(GAME_MENU_ITEMS menuID)
@@ -182,6 +185,303 @@ namespace IgoGame
         public override void OnKeyHold(KEYS key, int nController)
         {
 
+        }
+
+        /// <summary>
+        /// Setup mouse click handlers for all popup menu buttons
+        /// </summary>
+        void SetupButtons()
+        {
+            Debug.Log("PopupMenuManager: SetupButtons called");
+
+            if (gameObject == null)
+            {
+                Debug.LogError("PopupMenuManager: gameObject is null!");
+                return;
+            }
+
+            // Setup all menu buttons (buttons are at indices 2, 3, 4, 5, 6)
+            for (int i = 0; i < nBtnCnt; i++)
+            {
+                int buttonIndex = i + 2; // Buttons start at index 2
+                if (buttonIndex >= gameObject.transform.childCount)
+                {
+                    Debug.LogWarning($"PopupMenuManager: Button index {buttonIndex} exceeds child count {gameObject.transform.childCount}");
+                    continue;
+                }
+
+                Transform buttonTransform = gameObject.transform.GetChild(buttonIndex);
+                if (buttonTransform == null)
+                {
+                    Debug.LogWarning($"PopupMenuManager: Button transform at index {buttonIndex} is null");
+                    continue;
+                }
+
+                GameObject buttonObj = buttonTransform.gameObject;
+                if (buttonObj == null)
+                {
+                    Debug.LogWarning($"PopupMenuManager: Button GameObject at index {buttonIndex} is null");
+                    continue;
+                }
+
+                // Make sure button is active
+                if (!buttonObj.activeSelf)
+                {
+                    buttonObj.SetActive(true);
+                }
+
+                int menuIndex = i; // Capture for closure
+                GAME_MENU_TYPE menuType = CurrentMenuType; // Capture current menu type
+
+                // Ensure the GameObject has a collider
+                EnsureGameObjectHasCollider(buttonObj);
+
+                // Setup UIEventListener
+                UIEventListener listener = UIEventListener.Get(buttonObj);
+                if (listener == null)
+                {
+                    listener = buttonObj.AddComponent<UIEventListener>();
+                    Debug.Log($"PopupMenuManager: Created UIEventListener for button {menuIndex}");
+                }
+
+                if (listener != null)
+                {
+                    listener.onClick = (go) => {
+                        Debug.Log($"PopupMenuManager: Mouse clicked on button {menuIndex} (menu type: {menuType})");
+                        if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
+                        {
+                            // Update selected menu and refresh focus
+                            nSelectedMenu = menuIndex;
+                            refreshFocusButton();
+                            
+                            // Call the appropriate onClick method based on menu type and index
+                            if (menuType == GAME_MENU_TYPE.GAME_MENU_PLAY)
+                            {
+                                if (menuIndex == 0)
+                                    onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1)
+                                    onClick_ID_MENU_RESIGN();
+                                else if (menuIndex == 2)
+                                    onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3)
+                                    onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4)
+                                    onClick_ID_MENU_2TITLE();
+                            }
+                            else if (menuType == GAME_MENU_TYPE.GAME_MENU_REPLAY)
+                            {
+                                if (menuIndex == 0)
+                                    onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1)
+                                    onClick_ID_MENU_RESIGN();
+                                else if (menuIndex == 2)
+                                    onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3)
+                                    onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4)
+                                    onClick_ID_MENU_2TITLE();
+                            }
+                            else if (menuType == GAME_MENU_TYPE.GAME_MENU_INPUT)
+                            {
+                                if (menuIndex == 0)
+                                    onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1)
+                                    onClick_ID_MENU_INPUTEND();
+                                else if (menuIndex == 2)
+                                    onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3)
+                                    onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4)
+                                    onClick_ID_MENU_2TITLE();
+                            }
+                            else if (menuType == GAME_MENU_TYPE.GAME_MENU_REINPUT)
+                            {
+                                if (menuIndex == 0)
+                                    onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1)
+                                    onClick_ID_MENU_REINPUT();
+                                else if (menuIndex == 2)
+                                    onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3)
+                                    onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4)
+                                    onClick_ID_MENU_2TITLE();
+                            }
+                        }
+                        else
+                        {
+                            Debug.Log($"PopupMenuManager: Click ignored - screen touch not enabled");
+                        }
+                    };
+
+                    listener.onHover = (go, isOver) => {
+                        if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch() && isOver)
+                        {
+                            Debug.Log($"PopupMenuManager: Mouse hovered over button {menuIndex}");
+                            nSelectedMenu = menuIndex;
+                            refreshFocusButton();
+                        }
+                    };
+                }
+
+                // Also setup UIButton's EventDelegate if it exists
+                UIButton uiButton = buttonObj.GetComponent<UIButton>();
+                if (uiButton == null)
+                {
+                    uiButton = buttonObj.GetComponentInChildren<UIButton>();
+                }
+
+                if (uiButton != null)
+                {
+                    EnsureButtonHasCollider(uiButton);
+                    // Add our handler to UIButton's onClick as well
+                    EventDelegate onClickDelegate = new EventDelegate(() => {
+                        Debug.Log($"PopupMenuManager: UIButton clicked on button {menuIndex}");
+                        if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
+                        {
+                            nSelectedMenu = menuIndex;
+                            refreshFocusButton();
+                            
+                            // Call the appropriate onClick method (same logic as above)
+                            if (menuType == GAME_MENU_TYPE.GAME_MENU_PLAY)
+                            {
+                                if (menuIndex == 0) onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1) onClick_ID_MENU_RESIGN();
+                                else if (menuIndex == 2) onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3) onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4) onClick_ID_MENU_2TITLE();
+                            }
+                            else if (menuType == GAME_MENU_TYPE.GAME_MENU_REPLAY)
+                            {
+                                if (menuIndex == 0) onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1) onClick_ID_MENU_RESIGN();
+                                else if (menuIndex == 2) onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3) onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4) onClick_ID_MENU_2TITLE();
+                            }
+                            else if (menuType == GAME_MENU_TYPE.GAME_MENU_INPUT)
+                            {
+                                if (menuIndex == 0) onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1) onClick_ID_MENU_INPUTEND();
+                                else if (menuIndex == 2) onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3) onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4) onClick_ID_MENU_2TITLE();
+                            }
+                            else if (menuType == GAME_MENU_TYPE.GAME_MENU_REINPUT)
+                            {
+                                if (menuIndex == 0) onClick_ID_MENU_CLOSE();
+                                else if (menuIndex == 1) onClick_ID_MENU_REINPUT();
+                                else if (menuIndex == 2) onClick_ID_MENU_SAVE();
+                                else if (menuIndex == 3) onClick_ID_MENU_OPTION();
+                                else if (menuIndex == 4) onClick_ID_MENU_2TITLE();
+                            }
+                        }
+                    });
+                    uiButton.onClick.Add(onClickDelegate);
+                }
+
+                // Ensure colliders are enabled
+                Collider col = buttonObj.GetComponent<Collider>();
+                Collider2D col2D = buttonObj.GetComponent<Collider2D>();
+                if (col != null) col.enabled = true;
+                else if (col2D != null) col2D.enabled = true;
+            }
+
+            Debug.Log($"PopupMenuManager: SetupButtons completed for {nBtnCnt} buttons");
+        }
+
+        /// <summary>
+        /// Helper method to ensure GameObject has the correct collider type for mouse clicks
+        /// </summary>
+        void EnsureGameObjectHasCollider(GameObject go)
+        {
+            if (go == null) return;
+
+            UICamera uiCam = UICamera.FindCameraForLayer(go.layer);
+            bool needs2DCollider = false;
+            if (uiCam != null)
+            {
+                needs2DCollider = (uiCam.eventType == UICamera.EventType.UI_2D || uiCam.eventType == UICamera.EventType.World_2D);
+            }
+
+            Collider col = go.GetComponent<Collider>();
+            Collider2D col2D = go.GetComponent<Collider2D>();
+
+            bool needsReplacement = false;
+            if (needs2DCollider && col != null && col2D == null)
+            {
+                DestroyImmediate(col);
+                col = null;
+                needsReplacement = true;
+            }
+            else if (!needs2DCollider && col2D != null && col == null)
+            {
+                DestroyImmediate(col2D);
+                col2D = null;
+                needsReplacement = true;
+            }
+
+            if (col == null && col2D == null || needsReplacement)
+            {
+                NGUITools.AddWidgetCollider(go);
+                NGUITools.UpdateWidgetCollider(go);
+            }
+            else
+            {
+                NGUITools.UpdateWidgetCollider(go);
+            }
+
+            col = go.GetComponent<Collider>();
+            col2D = go.GetComponent<Collider2D>();
+            if (col != null) col.enabled = true;
+            else if (col2D != null) col2D.enabled = true;
+        }
+
+        /// <summary>
+        /// Helper method to ensure UIButton has the correct collider type for mouse clicks
+        /// </summary>
+        void EnsureButtonHasCollider(UIButton button)
+        {
+            if (button == null) return;
+
+            UICamera uiCam = UICamera.FindCameraForLayer(button.gameObject.layer);
+            bool needs2DCollider = false;
+            if (uiCam != null)
+            {
+                needs2DCollider = (uiCam.eventType == UICamera.EventType.UI_2D || uiCam.eventType == UICamera.EventType.World_2D);
+            }
+
+            Collider col = button.GetComponent<Collider>();
+            Collider2D col2D = button.GetComponent<Collider2D>();
+
+            bool needsReplacement = false;
+            if (needs2DCollider && col != null && col2D == null)
+            {
+                DestroyImmediate(col);
+                col = null;
+                needsReplacement = true;
+            }
+            else if (!needs2DCollider && col2D != null && col == null)
+            {
+                DestroyImmediate(col2D);
+                col2D = null;
+                needsReplacement = true;
+            }
+
+            if (col == null && col2D == null || needsReplacement)
+            {
+                NGUITools.AddWidgetCollider(button.gameObject);
+                NGUITools.UpdateWidgetCollider(button.gameObject);
+            }
+            else
+            {
+                NGUITools.UpdateWidgetCollider(button.gameObject);
+            }
+
+            col = button.GetComponent<Collider>();
+            col2D = button.GetComponent<Collider2D>();
+            if (col != null) col.enabled = true;
+            else if (col2D != null) col2D.enabled = true;
         }
     }
 }

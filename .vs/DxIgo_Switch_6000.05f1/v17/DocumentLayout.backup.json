@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|c:\\users\\1\\documents\\baduk\\dxigo_switch_6000.05f1\\assets\\csscripts\\csyose.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\csscripts\\csyose.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|c:\\users\\1\\documents\\baduk\\dxigo_switch_6000.05f1\\assets\\csscripts\\csproblemmgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41B6496F-7BCF-87EB-DCCF-1E1644C21EA0}|Assembly-CSharp.csproj|solutionrelative:assets\\csscripts\\csproblemmgr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -71,6 +75,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "csYose.cs",
+              "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\csScripts\\csYose.cs",
+              "RelativeDocumentMoniker": "Assets\\csScripts\\csYose.cs",
+              "ToolTip": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\csScripts\\csYose.cs",
+              "RelativeToolTip": "Assets\\csScripts\\csYose.cs",
+              "ViewState": "AgIAAKEGAAAAAAAAAAAwwL4GAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T13:56:18.896Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "csProblemMgr.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\csScripts\\csProblemMgr.cs",
               "RelativeDocumentMoniker": "Assets\\csScripts\\csProblemMgr.cs",
@@ -83,7 +100,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "SplashPanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\SplashPanelManager.cs",
@@ -95,7 +112,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "GameEngineInterface.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GameEngineInterface.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GameEngineInterface.cs",
@@ -107,7 +124,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Swtich_SaveData.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\OYC\\Utils\\Switch\\Swtich_SaveData.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\OYC\\Utils\\Switch\\Swtich_SaveData.cs",
@@ -119,7 +136,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "LogoSceneMananger.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\LogoSceneMananger.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\LogoSceneMananger.cs",
@@ -131,7 +148,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "GamePanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GamePanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\GamePanelManager.cs",
@@ -143,7 +160,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "ScreenManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\ScreenManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\ScreenManager.cs",
@@ -155,7 +172,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "CGSShogiWndMgr.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\CGSShogiWndMgr.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\CGSShogiWndMgr.cs",
@@ -167,7 +184,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "SplashScreen.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\SplashScreen.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\SplashScreen.cs",
@@ -179,7 +196,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "RulePanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\RulePanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\RulePanelManager.cs",
@@ -191,7 +208,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "TitlePanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\TitlePanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\TitlePanelManager.cs",
@@ -203,7 +220,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "UIDrawCall.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\NGUI\\Scripts\\Internal\\UIDrawCall.cs",
               "RelativeDocumentMoniker": "Assets\\NGUI\\Scripts\\Internal\\UIDrawCall.cs",
@@ -215,7 +232,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "OptionPanelManager.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\OptionPanelManager.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Main\\Scripts\\UI\\PanelManager\\OptionPanelManager.cs",
@@ -227,7 +244,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "ProblemDisplayScreen.cs",
               "DocumentMoniker": "C:\\Users\\1\\Documents\\Baduk\\DxIgo_Switch_6000.05f1\\Assets\\Baduk_Drill\\Scripts\\ProblemDisplayScreen.cs",
               "RelativeDocumentMoniker": "Assets\\Baduk_Drill\\Scripts\\ProblemDisplayScreen.cs",

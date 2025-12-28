@@ -361,6 +361,34 @@ namespace IgoGame
             UIManager.GetComponent<CGSShogiWndMgr>().enableScreenTouch();
             nPrevWnd = prevWndID;
             bBackReq = isBackReq;
+            
+            // If returning from OptionPanel, only apply settings without restarting
+            // Check this FIRST before any initialization, even if gameObject is inactive
+            if (prevWndID == WND_LIST.WND_OPTION)
+            {
+                // Ensure gameObject is active
+                if (gameObject.activeSelf == false)
+                {
+                    gameObject.SetActive(true);
+                }
+                
+                // Just update the display and apply option changes, don't restart the game
+                Block_Window_Flag = MBridge.CALLBACK_BLOCK_END;
+                UpdateGameInfo();
+                UpdateGameMsg();
+                UpdateGameKifu();
+                DrawStone();
+                DrawStoneNumber(); // Update stone numbers based on new settings
+                DrawLastMark(); // Update last mark based on new settings
+                
+                // Setup mouse handlers after drawing stones
+                SetupStones();
+                
+                // Play fade in animation
+                COMN_nullBlack.GetComponent<Animator>().Play("FadeIn_01");
+                return; // Don't continue with initialization
+            }
+            
             if(gameObject.activeSelf == false)//게임화면이 표준으로 시작
             {
                 gameObject.SetActive(true);
@@ -382,10 +410,60 @@ namespace IgoGame
             KeyLeft_PressTime = 0;
             KeyRight_PressTime = 0;
 
+            // Setup mouse click handlers for all buttons and stones immediately
+            try
+            {
+                Debug.Log("GamePanelManager: onStartWindow - About to call SetupButtons");
+                SetupButtons();
+                Debug.Log("GamePanelManager: onStartWindow - SetupButtons completed");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"GamePanelManager: Error in SetupButtons: {e.Message}\n{e.StackTrace}");
+            }
+            
+            try
+            {
+                Debug.Log("GamePanelManager: onStartWindow - About to call SetupStones");
+                SetupStones();
+                Debug.Log("GamePanelManager: onStartWindow - SetupStones completed");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"GamePanelManager: Error in SetupStones: {e.Message}\n{e.StackTrace}");
+            }
+            
+            // Also invoke onAfterStartAction after animations complete
+            Invoke("onAfterStartAction", 0.5f);
+
         }
         public void onAfterStartAction()
         {
             //시작animation이 끝난후 처리를 한다.
+            Debug.Log("GamePanelManager: onAfterStartAction called");
+            
+            // Setup mouse click handlers for all buttons and stones again (in case they weren't ready before)
+            try
+            {
+                Debug.Log("GamePanelManager: onAfterStartAction - About to call SetupButtons");
+                SetupButtons();
+                Debug.Log("GamePanelManager: onAfterStartAction - SetupButtons completed");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"GamePanelManager: Error in SetupButtons (onAfterStartAction): {e.Message}\n{e.StackTrace}");
+            }
+            
+            try
+            {
+                Debug.Log("GamePanelManager: onAfterStartAction - About to call SetupStones");
+                SetupStones();
+                Debug.Log("GamePanelManager: onAfterStartAction - SetupStones completed");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"GamePanelManager: Error in SetupStones (onAfterStartAction): {e.Message}\n{e.StackTrace}");
+            }
         }
         IEnumerator onDestoryAction(WND_LIST nextWnd, bool isBackReq = false)
         {
@@ -614,6 +692,8 @@ namespace IgoGame
             //대면부초기화
             removeAllCursorObj();
             DrawStone();//이떄는 빈판으로 만들어 진다.
+            // Setup stone mouse handlers after board is initialized
+            SetupStones();
             OnShowWindow();//test
         }
         void OnShowWindow()//update호출되기전에 화면이 밝아질때 그림처음그리기//대국 화명에 들어올때 엔진 설정및 그리기
@@ -5529,13 +5609,46 @@ namespace IgoGame
         public void onClickStone(GameObject stoneObj)
         {
             //Debug.Log(stoneObj.name);
-            string str = stoneObj.name;
-            int x = int.Parse(str) - 1;
-            str = stoneObj.transform.parent.gameObject.name;
-            int y = int.Parse(str) - 1;
-
-            
-
+            // Try to parse coordinates from GameObject names (original method)
+            try
+            {
+                string str = stoneObj.name;
+                int x = int.Parse(str) - 1;
+                str = stoneObj.transform.parent.gameObject.name;
+                int y = int.Parse(str) - 1;
+                
+                onClickStoneAtPosition(x, y);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning($"GamePanelManager: onClickStone failed to parse coordinates from GameObject names. stoneObj.name: '{stoneObj.name}', parent.name: '{stoneObj.transform.parent.gameObject.name}'. Error: {e.Message}");
+                // Fallback: try to find coordinates from the grid structure
+                Transform parent = stoneObj.transform.parent;
+                if (parent != null)
+                {
+                    Transform row = parent.parent;
+                    if (row != null)
+                    {
+                        Transform grid = row.parent;
+                        if (grid != null)
+                        {
+                            // Find row and column indices
+                            int y = row.GetSiblingIndex();
+                            int x = parent.GetSiblingIndex();
+                            onClickStoneAtPosition(x, y);
+                            return;
+                        }
+                    }
+                }
+                Debug.LogError($"GamePanelManager: Could not determine coordinates for stone click");
+            }
+        }
+        
+        /// <summary>
+        /// Handle stone click at a specific board position
+        /// </summary>
+        void onClickStoneAtPosition(int x, int y)
+        {
             int nStatus = GameEngineInterface.DoSS_GetStatus();
             if (nStatus == MBridge.SS_ST_PLAY || nStatus == MBridge.SS_ST_EDIT_TERR)
             {
@@ -6692,7 +6805,11 @@ namespace IgoGame
 
             if ((nStatus != MBridge.SS_ST_EDIT_TERR) && (nStatus != MBridge.SS_ST_EDIT) && (nStatus != MBridge.SS_ST_NIGIRI))
             {
-                if (Globals.g_OptionInfo.GetStoneMark() == 1)       // last mark
+                int nStoneMark = Globals.g_OptionInfo.GetStoneMark();
+                // nStoneMark 0: Show all numbers (handled in DrawStoneNumber)
+                // nStoneMark 1: Show only last number (handled in DrawStoneNumber, no rect mark)
+                // nStoneMark 2-10: Show different texture variants
+                if (nStoneMark >= 2 && nStoneMark <= 10)
                 {
                 }
                 else
@@ -6716,6 +6833,7 @@ namespace IgoGame
             GameEngineInterface.DoSS_GetKifuMove(nCurNum, ref move);
             int x = move.x;
             int y = move.y;
+            int nLastStoneColor = move.nStoneColor;
 
             if (m_bReadState)
             {
@@ -6733,15 +6851,156 @@ namespace IgoGame
                         .GetChild(y).GetChild(x).gameObject;
 
             Transform obj = findRectObjInStone(stone, m_nBoardSize);
+            GameObject rectObj = null;
             if (obj != null)
             {
-                obj.gameObject.SetActive(true);
+                rectObj = obj.gameObject;
+                rectObj.SetActive(true);
             }
             else
             {
-                addRectObjInStone(stone, m_nBoardSize);
+                rectObj = addRectObjInStone(stone, m_nBoardSize);
             }
 
+            // Set texture based on nStoneMark value and last stone color
+            if (rectObj != null)
+            {
+                int nStoneMark = Globals.g_OptionInfo.GetStoneMark();
+                string textureName = GetFinalMarkTextureName(nStoneMark, m_nBoardSize, nLastStoneColor);
+                
+                // Get UISprite reference first
+                UISprite uiSprite = rectObj.GetComponent<UISprite>();
+                
+                if (!string.IsNullOrEmpty(textureName))
+                {
+                    // Load texture from G_1 folder (try without extension first, then with .png)
+                    Texture texture = Resources.Load<Texture>("G_1/" + textureName);
+                    if (texture == null)
+                    {
+                        texture = Resources.Load<Texture>("G_1/" + textureName + ".png");
+                    }
+                    
+                    if (texture != null)
+                    {
+                        // Disable UISprite if it exists (since we're using custom textures)
+                        if (uiSprite != null)
+                        {
+                            uiSprite.enabled = false;
+                        }
+                        
+                        // Try to find UITexture in children first (the rect object might have a child with UITexture)
+                        UITexture uiTexture = rectObj.GetComponentInChildren<UITexture>();
+                        if (uiTexture == null)
+                        {
+                            // If not found, get or add UITexture component to the rect object itself
+                            uiTexture = rectObj.GetComponent<UITexture>();
+                            if (uiTexture == null)
+                            {
+                                uiTexture = rectObj.AddComponent<UITexture>();
+                            }
+                        }
+                        
+                        if (uiTexture != null)
+                        {
+                            uiTexture.mainTexture = texture;
+                            uiTexture.enabled = true;
+                            
+                            // Copy size and depth from UISprite if it exists
+                            if (uiSprite != null)
+                            {
+                                uiTexture.width = uiSprite.width;
+                                uiTexture.height = uiSprite.height;
+                                uiTexture.depth = uiSprite.depth;
+                                uiTexture.pivot = uiSprite.pivot;
+                            }
+                            
+                            uiTexture.MakePixelPerfect();
+                            uiTexture.MarkAsChanged();
+                        }
+                    }
+                    else
+                    {
+                        // If texture failed to load, keep UISprite enabled as fallback
+                        if (uiSprite != null)
+                        {
+                            uiSprite.enabled = true;
+                        }
+                    }
+                }
+                else
+                {
+                    // If textureName is empty (nStoneMark 0 or 1), ensure UISprite is disabled
+                    if (uiSprite != null)
+                    {
+                        uiSprite.enabled = false;
+                    }
+                }
+            }
+
+        }
+        string GetFinalMarkTextureName(int nStoneMark, int boardSize, int nStoneColor)
+        {
+            // nStoneMark 1: Show only last number (handled in DrawStoneNumber, return empty)
+            if (nStoneMark == 1)
+            {
+                return ""; // Will be handled by DrawStoneNumber showing only last number
+            }
+
+            // Build board size string
+            string boardSizeStr = boardSize.ToString();
+            if (boardSize < 10)
+            {
+                boardSizeStr = "0" + boardSizeStr;
+            }
+
+            // Determine color suffix based on last stone color
+            string colorSuffix = "";
+            bool isBlack = (nStoneColor == Common.SS_BLACK);
+
+            // Build texture name based on nStoneMark value
+            switch (nStoneMark)
+            {
+                case 2:
+                    // Show _1w for black, _1b for white
+                    colorSuffix = isBlack ? "1w" : "1b";
+                    break;
+                case 3:
+                    // Show _1y for black, _1b for white
+                    colorSuffix = isBlack ? "1y" : "1b";
+                    break;
+                case 4:
+                    // Show _1r for both
+                    colorSuffix = "1r";
+                    break;
+                case 5:
+                    // Show _2w for black, _2b for white
+                    colorSuffix = isBlack ? "2w" : "2b";
+                    break;
+                case 6:
+                    // Show _2y for black, _2b for white
+                    colorSuffix = isBlack ? "2y" : "2b";
+                    break;
+                case 7:
+                    // Show _2r for both
+                    colorSuffix = "2r";
+                    break;
+                case 8:
+                    // Show _3w for black, _3b for white
+                    colorSuffix = isBlack ? "3w" : "3b";
+                    break;
+                case 9:
+                    // Show _3y for black, _3b for white
+                    colorSuffix = isBlack ? "3y" : "3b";
+                    break;
+                case 10:
+                    // Show _3r for both
+                    colorSuffix = "3r";
+                    break;
+                default:
+                    return ""; // Unknown nStoneMark value
+            }
+
+            return "G1_stoneFinalMark" + boardSizeStr + "_" + colorSuffix;
         }
         GameObject addRectObjInStone(GameObject stone, int BoardSize)
         {
@@ -6799,9 +7058,15 @@ namespace IgoGame
             removeAllNumberObj();
 
             int nStatus = GameEngineInterface.DoSS_GetStatus();
+            int nStoneMark = Globals.g_OptionInfo.GetStoneMark();
+            
             if ((nStatus != MBridge.SS_ST_EDIT_TERR) && (nStatus != MBridge.SS_ST_EDIT) && (nStatus != MBridge.SS_ST_NIGIRI))
             {
-                if (Globals.g_OptionInfo.GetStoneMark() == 0)   // show stone numbers.
+                if (nStoneMark == 0)   // show all stone numbers.
+                {
+
+                }
+                else if (nStoneMark == 1)  // show only last number
                 {
 
                 }
@@ -6834,7 +7099,25 @@ namespace IgoGame
 
             byte[] myBoard = new byte[361];
             GameEngineInterface.DoSS_GetBoard(myBoard);
-            for (int nNumber = nCurNum; nNumber >= 1; nNumber--)
+            
+            // Determine the range of numbers to display
+            int startNumber = nCurNum;
+            int endNumber = 1;
+            
+            // If nStoneMark is 1, only show the last number
+            if (nStoneMark == 1)
+            {
+                startNumber = nCurNum;
+                endNumber = nCurNum;  // Only show the last number
+            }
+            // If nStoneMark is 0, show all numbers (current behavior)
+            else
+            {
+                startNumber = nCurNum;
+                endNumber = 1;
+            }
+
+            for (int nNumber = startNumber; nNumber >= endNumber; nNumber--)
             {
                 MOVE move = new MOVE();
                 GameEngineInterface.DoSS_GetKifuMove(nNumber, ref move);
@@ -10519,6 +10802,526 @@ namespace IgoGame
                 onKeyPressing(key);
             //}
 
+        }
+
+        /// <summary>
+        /// Setup mouse click handlers for all game panel buttons
+        /// </summary>
+        void SetupButtons()
+        {
+            Debug.Log("GamePanelManager: SetupButtons called");
+
+            if (SideBtns == null)
+            {
+                Debug.LogError("GamePanelManager: SideBtns array is null!");
+                return;
+            }
+
+            if (SideBtns.Length == 0)
+            {
+                Debug.LogWarning("GamePanelManager: SideBtns array is empty!");
+                return;
+            }
+
+            Debug.Log($"GamePanelManager: Setting up {SideBtns.Length} buttons");
+
+            // Setup all game buttons
+            for (int i = 0; i < (int)GAME_BTN_LIST.ID_BTN_COUNT && i < SideBtns.Length; i++)
+            {
+                if (SideBtns[i] == null)
+                {
+                    Debug.LogWarning($"GamePanelManager: SideBtns[{i}] is null, skipping...");
+                    continue;
+                }
+
+                // Make sure button is active
+                if (!SideBtns[i].activeSelf)
+                {
+                    Debug.LogWarning($"GamePanelManager: SideBtns[{i}] is inactive, activating...");
+                    SideBtns[i].SetActive(true);
+                }
+
+                int buttonIndex = i; // Capture for closure
+                GAME_BTN_LIST btnType = (GAME_BTN_LIST)buttonIndex;
+
+                // Ensure the GameObject has a collider
+                EnsureGameObjectHasCollider(SideBtns[i]);
+
+                // Setup UIEventListener
+                UIEventListener listener = UIEventListener.Get(SideBtns[i]);
+                if (listener == null)
+                {
+                    listener = SideBtns[i].AddComponent<UIEventListener>();
+                    Debug.Log($"GamePanelManager: Created UIEventListener for button {i} ({btnType})");
+                }
+                else
+                {
+                    Debug.Log($"GamePanelManager: Found existing UIEventListener for button {i} ({btnType})");
+                }
+
+                if (listener != null)
+                {
+                    // Map button index to the appropriate onClick method
+                    listener.onClick = (go) => {
+                        Debug.Log($"GamePanelManager: Mouse clicked on button {buttonIndex} ({btnType})");
+                        if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
+                        {
+                            // Call the appropriate onClick method based on button type
+                            switch (btnType)
+                            {
+                                case GAME_BTN_LIST.ID_BTN_GP_MENU:
+                                    onClick_ID_BTN_GP_MENU(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_PUTSTONE:
+                                    onClick_ID_BTN_GP_PUTSTONE(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_RETRACT:
+                                    onClick_ID_BTN_GP_RETRACT(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_PASS:
+                                    onClick_ID_BTN_GP_PASS(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_AREA:
+                                    onClick_ID_BTN_GP_AREA(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_HINT:
+                                    onClick_ID_BTN_GP_HINT(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KC_DECISION:
+                                    onClick_ID_BTN_KC_DECISION(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KC_CANCEL:
+                                    onClick_ID_BTN_KC_CANCEL(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_MENU:
+                                    onClick_ID_BTN_KP_MENU(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_PLAY:
+                                    onClick_ID_BTN_KP_PLAY(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_STOP:
+                                    onClick_ID_BTN_KP_STOP(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_NEXT:
+                                    onClick_ID_BTN_KP_NEXT(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_PREV:
+                                    onClick_ID_BTN_KP_PREV(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_END:
+                                    onClick_ID_BTN_KP_END(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_BEGIN:
+                                    onClick_ID_BTN_KP_BEGIN(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_MENU:
+                                    onClick_ID_BTN_KI_MENU(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_PUTSTONE:
+                                    onClick_ID_BTN_KI_PUTSTONE(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_RETRACT:
+                                    onClick_ID_BTN_KI_RETRACT(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_PASS:
+                                    onClick_ID_BTN_KI_PASS(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_AREA:
+                                    onClick_ID_BTN_KI_AREA(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_NEXT:
+                                    onClick_ID_BTN_GA_NEXT(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_DEL:
+                                    onClick_ID_BTN_GA_DEL(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_WHITE:
+                                    onClick_ID_BTN_GA_WHITE(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_BLACK:
+                                    onClick_ID_BTN_GA_BLACK(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_SELECT:
+                                    onClick_ID_BTN_GE_SELECT(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_DEL:
+                                    onClick_ID_BTN_GE_DEL(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_WHITE:
+                                    onClick_ID_BTN_GE_WHITE(go);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_BLACK:
+                                    onClick_ID_BTN_GE_BLACK(go);
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            Debug.Log($"GamePanelManager: Click ignored - screen touch not enabled");
+                        }
+                    };
+                }
+
+                // Also setup UIButton's EventDelegate if it exists (for redundancy)
+                UIButton uiButton = SideBtns[i].GetComponent<UIButton>();
+                if (uiButton == null)
+                {
+                    uiButton = SideBtns[i].GetComponentInChildren<UIButton>();
+                }
+
+                if (uiButton != null)
+                {
+                    EnsureButtonHasCollider(uiButton);
+                    // Add our handler to UIButton's onClick as well (don't clear, just add)
+                    EventDelegate onClickDelegate = new EventDelegate(() => {
+                        Debug.Log($"GamePanelManager: UIButton clicked on button {buttonIndex} ({btnType})");
+                        if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
+                        {
+                            // Call the appropriate onClick method based on button type
+                            switch (btnType)
+                            {
+                                case GAME_BTN_LIST.ID_BTN_GP_MENU:
+                                    onClick_ID_BTN_GP_MENU(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_PUTSTONE:
+                                    onClick_ID_BTN_GP_PUTSTONE(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_RETRACT:
+                                    onClick_ID_BTN_GP_RETRACT(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_PASS:
+                                    onClick_ID_BTN_GP_PASS(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_AREA:
+                                    onClick_ID_BTN_GP_AREA(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GP_HINT:
+                                    onClick_ID_BTN_GP_HINT(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KC_DECISION:
+                                    onClick_ID_BTN_KC_DECISION(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KC_CANCEL:
+                                    onClick_ID_BTN_KC_CANCEL(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_MENU:
+                                    onClick_ID_BTN_KP_MENU(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_PLAY:
+                                    onClick_ID_BTN_KP_PLAY(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_STOP:
+                                    onClick_ID_BTN_KP_STOP(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_NEXT:
+                                    onClick_ID_BTN_KP_NEXT(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_PREV:
+                                    onClick_ID_BTN_KP_PREV(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_END:
+                                    onClick_ID_BTN_KP_END(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KP_BEGIN:
+                                    onClick_ID_BTN_KP_BEGIN(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_MENU:
+                                    onClick_ID_BTN_KI_MENU(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_PUTSTONE:
+                                    onClick_ID_BTN_KI_PUTSTONE(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_RETRACT:
+                                    onClick_ID_BTN_KI_RETRACT(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_PASS:
+                                    onClick_ID_BTN_KI_PASS(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_KI_AREA:
+                                    onClick_ID_BTN_KI_AREA(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_NEXT:
+                                    onClick_ID_BTN_GA_NEXT(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_DEL:
+                                    onClick_ID_BTN_GA_DEL(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_WHITE:
+                                    onClick_ID_BTN_GA_WHITE(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GA_BLACK:
+                                    onClick_ID_BTN_GA_BLACK(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_SELECT:
+                                    onClick_ID_BTN_GE_SELECT(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_DEL:
+                                    onClick_ID_BTN_GE_DEL(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_WHITE:
+                                    onClick_ID_BTN_GE_WHITE(SideBtns[buttonIndex]);
+                                    break;
+                                case GAME_BTN_LIST.ID_BTN_GE_BLACK:
+                                    onClick_ID_BTN_GE_BLACK(SideBtns[buttonIndex]);
+                                    break;
+                            }
+                        }
+                    });
+                    uiButton.onClick.Add(onClickDelegate);
+                    Debug.Log($"GamePanelManager: Added UIButton onClick delegate for button {i} ({btnType})");
+                }
+
+                // Ensure colliders are enabled
+                Collider col = SideBtns[i].GetComponent<Collider>();
+                Collider2D col2D = SideBtns[i].GetComponent<Collider2D>();
+                if (col != null) col.enabled = true;
+                else if (col2D != null) col2D.enabled = true;
+            }
+        }
+
+        /// <summary>
+        /// Setup mouse click handlers for all stones on the board
+        /// </summary>
+        void SetupStones()
+        {
+            Debug.Log("GamePanelManager: SetupStones called");
+
+            if (CurrentBoardObj == null)
+            {
+                Debug.LogWarning("GamePanelManager: CurrentBoardObj is null, cannot setup stones");
+                return;
+            }
+
+            Debug.Log($"GamePanelManager: CurrentBoardObj name: {CurrentBoardObj.name}, active: {CurrentBoardObj.activeSelf}");
+
+            // Try to find Grid using standard Unity methods
+            Transform bgTransform = CurrentBoardObj.transform.Find("bg");
+            if (bgTransform == null)
+            {
+                Debug.LogWarning("GamePanelManager: bg transform not found");
+                return;
+            }
+            
+            Transform gridTransform = bgTransform.Find("Grid");
+            if (gridTransform == null)
+            {
+                Debug.LogWarning("GamePanelManager: Grid transform not found, trying alternative method");
+                // Try alternative: direct child search
+                gridTransform = CurrentBoardObj.transform.GetChild<Transform>("bg/Grid");
+                if (gridTransform == null)
+                {
+                    Debug.LogError("GamePanelManager: Grid transform not found using any method");
+                    return;
+                }
+            }
+            
+            Debug.Log($"GamePanelManager: Grid found, childCount: {gridTransform.childCount}, boardSize: {m_nBoardSize}");
+
+            // Setup mouse handlers for all board cell positions (not just stones, but the cells themselves)
+            int setupCount = 0;
+            for (int y = 0; y < m_nBoardSize; y++)
+            {
+                if (y >= gridTransform.childCount)
+                {
+                    Debug.LogWarning($"GamePanelManager: Row {y} doesn't exist (grid has {gridTransform.childCount} children)");
+                    break;
+                }
+                
+                Transform rowTransform = gridTransform.GetChild(y);
+                if (rowTransform == null)
+                {
+                    Debug.LogWarning($"GamePanelManager: Row {y} transform is null");
+                    continue;
+                }
+
+                for (int x = 0; x < m_nBoardSize; x++)
+                {
+                    if (x >= rowTransform.childCount)
+                    {
+                        Debug.LogWarning($"GamePanelManager: Cell ({x}, {y}) doesn't exist (row has {rowTransform.childCount} children)");
+                        break;
+                    }
+                    
+                    Transform cellTransform = rowTransform.GetChild(x);
+                    if (cellTransform == null)
+                    {
+                        Debug.LogWarning($"GamePanelManager: Cell ({x}, {y}) transform is null");
+                        continue;
+                    }
+
+                    GameObject cellObj = cellTransform.gameObject;
+                    if (cellObj == null) continue;
+
+                    // Also get the stone object if it exists
+                    Transform stoneTransform = cellTransform.GetChild<Transform>("stone");
+                    GameObject stoneObj = stoneTransform != null ? stoneTransform.gameObject : null;
+
+                    // Setup click handler on the cell itself (this will work even when stone is inactive)
+                    EnsureGameObjectHasCollider(cellObj);
+
+                    // Setup UIEventListener on the cell
+                    UIEventListener cellListener = UIEventListener.Get(cellObj);
+                    if (cellListener == null)
+                    {
+                        cellListener = cellObj.AddComponent<UIEventListener>();
+                    }
+
+                    if (cellListener != null)
+                    {
+                        // Capture coordinates for closure
+                        int cellX = x;
+                        int cellY = y;
+                        GameObject stone = stoneObj;
+                        cellListener.onClick = (go) => {
+                            Debug.Log($"GamePanelManager: Mouse clicked on cell at ({cellX}, {cellY})");
+                            if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
+                            {
+                                // Call onClickStone with coordinates directly instead of relying on GameObject names
+                                onClickStoneAtPosition(cellX, cellY);
+                            }
+                            else
+                            {
+                                Debug.Log($"GamePanelManager: Cell click ignored - screen touch not enabled");
+                            }
+                        };
+                    }
+
+                    // Also setup on stone if it exists (for redundancy)
+                    if (stoneObj != null)
+                    {
+                        EnsureGameObjectHasCollider(stoneObj);
+
+                        UIEventListener stoneListener = UIEventListener.Get(stoneObj);
+                        if (stoneListener == null)
+                        {
+                            stoneListener = stoneObj.AddComponent<UIEventListener>();
+                        }
+
+                        if (stoneListener != null)
+                        {
+                            // Capture coordinates for closure
+                            int stoneX = x;
+                            int stoneY = y;
+                            stoneListener.onClick = (go) => {
+                                Debug.Log($"GamePanelManager: Mouse clicked on stone at ({stoneX}, {stoneY})");
+                                if (UIManager != null && UIManager.GetComponent<CGSShogiWndMgr>().isEnableScreenTouch())
+                                {
+                                    // Call onClickStone with coordinates directly instead of relying on GameObject names
+                                    onClickStoneAtPosition(stoneX, stoneY);
+                                }
+                                else
+                                {
+                                    Debug.Log($"GamePanelManager: Stone click ignored - screen touch not enabled");
+                                }
+                            };
+                        }
+                    }
+
+                    // Ensure colliders are enabled
+                    Collider col = cellObj.GetComponent<Collider>();
+                    Collider2D col2D = cellObj.GetComponent<Collider2D>();
+                    if (col != null) col.enabled = true;
+                    else if (col2D != null) col2D.enabled = true;
+                    
+                    setupCount++;
+                }
+            }
+            
+            Debug.Log($"GamePanelManager: SetupStones completed, set up {setupCount} cells");
+        }
+
+        /// <summary>
+        /// Helper method to ensure GameObject has the correct collider type for mouse clicks
+        /// </summary>
+        void EnsureGameObjectHasCollider(GameObject go)
+        {
+            if (go == null) return;
+
+            UICamera uiCam = UICamera.FindCameraForLayer(go.layer);
+            bool needs2DCollider = false;
+            if (uiCam != null)
+            {
+                needs2DCollider = (uiCam.eventType == UICamera.EventType.UI_2D || uiCam.eventType == UICamera.EventType.World_2D);
+            }
+
+            Collider col = go.GetComponent<Collider>();
+            Collider2D col2D = go.GetComponent<Collider2D>();
+
+            bool needsReplacement = false;
+            if (needs2DCollider && col != null && col2D == null)
+            {
+                DestroyImmediate(col);
+                col = null;
+                needsReplacement = true;
+            }
+            else if (!needs2DCollider && col2D != null && col == null)
+            {
+                DestroyImmediate(col2D);
+                col2D = null;
+                needsReplacement = true;
+            }
+
+            if (col == null && col2D == null || needsReplacement)
+            {
+                NGUITools.AddWidgetCollider(go);
+                NGUITools.UpdateWidgetCollider(go);
+            }
+            else
+            {
+                NGUITools.UpdateWidgetCollider(go);
+            }
+
+            col = go.GetComponent<Collider>();
+            col2D = go.GetComponent<Collider2D>();
+            if (col != null) col.enabled = true;
+            else if (col2D != null) col2D.enabled = true;
+        }
+
+        /// <summary>
+        /// Helper method to ensure UIButton has the correct collider type for mouse clicks
+        /// </summary>
+        void EnsureButtonHasCollider(UIButton button)
+        {
+            if (button == null) return;
+
+            UICamera uiCam = UICamera.FindCameraForLayer(button.gameObject.layer);
+            bool needs2DCollider = false;
+            if (uiCam != null)
+            {
+                needs2DCollider = (uiCam.eventType == UICamera.EventType.UI_2D || uiCam.eventType == UICamera.EventType.World_2D);
+            }
+
+            Collider col = button.GetComponent<Collider>();
+            Collider2D col2D = button.GetComponent<Collider2D>();
+
+            bool needsReplacement = false;
+            if (needs2DCollider && col != null && col2D == null)
+            {
+                DestroyImmediate(col);
+                col = null;
+                needsReplacement = true;
+            }
+            else if (!needs2DCollider && col2D != null && col == null)
+            {
+                DestroyImmediate(col2D);
+                col2D = null;
+                needsReplacement = true;
+            }
+
+            if (col == null && col2D == null || needsReplacement)
+            {
+                NGUITools.AddWidgetCollider(button.gameObject);
+                NGUITools.UpdateWidgetCollider(button.gameObject);
+            }
+            else
+            {
+                NGUITools.UpdateWidgetCollider(button.gameObject);
+            }
+
+            col = button.GetComponent<Collider>();
+            col2D = button.GetComponent<Collider2D>();
+            if (col != null) col.enabled = true;
+            else if (col2D != null) col2D.enabled = true;
         }
 
     }
