@@ -3179,10 +3179,8 @@ public class csProblemMgr : MonoBehaviour {
                 
                 // Draw all button textures with consistent size
                 // Draw button 1 (Yes/○) - upper button (index 0)
-                // Click takes priority (show normal), then hover, then keyboard selection
-                if (clickedChoiceButtonIndex == 0)
-                    MyDrawTexture(btnX, btnY1, txChoiceBtn1); // Normal texture when clicked
-                else if (hoveredChoiceButtonIndex == 0 || m_nAnsSelCursor == 0)
+                // Only show focus texture when keyboard selected (not on hover) - clicks update m_nAnsSelCursor which shows focus
+                if (m_nAnsSelCursor == 0)
                     DrawTextureFixedSize(btnX, btnY1, txChoiceBtn1Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY1, txChoiceBtn1);
@@ -3191,10 +3189,8 @@ public class csProblemMgr : MonoBehaviour {
                 refTexture = txChoiceBtn2 != null ? txChoiceBtn2 : txChoiceBtn2Focus;
                 btnWidth = refTexture != null ? refTexture.width : 200f;
                 btnHeight = refTexture != null ? refTexture.height : 60f;
-                // Click takes priority (show normal), then hover, then keyboard selection
-                if (clickedChoiceButtonIndex == 1)
-                    MyDrawTexture(btnX, btnY2, txChoiceBtn2); // Normal texture when clicked
-                else if (hoveredChoiceButtonIndex == 1 || m_nAnsSelCursor == 1)
+                // Only show focus texture when keyboard selected (not on hover) - clicks update m_nAnsSelCursor which shows focus
+                if (m_nAnsSelCursor == 1)
                     DrawTextureFixedSize(btnX, btnY2, txChoiceBtn2Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY2, txChoiceBtn2);
@@ -3216,10 +3212,8 @@ public class csProblemMgr : MonoBehaviour {
                 
                 // Draw all button textures with consistent size
                 // Draw button 1 - upper button (index 0)
-                // Click takes priority (show normal), then hover, then keyboard selection
-                if (clickedChoiceButtonIndex == 0)
-                    MyDrawTexture(btnX, btnY1, txChoiceBtn1); // Normal texture when clicked
-                else if (hoveredChoiceButtonIndex == 0 || m_nAnsSelCursor == 0)
+                // Only show focus texture when keyboard selected (not on hover) - clicks update m_nAnsSelCursor which shows focus
+                if (m_nAnsSelCursor == 0)
                     DrawTextureFixedSize(btnX, btnY1, txChoiceBtn1Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY1, txChoiceBtn1);
@@ -3228,10 +3222,8 @@ public class csProblemMgr : MonoBehaviour {
                 refTexture = txChoiceBtn2 != null ? txChoiceBtn2 : txChoiceBtn2Focus;
                 btnWidth = refTexture != null ? refTexture.width : 200f;
                 btnHeight = refTexture != null ? refTexture.height : 60f;
-                // Click takes priority (show normal), then hover, then keyboard selection
-                if (clickedChoiceButtonIndex == 1)
-                    MyDrawTexture(btnX, btnY2, txChoiceBtn2); // Normal texture when clicked
-                else if (hoveredChoiceButtonIndex == 1 || m_nAnsSelCursor == 1)
+                // Only show focus texture when keyboard selected (not on hover) - clicks update m_nAnsSelCursor which shows focus
+                if (m_nAnsSelCursor == 1)
                     DrawTextureFixedSize(btnX, btnY2, txChoiceBtn2Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY2, txChoiceBtn2);
@@ -3240,10 +3232,8 @@ public class csProblemMgr : MonoBehaviour {
                 refTexture = txChoiceBtn3 != null ? txChoiceBtn3 : txChoiceBtn3Focus;
                 btnWidth = refTexture != null ? refTexture.width : 200f;
                 btnHeight = refTexture != null ? refTexture.height : 60f;
-                // Click takes priority (show normal), then hover, then keyboard selection
-                if (clickedChoiceButtonIndex == 2)
-                    MyDrawTexture(btnX, btnY3, txChoiceBtn3); // Normal texture when clicked
-                else if (hoveredChoiceButtonIndex == 2 || m_nAnsSelCursor == 2)
+                // Only show focus texture when keyboard selected (not on hover) - clicks update m_nAnsSelCursor which shows focus
+                if (m_nAnsSelCursor == 2)
                     DrawTextureFixedSize(btnX, btnY3, txChoiceBtn3Focus, btnWidth, btnHeight);
                 else
                     MyDrawTexture(btnX, btnY3, txChoiceBtn3);
@@ -3395,6 +3385,9 @@ public class csProblemMgr : MonoBehaviour {
             float textXOffset = -250f; // Move text 200 pixels to the left
             float textYOffset = -5f; // Move text 10 pixels up
             
+            // Save original GUI color
+            Color originalTextColor = GUI.color;
+            
             if (m_probType == PROB_YES_NO)
             {
                 // Draw all 2 answer texts on top
@@ -3403,8 +3396,20 @@ public class csProblemMgr : MonoBehaviour {
                 string[] yesNoLabels = GetYesNoLabels();
                 string yesLabel = yesNoLabels[0];
                 string noLabel = yesNoLabels[1];
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, yesLabel);
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, noLabel);
+                
+                // Change text color to gray when hovered (button index 0)
+                if (hoveredChoiceButtonIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray color
+                else
+                    GUI.color = Color.white; // White when not hovered
+                DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, yesLabel);
+                
+                // Change text color to gray when hovered (button index 1)
+                if (hoveredChoiceButtonIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray color
+                else
+                    GUI.color = Color.white; // White when not hovered
+                DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, noLabel);
             }
             else if (m_probType == PROB_SPEC_TYPE)
             {
@@ -3425,11 +3430,31 @@ public class csProblemMgr : MonoBehaviour {
                 if (csGlobal.m_pyon == 0 && csGlobal.m_kwon == 5 && csGlobal.m_jang == 4 && csCommon.instance.m_nCurProb == 118 && 2 == 0)
                     text3 = "6";
                 
-                // Draw all 3 texts - ensure all are displayed
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text1);
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text2);
-                csGlobal.DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY3 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text3);
+                // Draw all 3 texts with color change on hover
+                // Change text color to gray when hovered (button index 0)
+                if (hoveredChoiceButtonIndex == 0)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray color
+                else
+                    GUI.color = Color.white; // White when not hovered
+                DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY1 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text1);
+                
+                // Change text color to gray when hovered (button index 1)
+                if (hoveredChoiceButtonIndex == 1)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray color
+                else
+                    GUI.color = Color.white; // White when not hovered
+                DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY2 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text2);
+                
+                // Change text color to gray when hovered (button index 2)
+                if (hoveredChoiceButtonIndex == 2)
+                    GUI.color = new Color(0.5f, 0.5f, 0.5f, 1f); // Gray color
+                else
+                    GUI.color = Color.white; // White when not hovered
+                DrawTextByFont(btnX + btnWidth / 2 + textXOffset, btnY3 + btnHeight / 2 + textYOffset, btnWidth / 2, btnHeight / 2, 24, csGlobal.Text_MiddleCenter, text3);
             }
+            
+            // Restore original GUI color
+            GUI.color = originalTextColor;
         }
     }
 
@@ -6601,9 +6626,17 @@ public class csProblemMgr : MonoBehaviour {
                     if (m_probType == PROB_YES_NO || m_probType == PROB_DIGIT || m_probType == PROB_SPEC_TYPE)
                     {
                         //Debug.Log("csGlobal.nStatus:" + csGlobal.nStatus);
-
-                        OnSetSel();
                         
+                        // Only trigger OnSetSel if click is on a button (button clicks are handled in ExecuteDelayedButtonAction)
+                        // For PROB_DIGIT, keep the old behavior (click anywhere to toggle)
+                        // For PROB_YES_NO and PROB_SPEC_TYPE, button clicks are handled in ExecuteDelayedButtonAction,
+                        // so don't call OnSetSel() here (which would trigger for clicks anywhere)
+                        if (m_probType == PROB_DIGIT)
+                        {
+                            OnSetSel();
+                        }
+                        // PROB_YES_NO and PROB_SPEC_TYPE button clicks are handled in ExecuteDelayedButtonAction,
+                        // so we don't call OnSetSel() here to prevent triggering events for clicks outside buttons
                     }
                     else if (m_nCurX >= 0)
                     {
