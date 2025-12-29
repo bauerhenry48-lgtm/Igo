@@ -306,13 +306,46 @@ namespace IgoGame
         }
         void changeAppletMode(Applet_MODE mode)
         {
+            // Skip controller applet calls in Unity Editor to prevent infinite loops
+            #if UNITY_EDITOR
+            if (mode == Applet_MODE.Two_Mode)
+            {
+                Globals.applet_Mode = Applet_MODE.Two_Mode;
+                SetControllerMode((int)Globals.applet_Mode);
+                updateBtnTextures();
+            }
+            else if (mode == Applet_MODE.One_Mode)
+            {
+                Globals.applet_Mode = Applet_MODE.One_Mode;
+                SetControllerMode((int)Globals.applet_Mode);
+                updateBtnTextures();
+            }
+            return;
+            #endif
+
             if(mode == Applet_MODE.Two_Mode)
             {
                 if (Globals.Is2PGame() && Globals.applet_Mode != Applet_MODE.Two_Mode)
                 {
-
-                    while (true)
+                    // Add timeout to prevent infinite loop
+                    float timeout = 10.0f; // 10 seconds timeout
+                    float startTime = Time.time;
+                    
+                    int maxIterations = 1000; // Maximum iterations to prevent infinite loop
+                    int iterationCount = 0;
+                    
+                    while (iterationCount < maxIterations)
                     {
+                        iterationCount++;
+                        
+                        // Check timeout
+                        if (Time.time - startTime > timeout)
+                        {
+                            Debug.LogWarning("GamePanelManager: changeAppletMode timeout for Two_Mode, setting mode directly");
+                            Globals.applet_Mode = Applet_MODE.Two_Mode;
+                            break;
+                        }
+                        
                         bool bol_value = ControllerAppletScript.ShowControllerSupportApplet(2);
                         if (bol_value == true)
                         {
@@ -323,7 +356,12 @@ namespace IgoGame
                                 break;
                             }
                         }
-
+                    }
+                    
+                    if (iterationCount >= maxIterations)
+                    {
+                        Debug.LogWarning("GamePanelManager: changeAppletMode reached max iterations for Two_Mode, setting mode directly");
+                        Globals.applet_Mode = Applet_MODE.Two_Mode;
                     }
                 }
 
@@ -334,15 +372,37 @@ namespace IgoGame
             {
                 if (Globals.applet_Mode != Applet_MODE.One_Mode)
                 {
-                    while (true)
+                    // Add timeout to prevent infinite loop
+                    float timeout = 10.0f; // 10 seconds timeout
+                    float startTime = Time.time;
+                    
+                    int maxIterations = 1000; // Maximum iterations to prevent infinite loop
+                    int iterationCount = 0;
+                    
+                    while (iterationCount < maxIterations)
                     {
+                        iterationCount++;
+                        
+                        // Check timeout
+                        if (Time.time - startTime > timeout)
+                        {
+                            Debug.LogWarning("GamePanelManager: changeAppletMode timeout for One_Mode, setting mode directly");
+                            Globals.applet_Mode = Applet_MODE.One_Mode;
+                            break;
+                        }
+                        
                         bool bol_value = ControllerAppletScript.ShowControllerSupportApplet(1);
                         if (bol_value == true)
                         {
                             Globals.applet_Mode = Applet_MODE.One_Mode;
                             break;
                         }
-
+                    }
+                    
+                    if (iterationCount >= maxIterations)
+                    {
+                        Debug.LogWarning("GamePanelManager: changeAppletMode reached max iterations for One_Mode, setting mode directly");
+                        Globals.applet_Mode = Applet_MODE.One_Mode;
                     }
                 }
                 SetControllerMode((int)Globals.applet_Mode);
@@ -7369,6 +7429,24 @@ namespace IgoGame
                     {
                         obj.gameObject.SetActive(true);
                         //DestroyImmediate(obj.gameObject);
+                        
+                        // Ensure existing area objects have the correct size
+                        UITexture uiTexture = obj.gameObject.GetComponent<UITexture>();
+                        if (uiTexture != null)
+                        {
+                            if (m_nBoardSize == 13)
+                            {
+                                uiTexture.width = 75;
+                                uiTexture.height = 75;
+                                uiTexture.MarkAsChanged();
+                            }
+                            else if (m_nBoardSize == 19)
+                            {
+                                uiTexture.width = 53;
+                                uiTexture.height = 53;
+                                uiTexture.MarkAsChanged();
+                            }
+                        }
                     }
                     else
                     {
@@ -7411,11 +7489,29 @@ namespace IgoGame
             {
                 areaObj = NGUITools.AddChild(stone, area13Obj);
                 areaObj.transform.localPosition = area13Obj.transform.localPosition;
+                
+                // Set UITexture size to 75x75 (increased from 74x74)
+                UITexture uiTexture = areaObj.GetComponent<UITexture>();
+                if (uiTexture != null)
+                {
+                    uiTexture.width = 75;
+                    uiTexture.height = 75;
+                    uiTexture.MarkAsChanged();
+                }
             }
             else if (BoardSize == 19)
             {
                 areaObj = NGUITools.AddChild(stone, area19Obj);
                 areaObj.transform.localPosition = area19Obj.transform.localPosition;
+                
+                // Set UITexture size to 53x53 (increased from 52x52)
+                UITexture uiTexture = areaObj.GetComponent<UITexture>();
+                if (uiTexture != null)
+                {
+                    uiTexture.width = 53;
+                    uiTexture.height = 53;
+                    uiTexture.MarkAsChanged();
+                }
             }
             return areaObj;
         }

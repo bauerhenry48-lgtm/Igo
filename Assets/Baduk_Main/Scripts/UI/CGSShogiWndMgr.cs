@@ -25,6 +25,7 @@ namespace IgoGame {
         WND_KIFU_ARRAY,
         WND_KIFU_SAVE,
         WND_GAME,
+        WND_CLUB,
         WND_TEST
     };
     public class CGSShogiWndMgr : MonoBehaviour, MessageControlEvent
@@ -39,6 +40,7 @@ namespace IgoGame {
         public GameObject gamePanel;
         public GameObject kifuReadPanel;
         public GameObject kifuSavePanel;
+        public GameObject clubPanel;
         public GameObject loadingPanel;
         //
         public GameObject touchBlockPanel;
@@ -128,6 +130,10 @@ namespace IgoGame {
                     if (kifuSavePanel != null)
                         kifuSavePanel.GetComponent<KifuSavePanelManager>().onStartWindow(nPrevWndID, isBackReq);
                     break;
+                case WND_LIST.WND_CLUB:
+                    if (clubPanel != null)
+                        clubPanel.GetComponent<ClubPanelManager>().onStartWindow(nPrevWndID, isBackReq);
+                    break;
             }
         }
         
@@ -142,6 +148,7 @@ namespace IgoGame {
             if (gamePanel != null) gamePanel.SetActive(false);
             if (kifuReadPanel != null) kifuReadPanel.SetActive(false);
             if (kifuSavePanel != null) kifuSavePanel.SetActive(false);
+            if (clubPanel != null) clubPanel.SetActive(false);
         }
         public void enableScreenTouch()
         {

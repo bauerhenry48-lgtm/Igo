@@ -74,6 +74,7 @@
     <Compile Include="Assets\Baduk_Drill\Scripts\AnswerResultScreen.cs" />
     <Compile Include="Assets\NGUI\Scripts\Interaction\UICenterOnChild.cs" />
     <Compile Include="Assets\NGUI\Scripts\Interaction\UIGrid.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\UI\PanelManager\ClubPanelManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\NGUI\Examples\Scripts\Other\LoadLevelOnClick.cs" />
     <Compile Include="Assets\NGUI\Scripts\Internal\BMGlyph.cs" />
@@ -121,6 +122,7 @@
     <Compile Include="Assets\NGUI\Scripts\UI\UITextList.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\UI\PanelManager\GameKifu.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\UI\PanelManager\SplashPanelManager.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\ShogiWndMgrAdapter.cs" />
     <Compile Include="Assets\Baduk_Drill\Scripts\DrillData.cs" />
     <Compile Include="Assets\NGUI\Scripts\Internal\ByteReader.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\UI\PanelManager\LogoSceneMananger.cs" />
@@ -206,6 +208,7 @@
     <Compile Include="Assets\NGUI\Scripts\Interaction\UIEventTrigger.cs" />
     <Compile Include="Assets\NGUI\Scripts\Internal\UIDrawCall.cs" />
     <Compile Include="Assets\NGUI\Scripts\UI\UIPanel.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoCharTabButtons.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\aoc\aoc_Api.cs" />
     <Compile Include="Assets\NGUI\Scripts\Interaction\UIButtonMessage.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\nn_Abort.cs" />
@@ -220,6 +223,7 @@
     <Compile Include="Assets\Baduk_Main\Scripts\UI\PanelManager\LoadingPanelManager.cs" />
     <Compile Include="Assets\NGUI\Scripts\Interaction\UIDragObject.cs" />
     <Compile Include="Assets\csScripts\csGlobal.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoMenuTabButtons.cs" />
     <Compile Include="Assets\NGUI\Scripts\UI\UISpriteData.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\account\account_Types.cs" />
     <Compile Include="Assets\csScripts\to_utf8.cs" />
@@ -265,6 +269,7 @@
     <Compile Include="Assets\NGUI\Scripts\UI\UIRoot.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\OYC\AssetBundleMaker\Scripts\AseetBundleMng.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\account\account_Config.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoCharTab.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\hid\hid_DebugPad.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\hid\hid_Gesture.cs" />
     <Compile Include="Assets\NGUI\Scripts\UI\UIInputOnGUI.cs" />
@@ -286,6 +291,7 @@
     <Compile Include="Assets\NGUI\Scripts\UI\UISpriteAnimation.cs" />
     <Compile Include="Assets\NGUI\Scripts\Interaction\UIToggle.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\UI\CGSShogiWndMgr.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoRuleTab.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\NGUI\Scripts\Interaction\UIButtonColor.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\OYC\TweenUtils\TweenComponents\Transform\TweenScale.cs" />
@@ -314,6 +320,7 @@
     <Compile Include="Assets\Baduk_Main\Scripts\UI\DownWindowMask.cs" />
     <Compile Include="Assets\csScripts\csData.cs" />
     <Compile Include="Assets\Baduk_Main\Scripts\OYC\TweenUtils\TweenComponents\Canvas\TweenCanvasGroup.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoSettingWnd.cs" />
     <Compile Include="Assets\csScripts\InputManagerUpdater.cs" />
     <Compile Include="Assets\NGUI\Examples\Scripts\Other\DownloadTexture.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\hid\hid_NpadCommon.cs" />
@@ -329,6 +336,7 @@
     <Compile Include="Assets\NGUI\Scripts\UI\UIInput.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\err\err_ShowErrorApi.cs" />
     <Compile Include="Assets\NGUI\Scripts\Tweening\TweenLetters.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoSettingButtons.cs" />
     <Compile Include="Assets\NGUI\Examples\Scripts\InventorySystem\System\InvEquipment.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
     <Compile Include="Assets\NGUI\Scripts\Internal\RealTime.cs" />
@@ -345,6 +353,7 @@
     <Compile Include="Assets\csScripts\csProblemMgr.cs" />
     <Compile Include="Assets\csScripts\csTitle.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\fs\fs_FileSystem.cs" />
+    <Compile Include="Assets\Baduk_Main\Scripts\Club\DojoMenuTab.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\NintendoSDKPlugin\nn\irsensor\irsensor_IrCameraApi.cs" />
