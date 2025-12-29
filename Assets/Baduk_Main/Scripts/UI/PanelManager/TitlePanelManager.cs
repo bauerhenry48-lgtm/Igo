@@ -159,7 +159,7 @@ namespace IgoGame
                     UIManager.GetComponent<CGSShogiWndMgr>().SwitchWindow(WND_LIST.WND_TITLE, WND_LIST.WND_NOR_GAMEMENU, false);
                     break;
                 case TITLE_BTN_LIST.IDC_BTN_GAME2:
-                    UIManager.GetComponent<CGSShogiWndMgr>().SwitchWindow(WND_LIST.WND_TITLE, WND_LIST.WND_CLUB, false);
+                    UIManager.GetComponent<CGSShogiWndMgr>().SwitchWindow(WND_LIST.WND_TITLE, WND_LIST.WND_NOR_GAMEMENU, false);
                     break;
                 case TITLE_BTN_LIST.IDC_BTN_OPTION:
                     UIManager.GetComponent<CGSShogiWndMgr>().SwitchWindow(WND_LIST.WND_TITLE, WND_LIST.WND_OPTION, false);
